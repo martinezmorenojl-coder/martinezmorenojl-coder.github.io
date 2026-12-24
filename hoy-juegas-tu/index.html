@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hoy juegas tú</title>
+<meta name="description" content="Doce minijuegos de deporte con un reto nuevo cada día: penaltis, triples, golf, dardos, tenis, boxeo, motos y más. Gratis, para el móvil y el ordenador.">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juegos del día">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Hoy juegas tú: doce retos deportivos diarios">
+<meta property="og:description" content="Doce minijuegos de deporte con un reto nuevo cada día: penaltis, triples, golf, dardos, tenis, boxeo, motos y más. Gratis, para el móvil y el ordenador.">
+<link rel="canonical" href="https://martinezmorenojl-coder.github.io/hoy-juegas-tu/">
+<meta property="og:url" content="https://martinezmorenojl-coder.github.io/hoy-juegas-tu/">
+<meta property="og:image" content="https://martinezmorenojl-coder.github.io/compartir/hoy-juegas-tu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoy juegas tú: doce retos deportivos cada día">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--verde:#025541;--fondo:#1f1f1f;--caja:#2d2d2d;--tinta:#111111;--ama:#ffdd04;--menta:#23ffbe;--tit:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--fondo);color:#fff;font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.juego{overflow:hidden}
+[hidden]{display:none!important}
+.w{max-width:1080px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--tit);font-weight:800;font-style:italic;line-height:.95}
+button{font:700 17px/1.1 Barlow,system-ui,sans-serif;min-height:50px;padding:10px 18px;border:0;border-radius:12px;cursor:pointer;touch-action:manipulation;color:var(--tinta);background:#fff}
+button.main{background:var(--ama);font-size:20px;min-height:56px}
+button:active{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--ama);outline-offset:3px}
+.main:focus-visible{outline-color:#fff}
+#cab{background:var(--verde)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:18px 14px}
+h1{font-size:clamp(46px,14vw,76px);line-height:.82}
+header p{text-align:right;line-height:1.25}
+#lado{display:grid;justify-items:end;gap:10px}
+#lang{font:700 16px Barlow,system-ui,sans-serif;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--tinta);color:#fff;cursor:pointer}
+#lang option{color:var(--tinta);background:#fff}
+#hoy{background:var(--fondo)}
+#hoy img{display:block;width:100%;height:clamp(230px,72vw,440px);object-fit:cover;object-position:50% 45%}
+#hoy .in{display:grid;gap:14px;padding-block:14px 20px}
+#hoy h2{font-size:clamp(40px,11.5vw,68px);margin-bottom:6px;text-wrap:balance}
+#dia{background:var(--fondo);padding-block:4px 20px}
+#pips{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-bottom:12px}
+#pips i{height:12px;border-radius:4px;background:#ffffff30}
+#pips i.si{background:var(--ama)}#pips i.med{background:linear-gradient(90deg,var(--ama) 50%,#ffffff30 50%)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#cuenta{font:800 italic 27px/1 var(--tit)}
+#dia button{min-height:46px;flex:none;font-size:16px}
+#lista{border-top:1px solid #444;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding-block:22px 30px}
+.j{display:block;align-self:start;padding:0;background:none;color:#fff;text-align:left;border-radius:14px;font-weight:500;line-height:1.3}
+.j span{display:block}
+.j .f{position:relative;border-radius:14px;overflow:hidden;background:var(--tinta);aspect-ratio:1}
+.j img{width:100%;height:100%;object-fit:cover;display:block}
+.j .m{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);border-radius:8px;padding:6px 10px;background:var(--tinta);color:#fff;font-weight:700;font-size:15px;line-height:1.15}
+.j .m.si{background:var(--ama);color:var(--tinta)}
+.j .t{font:800 italic 27px/.95 var(--tit);margin:9px 0 3px;text-wrap:balance}
+.j .d{font-size:15px;color:#d6d6d6}
+.j .d b,#hinfo b{color:var(--menta);font-weight:700}
+footer{background:var(--tinta);padding-block:20px 28px;font-size:15px}
+footer p{max-width:62ch}
+footer p+p{margin-top:8px}
+#txt{display:block;width:100%;height:150px;margin-top:12px;font:16px/1.4 Barlow,sans-serif;border:0;border-radius:10px;padding:10px;color:var(--tinta);background:#fff}
+#marco{position:fixed;inset:0;z-index:5;background:var(--verde)}
+#marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#carga{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:20px;text-align:center}
+#carga h2{font-size:clamp(44px,13vw,72px);text-wrap:balance}
+@media(min-width:680px){#lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}#hoy{display:grid;grid-template-columns:1fr 1fr;align-items:center}#hoy img{height:400px}#hoy .w{margin:0;padding-inline:28px}}
+@media(min-width:980px){#lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="portada">
+  <div id="cab"><header class="w"><h1 id="tit">Hoy<br>juegas tú</h1><div id="lado"><select id="lang" aria-label="Idioma"><option value="es">🇪🇸 Español</option><option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 English</option></select><p id="fecha"></p></div></header></div>
+  <section id="hoy" data-l="sig"><img id="himg" alt=""><div class="w"><div class="in"><div><h2 id="hname"></h2><p id="hinfo"></p></div><button class="main" id="jugar"></button></div></div></section>
+  <section id="dia" data-l="dia"><div class="w"><div id="pips" role="img"></div><div class="fila"><div><p id="cuenta"></p><p id="racha"></p></div><button id="copiar" data-t="copiar"></button></div><textarea id="txt" readonly hidden data-l="txt"></textarea></div></section>
+  <main class="w" id="lista"></main>
+  <footer><div class="w"><p data-t="pie1"></p><p data-t="pie2"></p><p><a href="../" data-t="mas" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700"></a></p></div></footer>
+</div>
+<div id="marco" hidden><div id="carga"><h2></h2><button id="salir" data-t="todos"></button></div></div>
+<script src="idioma.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* Textos de la portada en los dos idiomas; T es el que está en uso */
+const TX={
+es:{titulo:'Hoy juegas tú',cab:'Hoy<br>juegas tú',idioma:'Idioma',sig:'Siguiente reto',dia:'Tu día',txt:'Texto para compartir',copiar:'Copiar mi día',copiado:'Copiado',todos:'Todos los juegos',
+ mas:'Más juegos',pie1:'Cada día, doce retos nuevos, iguales para todos. Juegos gratuitos, sin premios ni apuestas.',pie2:'Prototipo de una propuesta independiente. No es una página oficial de ninguna marca. Los resultados se guardan solo en este navegador.',
+ doce:'¡Doce de doce!',manana:t=>'Mañana hay doce retos nuevos. Faltan '+t+'.',seguir:'Seguir el reto',otro:'Jugar el siguiente reto',primero:'Jugar el primer reto',libre:'Seguir jugando por libre',
+ hechos:n=>n+' de 12 retos hechos',racha:n=>'Racha: '+pl(n,'día','días'),sinracha:'Con un reto al día empieza tu racha',medias:'A medias',jugar:'Por jugar',hecho:'Hecho',total:n=>n+' de 12',reto:'¿Me superas?'},
+en:{titulo:'You’re Up Today',cab:'You’re<br>Up Today',idioma:'Language',sig:'Next challenge',dia:'Your day',txt:'Text to share',copiar:'Copy my day',copiado:'Copied',todos:'All games',
+ mas:'More games',pie1:'Twelve new challenges every day, the same for everyone. Free games, with no prizes and no betting.',pie2:'Prototype of an independent proposal. This is not an official page of any brand. Results are saved only in this browser.',
+ doce:'Twelve out of twelve!',manana:t=>'Twelve new challenges tomorrow, in '+t+'.',seguir:'Resume challenge',otro:'Play the next challenge',primero:'Play the first challenge',libre:'Keep playing for fun',
+ hechos:n=>n+' of 12 challenges done',racha:n=>'Streak: '+pl(n,'day','days'),sinracha:'Play one challenge a day to build a streak',medias:'In progress',jugar:'To play',hecho:'Done',total:n=>n+' of 12',reto:'Can you beat me?'}};
+let T=TX[EN?'en':'es'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const num=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const pl=(n,a,b)=>n+' '+(n===1?a:b),puesto=v=>puestoN(v),N=v=>Number(v)||0;
+const suma=l=>Array.isArray(l)?l.reduce((a,x)=>a+N(x&&typeof x==='object'?x.p:x),0):0;
+/* Reto de cada día: mismas cuentas que hace cada juego por dentro */
+const noon=d=>Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5),mod=(a,b)=>((a%b)+b)%b;
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const L={hoyo0:20809,dardos0:20809,sprint:["Llegada en llano","Viento de frente","Viento a favor","Repecho final"],
+ resto:["El Metrónomo","La Zurda","Don Calma","La Centella","El Bombardero","Doña Hielo","El Mago"],ultima:["Valle Pinar","Costa Coral","Duna Roja","Puerto Luna"],contra:["Nico Varela","Rita Osuna","Iván Petrosky","Greta Lindqvist","Tomé Baptista","Abel Montes"],
+ hoyo:["Soto del Mirlo","Cala Ventisca","La Bellota Alta","Huerto Bravo","Loma del Ocaso","Vega Cantarina","Punta Calandria","El Hayal Dorado","Los Azahares Viejos","Cerro Candela","Prado Lechuza","Bahía Tomillo","Robledo Quieto","Acequia Mayor","Las Cigarras Tardías","Arroyo Zorzal","Duna Marinera","Castañar del Eco","Noria Blanca","Alto de las Brasas","Dehesa Cascabel","Faro Remolino","Bosque Membrillo","Limonar de Arriba","Mirador del Poniente"],
+ rodilla:["Alto del Hayedo","Cala Tramuntana","Barranco Rojo","Dársena Norte","El Robledal","Punta Gaviota","Mesa del Cuervo","Muelle Nueve","Peña Zorzal","Bahía Salitre","Cañón Seco","Avenida Neón","Valdehelecho","Cabo Espuma","Duna Alta","Puente Azogue","Collado Umbrío","Playa Almeja","Paso del Escorpión","Distrito Cobalto","Fuente Cierva","Cala Erizo","Llano Ocre","Gran Bulevar","Pinar del Búho","Faro Viejo","Roca Quemada","Plaza Mercurio","Arroyo Tejo","Marina Levante","Valle Polvareda","Barrio Linterna","Monte Avellano","Isla Caracola","El Espejismo","Ronda Nocturna","La Umbría","Rompeolas","Pozo Hondo","Torre Grafito"],
+ dardos:["La Zurda","El Cartero","El Búho","Don Compás","La Relojera","Tía Veleta","Doña Centella","El Búho","La Zurda","Pulso de Hielo","El Cartero","Doña Centella","Don Compás","La Relojera"],galope:["Prado del Cuco","Playa del Candil","Lago Armiño","Las Farolas","La Dehesa Larga","Arenal de Poniente","Valle Carámbano","Ronda del Búho"]};
+/* Nombres que cambian en inglés, en el mismo orden que en L; los lugares se quedan igual */
+const LE={sprint:["Flat finish","Headwind","Tailwind","Uphill finish"],resto:["The Metronome","The Leftie","Mr Calm","The Flash","The Bomber","Lady Ice","The Wizard"],
+ dardos:["The Leftie","The Postie","The Owl","Mr Tempo","The Watchmaker","Auntie Weathervane","Lady Flash","The Owl","The Leftie","Ice Hands","The Postie","Lady Flash","Mr Tempo","The Watchmaker"]};
+const de=(k,i)=>(EN&&LE[k]||L[k])[i],ptos=v=>EN?pl(suma(v),'point','points'):pl(suma(v),'punto','puntos');
+/* n y s: nombre y deporte; ne y se, en inglés. hoy(d): texto del reto. fin(v): resultado de un día guardado, o '' si está a medias */
+const J=[
+ {id:'ponte-de-portero',n:'Ponte de portero',ne:'Go in Goal',e:'🧤',s:'Fútbol',se:'Football',hoy:()=>EN?"Survive today's shootout":'Aguanta la tanda de hoy',fin:v=>EN?pl(N(v),'save','saves'):pl(N(v),'parada','paradas')},
+ {id:'triple-sobre-la-bocina',n:'Triple sobre la bocina',ne:'Buzzer Beater',e:'🏀',s:'Baloncesto',se:'Basketball',hoy:()=>EN?'Ten threes against the clock':'Diez triples contra el reloj',fin:ptos},
+ {id:'sprint-final',n:'Sprint final',ne:'Final Sprint',e:'🚴',s:'Ciclismo',se:'Cycling',hoy:d=>de('sprint',Math.floor(rng(Math.imul(d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),7919))()*4)),fin:puesto},
+ {id:'resto-imposible',n:'Resto imposible',ne:'Impossible Return',e:'🎾',s:'Tenis',se:'Tennis',hoy:d=>(EN?'You face ':'Restas a ')+de('resto',num(d)%L.resto.length),fin:ptos},
+ {id:'ultima-vuelta',n:'Última vuelta',ne:'Last Lap',e:'🏎️',s:'Automovilismo',se:'Motor racing',hoy:d=>L.ultima[noon(d)%4],fin:puesto},
+ {id:'saque-directo',n:'Saque directo',ne:'Service Ace',e:'🎯',s:'Tenis',se:'Tennis',hoy:()=>EN?'Ten serves in the wind':'Diez saques con viento',fin:ptos},
+ {id:'contra-las-cuerdas',n:'Contra las cuerdas',ne:'On the Ropes',e:'🥊',s:'Boxeo',se:'Boxing',hoy:d=>(EN?'Against ':'Contra ')+L.contra[num(d)%L.contra.length],fin:v=>v.draw?(EN?'Draw':'Nulo'):EN?(v.win?'Win':'Loss')+(v.how==='ko'?' by KO':' on points'):(v.win?'Ganas':'Pierdes')+(v.how==='ko'?' por KO':' a los puntos')},
+ {id:'hoyo-del-dia',n:'Hoyo del día',ne:'Hole of the Day',e:'⛳',s:'Golf',se:'Golf',hoy:d=>L.hoyo[mod(num(d)-L.hoyo0,L.hoyo.length)],fin:v=>{const r=N(v.n)-N(v.par);return (EN?pl(N(v.n),'shot','shots'):pl(N(v.n),'golpe','golpes'))+(r?' ('+(r>0?'+':'−')+Math.abs(r)+')':', par')}},
+ {id:'desde-los-once-metros',n:'Desde los once metros',ne:'From the Spot',e:'⚽',s:'Fútbol',se:'Football',hoy:()=>EN?"Score in today's shootout":'Marca en la tanda de hoy',fin:v=>EN?pl(N(v),'goal','goals'):pl(N(v),'gol','goles')},
+ {id:'rodilla-al-suelo',n:'Rodilla al suelo',ne:'Knee Down',e:'🏍️',s:'Motociclismo',se:'Motorcycling',hoy:d=>L.rodilla[noon(d)%40],fin:v=>N(v.u)<3?'':puesto(N(v.n)||12)},
+ {id:'tres-dardos',n:'Tres dardos',ne:'Three Darts',e:'🎯',s:'Dardos',se:'Darts',hoy:d=>(EN?'Against ':'Contra ')+de('dardos',mod(num(d)-L.dardos0,L.dardos.length)),fin:v=>EN?v.win?'Won in '+(v.D.length/2|0)+' darts':'Lost':v.win?'Ganas con '+(v.D.length/2|0)+' dardos':'Pierdes'},
+ {id:'al-galope',n:'Al galope',ne:'Full Gallop',e:'🏇',s:'Hípica',se:'Horse racing',hoy:d=>L.galope[noon(d)%8],fin:v=>puesto(v.p)}];
+const leer=j=>{try{const d=JSON.parse(localStorage.getItem(j.id+'-v1')||'{}');return d&&typeof d==='object'?d:{}}catch(e){return{}}};
+function estado(){const hoy=iso(ago(0)),dias=new Set();
+  const js=J.map(j=>{const d=leer(j),ds=d.days&&typeof d.days==='object'?d.days:{};let r='',medio=false;
+    for(const k in ds)dias.add(k);
+    if(hoy in ds){try{r=j.fin(ds[hoy])}catch(e){r=T.hecho}medio=!r}
+    else medio=!!(d.run&&d.run.day===hoy);
+    return{...j,r,medio}});
+  let i=dias.has(hoy)?0:1,k=0;while(dias.has(iso(ago(i)))){k++;i++}
+  return{js,racha:k,hechos:js.filter(j=>j.r).length}}
+/* El primero cambia cada día; después, el siguiente sin hacer */
+const orden=(js,desde)=>{for(let i=0;i<12;i++){const j=js[(desde+i)%12];if(!j.r)return j}return null};
+const pones=()=>num(ago(0))%12;
+const nom=j=>EN?j.ne:j.n;
+let E,abierto=null;
+const rotulo=(el,j,h)=>{const b=document.createElement('b');b.textContent=EN?j.se:j.s;el.replaceChildren(b,'. '+j.hoy(h))};
+function pinta(){
+  T=TX[EN?'en':'es'];document.documentElement.lang=$('lang').value=EN?'en':'es';document.title=T.titulo;$('tit').innerHTML=T.cab;$('lang').setAttribute('aria-label',T.idioma);
+  document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',T[e.dataset.l]));document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+  E=estado();const loc=EN?'en-GB':'es-ES',h=ago(0),sig=orden(E.js,pones()),x=sig||E.js[pones()];
+  $('fecha').innerHTML='';$('fecha').append(h.toLocaleDateString(loc,{weekday:'long'}).replace(/^./,c=>c.toUpperCase()),document.createElement('br'),h.toLocaleDateString(loc,{day:'numeric',month:'long'}));
+  $('himg').src='img/'+x.id+'.webp';$('hname').textContent=sig?nom(x):T.doce;
+  const f=new Date();f.setHours(24,0,0,0);const m=Math.ceil((f-Date.now())/6e4);
+  if(sig)rotulo($('hinfo'),x,h);else $('hinfo').textContent=T.manana(m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min');
+  $('jugar').textContent=sig?(x.medio?T.seguir:E.hechos?T.otro:T.primero):T.libre;$('jugar').onclick=()=>ir(x.id);
+  $('pips').innerHTML=E.js.map(j=>'<i class="'+(j.r?'si':j.medio?'med':'')+'"></i>').join('');$('pips').setAttribute('aria-label',T.hechos(E.hechos));
+  $('cuenta').textContent=T.hechos(E.hechos);$('racha').textContent=E.racha?T.racha(E.racha):T.sinracha;
+  $('copiar').hidden=!E.hechos;
+  E.js.forEach((j,i)=>{const b=$('lista').children[i],q=b.querySelector('.m');b.querySelector('.t').textContent=nom(j);q.textContent=j.r||(j.medio?T.medias:T.jugar);q.className='m'+(j.r?' si':'');rotulo(b.querySelector('.d'),j,h)});
+}
+$('lista').innerHTML=J.map(j=>'<button class="j" id="j-'+j.id+'"><span class="f"><img src="img/'+j.id+'.webp" alt="" loading="lazy" width="720" height="720"><span class="m"></span></span><span class="t"></span><span class="d"></span></button>').join('');
+J.forEach((j,i)=>$('lista').children[i].onclick=()=>ir(j.id));
+/* Cada juego se abre a pantalla completa dentro de esta página; el enlace termina en #nombre-del-juego */
+const ir=id=>{if(location.hash.slice(1)===id)ruta();else location.hash=id};
+let vuelta=0;
+function ruta(){
+  const j=J.find(x=>x.id===location.hash.slice(1));if(j&&abierto===j.id)return;
+  const viejo=$('marco').querySelector('iframe');if(viejo)viejo.remove();
+  if(!abierto&&j)vuelta=scrollY;
+  abierto=j?j.id:null;$('marco').hidden=!j;$('portada').hidden=!!j;document.body.classList.toggle('juego',!!j);
+  if(!j){pinta();scrollTo(0,vuelta);return}
+  $('carga').firstElementChild.textContent=nom(j);
+  const f=document.createElement('iframe');f.title=nom(j);f.allow='clipboard-write; fullscreen; autoplay';f.style.opacity=0;
+  f.onload=()=>{f.style.opacity=1;f.focus()};f.src='juegos/'+j.id+'.html#idioma-'+(EN?'en':'es');$('marco').append(f);
+}
+const portada=()=>{location.hash='portada'};
+$('salir').onclick=portada;
+addEventListener('hashchange',ruta);
+addEventListener('message',e=>{const f=$('marco').querySelector('iframe');if(!f||e.source!==f.contentWindow||!e.data)return;const m=e.data.serie;
+  if(m!=='portada'&&m!=='siguiente'&&m!=='fin')return;
+  if(m==='portada')return portada();
+  const s=estado(),i=J.findIndex(j=>j.id===abierto),n=s.js[i].r?orden(s.js,(i+1)%12):null;
+  if(m==='siguiente')n?ir(n.id):portada();else f.contentWindow.postMessage({siguiente:n?nom(n):''},'*')});
+$('copiar').onclick=async()=>{const h=ago(0),t=T.titulo+' · '+h.getDate()+'/'+(h.getMonth()+1)+' · '+T.total(E.hechos)+'\n'+E.js.filter(j=>j.r).map(j=>j.e+' '+nom(j)+': '+j.r).join('\n')+(E.racha>1?'\n'+T.racha(E.racha):'')+'\n'+T.reto;
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent=T.copiado;setTimeout(()=>$('copiar').textContent=T.copiar,2500)}catch(e){$('txt').hidden=false;$('txt').value=t;$('txt').focus();$('txt').select()}};
+$('lang').onchange=e=>{EN=e.target.value==='en';try{localStorage.setItem('serie-idioma',EN?'en':'es')}catch(x){}$('txt').hidden=true;pinta()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!abierto)pinta()});
+setInterval(()=>{if(!abierto&&!document.hidden)pinta()},6e4);
+pinta();ruta();
+}
+</script>
+</body>
+</html>

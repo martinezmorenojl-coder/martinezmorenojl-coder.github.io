@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Los recreativos: juegos retro de deporte gratis</title>
+<meta name="description" content="Cinco juegos retro de deporte para el móvil y el ordenador: sube a por la copa, llega al mate, tira el muro, reparte agua y escapa de los defensas. Gratis.">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juegos del día">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Los recreativos: juegos retro de deporte gratis">
+<meta property="og:description" content="Cinco juegos retro de deporte para el móvil y el ordenador: sube a por la copa, llega al mate, tira el muro, reparte agua y escapa de los defensas. Gratis.">
+<link rel="canonical" href="https://martinezmorenojl-coder.github.io/recreativos/">
+<meta property="og:url" content="https://martinezmorenojl-coder.github.io/recreativos/">
+<meta property="og:image" content="https://martinezmorenojl-coder.github.io/compartir/recreativos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Los recreativos: cinco juegos retro de deporte">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--k:#1a1020;--w:#fff6e4;--r:#e8402c;--y:#ffd23e;--c:#7fd6ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--r);color:var(--k);font:18px/1.35 'Pixelify Sans',ui-monospace,Menlo,monospace;overflow-x:clip;font-variant-ligatures:none;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;border-radius:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--c);outline-offset:2px}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+#menu{min-height:100%;max-width:1060px;margin:auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:18px}
+#volver{align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:-14px;color:var(--w);font-size:19px;text-underline-offset:4px}#volver::before{content:"";border:7px solid transparent;border-right-color:var(--w);border-left:0}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(34px,9vw,60px);line-height:1;font-weight:700;color:var(--w)}
+#ops{display:flex;gap:8px}#ops button{min-height:44px;padding:0 13px;background:#b02a1c;color:var(--w);font-size:17px}#ops button[aria-pressed=true]{background:var(--w);color:var(--k)}
+#ops svg,.bar svg{display:block;width:24px;height:24px;fill:currentColor}
+main{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}article{grid-column:span 2}article:nth-child(-n+2){grid-column:span 3}
+article{background:var(--k);color:var(--w);display:flex;flex-direction:column}
+article canvas{width:100%;height:auto;aspect-ratio:224/150}
+article canvas{object-fit:cover}article>div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+h2{font-size:32px;line-height:1.05;font-weight:700}
+article p{flex:1}article p,#tecl,#k-r{font:23px/1.15 'VT323',ui-monospace,Menlo,monospace}
+.niv{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.niv button{width:44px;height:44px;background:#3a2b44;color:var(--w)}.niv button[aria-pressed=true]{background:var(--c);color:var(--k)}.niv button:disabled{color:#9a8ca3;background:#2a1d33;cursor:default}
+.go{min-height:56px;background:var(--y);color:var(--k);font-size:24px;font-weight:700;box-shadow:inset 0 -5px 0 #d8911c}.go:active{box-shadow:none;transform:translateY(2px)}
+@media(max-width:800px){main{grid-template-columns:repeat(2,minmax(0,1fr))}article,article:nth-child(-n+2){grid-column:auto}article:last-child:nth-child(odd){grid-column:span 2}article:last-child:nth-child(odd) canvas{aspect-ratio:224/75}}
+@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}article:last-child:nth-child(odd){grid-column:auto}article canvas,article:last-child:nth-child(odd) canvas{aspect-ratio:224/110}article>div{padding:14px 16px 16px;gap:10px}h2{font-size:29px}}
+/* Partida */
+#juego{position:fixed;inset:0;background:var(--k);color:var(--w);display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+.bar{width:100%;max-width:640px;display:flex;justify-content:space-between;padding:0 6px;flex:none}.bar button{min-width:48px;height:46px;background:none;display:grid;place-items:center}.bar span{display:flex}
+#pan{flex:1;width:100%;min-height:0;position:relative;display:grid;place-items:center}
+#tele{outline:0}
+#mandos{flex:none;width:100%;max-width:560px;height:clamp(150px,27vh,216px);display:flex;align-items:center;justify-content:space-between;padding:8px 20px 14px;background:var(--r)}
+#cruz{position:relative;height:100%;aspect-ratio:1;max-height:176px;touch-action:none}
+#cruz i{position:absolute;background:var(--k);width:34%;height:34%;display:grid;place-items:center}#cruz i svg{width:55%;fill:var(--w)}#cruz i.on{background:#4b3a57}
+#cruz .u{left:33%;top:0}#cruz .d{left:33%;bottom:0}#cruz .l{left:0;top:33%}#cruz .r{right:0;top:33%}#cruz .m{left:33%;top:33%}
+#cruz.dos{aspect-ratio:auto;width:54%;max-width:236px}#cruz.dos .u,#cruz.dos .d,#cruz.dos .m{display:none}#cruz.dos .l,#cruz.dos .r{width:47%;height:64%;top:18%}#cruz.dos svg{width:40%}
+#mandos.cruz{justify-content:center}#mandos.cruz #salta{display:none}#mandos.cruz #cruz{max-height:196px}#mandos.raqueta #cruz{display:none}#mandos.raqueta #salta{display:none}#pista{display:none;flex:1;align-self:stretch;background:var(--k);color:#d9cbe0;place-items:center;text-align:center;font:23px/1.15 'VT323',ui-monospace,Menlo,monospace;padding:10px;touch-action:none}#mandos.raqueta #pista{display:grid}
+#salta{width:122px;height:122px;max-height:100%;aspect-ratio:1;border-radius:50%;background:var(--y);color:var(--k);font-size:23px;font-weight:700;box-shadow:inset 0 -8px 0 #d8911c;touch-action:none}#salta.on{box-shadow:none;background:#f0b92c}
+#tecl{flex:none;padding:10px;text-align:center;color:#d9cbe0}
+#capa{position:absolute;inset:0;display:grid;place-items:center;background:#1a1020cc;padding:16px}
+#capa div{background:var(--w);color:var(--k);padding:22px;width:min(320px,100%);display:grid;gap:12px;text-align:center}#capa h2{font-size:34px}#capa b{font-size:clamp(24px,8vw,34px);line-height:1;font-weight:700}
+#capa button{min-height:50px;background:var(--k);color:var(--w)}#capa .go{background:var(--y);color:var(--k)}
+@media(hover:hover) and (pointer:fine){#mandos{display:none}}
+@media not all and (hover:hover) and (pointer:fine){#tecl{display:none}}
+@media(hover:none) and (orientation:landscape){#mandos{position:absolute;bottom:env(safe-area-inset-bottom);height:170px;max-width:none;background:none;pointer-events:none;padding:8px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}#mandos>*{pointer-events:auto}#mandos.cruz{justify-content:flex-start}#mandos.raqueta{pointer-events:auto;height:100%;padding:0}#mandos.raqueta #pista{background:none;color:transparent}#cruz i{background:var(--r)}#cruz i.on{background:#b02a1c}.bar{position:absolute;max-width:none;top:env(safe-area-inset-top);pointer-events:none;z-index:1}.bar button{pointer-events:auto}}
+</style>
+</head>
+<body>
+<div id="menu">
+<a id="volver" href="../">Más juegos</a>
+<header><h1 id="tit">Los recreativos</h1><div id="ops"><button id="es" lang="es" aria-pressed="true">Español</button><button id="en" lang="en" aria-pressed="false">English</button><button id="son1" class="son" aria-label="Sonido"></button></div></header>
+<main id="lista"></main>
+</div>
+<section id="juego" hidden>
+<div class="bar"><button id="sale"><svg viewBox="0 0 24 24"><path d="M14 4h4v4h-4v4h-4v0h4v4h4v4h-4v-4h-4v-4H6v-0-0h4V8h4z"/><path d="M6 10h4v4H6z"/></svg></button><span><button id="son2" class="son"></button><button id="pausa"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></span></div>
+<div id="pan"><canvas id="tele" width="224" height="256" tabindex="-1"></canvas><div id="capa" hidden><div role="dialog" aria-labelledby="k-t"><h2 id="k-t"></h2><b id="k-p"></b><p id="k-r"></p><button class="go" id="k-si"></button><button id="k-no"></button></div></div></div>
+<div id="mandos"><div id="cruz"><i class="m"></i><i class="u"><svg viewBox="0 0 10 10"><path d="M4 2h2v2h2v2h2v2H0V6h2V4h2z"/></svg></i><i class="d"><svg viewBox="0 0 10 10"><path d="M0 2h10v2H8v2H6v2H4V6H2V4H0z"/></svg></i><i class="l"><svg viewBox="0 0 10 10"><path d="M8 0v10H6V8H4V6H2V4h2V2h2V0z"/></svg></i><i class="r"><svg viewBox="0 0 10 10"><path d="M2 0h2v2h2v2h2v2H6v2H4v2H2z"/></svg></i></div><button id="salta"></button><div id="pista"></div></div>
+<p id="tecl"></p>
+</section>
+<script src="letra.js"></script>
+<script src="motor.js"></script>
+<script src="dibujos.js"></script>
+<script src="copa.js"></script>
+<script src="mate.js"></script>
+<script src="comun.js"></script>
+<script src="muro.js"></script>
+<script src="agua.js"></script>
+<script src="yarda.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

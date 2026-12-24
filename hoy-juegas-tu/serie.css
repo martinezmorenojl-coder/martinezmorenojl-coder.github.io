@@ -1,0 +1,43 @@
+/* Aspecto común de la serie. Se carga después del estilo de cada juego. */
+:root{--ink:#111111;--main:#ffdd04;--verde:#008e67;--menta:#23ffbe;--soft:#333333;--sun:#ffdd04;--straw:#ffdd04;--volt:#ffdd04;--mint:#008e67;--ball:#ffdd04;--pink:#ffdd04;--red:#ffdd04;--tit:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+body{font-family:Barlow,system-ui,sans-serif;font-weight:500}
+button{border-radius:12px;font-family:Barlow,system-ui,sans-serif;font-weight:700}
+#home button,#over button,#pause button,#corner button{font-size:17px;min-height:50px;box-shadow:none;background:var(--soft);color:#fff}
+#home button.main,#over button.main,#pause button.main,#corner button.main{font-size:20px;min-height:56px;background:var(--main);color:var(--ink)}
+#home button.main:active,#over button.main:active,#pause button.main:active{transform:none;box-shadow:none;filter:brightness(.92)}
+#home button:focus-visible,#over button:focus-visible,#pause button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:none}
+#home{justify-content:space-between;gap:14px;padding:calc(66px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#over{padding:14px}
+#home h1{font:italic 800 clamp(54px,17vw,92px)/.86 var(--tit);color:#fff;text-align:center;text-wrap:balance;transform:none;text-shadow:none;-webkit-text-stroke:11px var(--ink);paint-order:stroke fill;stroke-linejoin:round}
+.card{background:#1f1f1f;color:#fff;border-radius:18px;padding:16px;gap:11px;box-shadow:none}
+.card h2,#stage,#what:not(p),#rank:not(ol),.who b{font:700 25px/1.1 var(--tit)}
+#num{font-family:var(--tit);font-weight:800;font-style:italic}
+#week{gap:4px;font-size:13px}
+#week b{background:var(--soft);width:auto;height:34px;margin:2px 0 0;border-radius:9px;font:700 19px/1 var(--tit)}
+#week .today b{box-shadow:0 0 0 3px var(--main)}
+#hud button,#tools button,#btns button,#rt button{border-radius:12px;background:#111111e0}
+#txt{font-family:Barlow,sans-serif;border-radius:10px}
+#serie{position:fixed;z-index:9;left:12px;top:calc(10px + env(safe-area-inset-top,0px));min-height:46px;padding:0 16px 0 10px;display:flex;align-items:center;gap:6px;background:#111111e0;color:#fff;font-size:16px}
+#serie svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#sig{display:grid;gap:10px;border-top:2px solid var(--soft);padding-top:12px}
+#over #sig .sig{background:#025541;color:#fff}
+@media(max-height:640px){#home{justify-content:flex-start;padding-top:62px}#home h1{font-size:46px}#home h1 br{display:none}}
+/* Detalles que en cada juego iban con su propio color */
+#over #num{color:var(--menta)}
+#week b{color:#fff}
+#week .on b{background:var(--verde);color:#fff}
+#week .win b,#week .won b,#week .under b{background:var(--main);color:var(--ink)}
+#week .lost b{background:#5a5a5a;color:#fff}
+#rank .me,#rank li.me{background:var(--main)!important;color:var(--ink)}
+#strip b,#strip span,#marks i,#marks div{color:#fff}
+#marks i.ok,#marks i.hot,#marks i.one,#marks i.p3,#marks i.p1,#strip b.u,#strip b.n,#strip .sand,#strip .water,#strip .in,#strip .hi,#strip .end{color:var(--ink)}
+#strip b:not([class]) svg,#strip .qx svg{stroke:#fff}
+#bar,#strip b:not([class]),#strip b[class=""]{background:var(--soft)}
+#atk{background:var(--verde);box-shadow:0 7px 0 #025541}#atk.on{background:#007555;box-shadow:0 2px 0 #025541}
+#pad #go{background:var(--verde);color:#fff}#pad #go.on{background:#007555}#pad #go.brk{background:var(--main);color:var(--ink)}#pad #go.now{background:#ff4a1c;color:#1a0600}
+#en.low i,#marks i.g,#strip .n,#strip .q0 i{background:#ff5a45}
+#state.s{background:var(--main);color:var(--ink)}
+#strip i.s,.key i.s,#en i.s{background:#ff7a3d}
+#dots i.hot,#marks i.hot{background:#ff9a4d}
+#me i{background:#e8273f}.falls b.x{background:#e8273f}#marks div.w{background:var(--verde)}
+#gap.dn{color:#ffb0a6}

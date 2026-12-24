@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://martinezmorenojl-coder.github.io/sitemap.xml
+Sitemap: https://martinezmorenojl-coder.github.io/diez-de-diez/sitemap.xml
