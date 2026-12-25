@@ -36,16 +36,22 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 h1{font-size:clamp(34px,9vw,60px);line-height:1;font-weight:700;color:var(--w)}
 #ops{display:flex;gap:8px}#ops button{min-height:44px;padding:0 13px;background:#b02a1c;color:var(--w);font-size:17px}#ops button[aria-pressed=true]{background:var(--w);color:var(--k)}
 #ops svg,.bar svg{display:block;width:24px;height:24px;fill:currentColor}
-main{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}article{grid-column:span 2}article:nth-child(-n+2){grid-column:span 3}
-article{background:var(--k);color:var(--w);display:flex;flex-direction:column}
-article canvas{width:100%;height:auto;aspect-ratio:224/150}
-article canvas{object-fit:cover}article>div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+#hero{background:var(--k);color:var(--w);display:grid}
+#hero canvas{width:100%;height:auto}
+#hero>div{padding:16px 18px 18px;display:grid;gap:10px;align-content:center}
 h2{font-size:32px;line-height:1.05;font-weight:700}
-article p{flex:1}article p,#tecl,#k-r{font:23px/1.15 'VT323',ui-monospace,Menlo,monospace}
-.niv{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.niv button{width:44px;height:44px;background:#3a2b44;color:var(--w)}.niv button[aria-pressed=true]{background:var(--c);color:var(--k)}.niv button:disabled{color:#9a8ca3;background:#2a1d33;cursor:default}
-.go{min-height:56px;background:var(--y);color:var(--k);font-size:24px;font-weight:700;box-shadow:inset 0 -5px 0 #d8911c}.go:active{box-shadow:none;transform:translateY(2px)}
-@media(max-width:800px){main{grid-template-columns:repeat(2,minmax(0,1fr))}article,article:nth-child(-n+2){grid-column:auto}article:last-child:nth-child(odd){grid-column:span 2}article:last-child:nth-child(odd) canvas{aspect-ratio:224/75}}
-@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}article:last-child:nth-child(odd){grid-column:auto}article canvas,article:last-child:nth-child(odd) canvas{aspect-ratio:224/110}article>div{padding:14px 16px 16px;gap:10px}h2{font-size:29px}}
+#hero p,#tecl,#k-r,.j span{font:23px/1.15 'VT323',ui-monospace,Menlo,monospace}
+#hero .dep,.j .dep{color:var(--c)}
+.niv{display:flex;gap:8px;align-items:center;justify-content:center}.niv button{width:48px;color:var(--k)!important;background:#e2d5c0!important}.niv button[aria-pressed=true]{background:var(--c)!important}
+.go{min-height:56px;padding:0 22px;background:var(--y);color:var(--k);font-size:24px;font-weight:700;box-shadow:inset 0 -5px 0 #d8911c}.go:active{box-shadow:none;transform:translateY(2px)}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.j{display:flex;flex-direction:column;padding:0;background:var(--k);color:var(--w);text-align:left}
+.j canvas{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.j>span{padding:12px 12px 14px;display:grid;gap:4px;align-content:start;flex:1}
+.j b{font:700 23px/1.05 'Pixelify Sans',ui-monospace,Menlo,monospace}
+.j:last-child canvas{aspect-ratio:2}.j:last-child{grid-column:span 2}
+@media(hover:hover){.j:hover b{color:var(--y)}}
+@media(min-width:760px){#hero{grid-template-columns:1.5fr 1fr}#hero>div{padding:28px}#hero .go{justify-self:start;min-width:190px}main{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.j:last-child{grid-column:auto}.j:last-child canvas{aspect-ratio:1}}
 /* Partida */
 #juego{position:fixed;inset:0;background:var(--k);color:var(--w);display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
 .bar{width:100%;max-width:640px;display:flex;justify-content:space-between;padding:0 6px;flex:none}.bar button{min-width:48px;height:46px;background:none;display:grid;place-items:center}.bar span{display:flex}
@@ -60,7 +66,7 @@ article p{flex:1}article p,#tecl,#k-r{font:23px/1.15 'VT323',ui-monospace,Menlo,
 #salta{width:122px;height:122px;max-height:100%;aspect-ratio:1;border-radius:50%;background:var(--y);color:var(--k);font-size:23px;font-weight:700;box-shadow:inset 0 -8px 0 #d8911c;touch-action:none}#salta.on{box-shadow:none;background:#f0b92c}
 #tecl{flex:none;padding:10px;text-align:center;color:#d9cbe0}
 #capa{position:absolute;inset:0;display:grid;place-items:center;background:#1a1020cc;padding:16px}
-#capa div{background:var(--w);color:var(--k);padding:22px;width:min(320px,100%);display:grid;gap:12px;text-align:center}#capa h2{font-size:34px}#capa b{font-size:clamp(24px,8vw,34px);line-height:1;font-weight:700}
+#capa>div{background:var(--w);color:var(--k);padding:22px;width:min(320px,100%);display:grid;gap:12px;text-align:center}#capa h2{font-size:34px}#capa b{font-size:clamp(24px,8vw,34px);line-height:1;font-weight:700}
 #capa button{min-height:50px;background:var(--k);color:var(--w)}#capa .go{background:var(--y);color:var(--k)}
 @media(hover:hover) and (pointer:fine){#mandos{display:none}}
 @media not all and (hover:hover) and (pointer:fine){#tecl{display:none}}
@@ -71,11 +77,12 @@ article p{flex:1}article p,#tecl,#k-r{font:23px/1.15 'VT323',ui-monospace,Menlo,
 <div id="menu">
 <a id="volver" href="../">Más juegos</a>
 <header><h1 id="tit">Los recreativos</h1><div id="ops"><button id="es" lang="es" aria-pressed="true">Español</button><button id="en" lang="en" aria-pressed="false">English</button><button id="son1" class="son" aria-label="Sonido"></button></div></header>
+<section id="hero"><canvas id="cartel" width="224" height="136" aria-hidden="true"></canvas><div><p id="h-hoy"></p><h2 id="h-t"></h2><p id="h-p"></p><button class="go" id="h-go"></button></div></section>
 <main id="lista"></main>
 </div>
 <section id="juego" hidden>
 <div class="bar"><button id="sale"><svg viewBox="0 0 24 24"><path d="M14 4h4v4h-4v4h-4v0h4v4h4v4h-4v-4h-4v-4H6v-0-0h4V8h4z"/><path d="M6 10h4v4H6z"/></svg></button><span><button id="son2" class="son"></button><button id="pausa"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></span></div>
-<div id="pan"><canvas id="tele" width="224" height="256" tabindex="-1"></canvas><div id="capa" hidden><div role="dialog" aria-labelledby="k-t"><h2 id="k-t"></h2><b id="k-p"></b><p id="k-r"></p><button class="go" id="k-si"></button><button id="k-no"></button></div></div></div>
+<div id="pan"><canvas id="tele" width="224" height="256" tabindex="-1"></canvas><div id="capa" hidden><div role="dialog" aria-labelledby="k-t"><h2 id="k-t"></h2><b id="k-p"></b><p id="k-r"></p><div class="niv" id="k-n" hidden></div><button class="go" id="k-si"></button><button id="k-no"></button></div></div></div>
 <div id="mandos"><div id="cruz"><i class="m"></i><i class="u"><svg viewBox="0 0 10 10"><path d="M4 2h2v2h2v2h2v2H0V6h2V4h2z"/></svg></i><i class="d"><svg viewBox="0 0 10 10"><path d="M0 2h10v2H8v2H6v2H4V6H2V4H0z"/></svg></i><i class="l"><svg viewBox="0 0 10 10"><path d="M8 0v10H6V8H4V6H2V4h2V2h2V0z"/></svg></i><i class="r"><svg viewBox="0 0 10 10"><path d="M2 0h2v2h2v2h2v2H6v2H4v2H2z"/></svg></i></div><button id="salta"></button><div id="pista"></div></div>
 <p id="tecl"></p>
 </section>
