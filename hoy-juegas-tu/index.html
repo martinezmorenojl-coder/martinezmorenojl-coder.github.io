@@ -36,7 +36,8 @@ button:active{filter:brightness(.93)}
 :focus-visible{outline:3px solid var(--ama);outline-offset:3px}
 .main:focus-visible{outline-color:#fff}
 #cab{background:var(--verde)}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:18px 14px}
+.ini{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:#fff;font-weight:700;text-underline-offset:4px}.ini::before{content:"";width:9px;height:9px;margin-left:3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:8px 14px}
 h1{font-size:clamp(46px,14vw,76px);line-height:.82}
 header p{text-align:right;line-height:1.25}
 #lado{display:grid;justify-items:end;gap:10px}
@@ -77,11 +78,11 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 <div id="portada">
-  <div id="cab"><header class="w"><h1 id="tit">Hoy<br>juegas tú</h1><div id="lado"><select id="lang" aria-label="Idioma"><option value="es">🇪🇸 Español</option><option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 English</option></select><p id="fecha"></p></div></header></div>
+  <div id="cab"><div class="w"><a class="ini" href="../" data-t="ini"></a></div><header class="w"><h1 id="tit">Hoy<br>juegas tú</h1><div id="lado"><select id="lang" aria-label="Idioma"><option value="es">🇪🇸 Español</option><option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 English</option></select><p id="fecha"></p></div></header></div>
   <section id="hoy" data-l="sig"><img id="himg" alt=""><div class="w"><div class="in"><div><h2 id="hname"></h2><p id="hinfo"></p></div><button class="main" id="jugar"></button></div></div></section>
   <section id="dia" data-l="dia"><div class="w"><div id="pips" role="img"></div><div class="fila"><div><p id="cuenta"></p><p id="racha"></p></div><button id="copiar" data-t="copiar"></button></div><textarea id="txt" readonly hidden data-l="txt"></textarea></div></section>
   <main class="w" id="lista"></main>
-  <footer><div class="w"><p data-t="pie1"></p><p data-t="pie2"></p><p><a href="../" data-t="mas" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700"></a></p></div></footer>
+  <footer><div class="w"><p data-t="pie1"></p><p data-t="pie2"></p><p><a class="ini" href="../" data-t="mas" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700"></a></p></div></footer>
 </div>
 <div id="marco" hidden><div id="carga"><h2></h2><button id="salir" data-t="todos"></button></div></div>
 <script src="idioma.js"></script>
@@ -91,11 +92,11 @@ const $=i=>document.getElementById(i);
 /* Textos de la portada en los dos idiomas; T es el que está en uso */
 const TX={
 es:{titulo:'Hoy juegas tú',cab:'Hoy<br>juegas tú',idioma:'Idioma',sig:'Siguiente reto',dia:'Tu día',txt:'Texto para compartir',copiar:'Copiar mi día',copiado:'Copiado',todos:'Todos los juegos',
- mas:'Más juegos',pie1:'Cada día, doce retos nuevos, iguales para todos. Juegos gratuitos, sin premios ni apuestas.',pie2:'Prototipo de una propuesta independiente. No es una página oficial de ninguna marca. Los resultados se guardan solo en este navegador.',
+ ini:'Juegos del día',mas:'Más juegos',pie1:'Cada día, doce retos nuevos, iguales para todos. Juegos gratuitos, sin premios ni apuestas.',pie2:'Prototipo de una propuesta independiente. No es una página oficial de ninguna marca. Los resultados se guardan solo en este navegador.',
  doce:'¡Doce de doce!',manana:t=>'Mañana hay doce retos nuevos. Faltan '+t+'.',seguir:'Seguir el reto',otro:'Jugar el siguiente reto',primero:'Jugar el primer reto',libre:'Seguir jugando por libre',
  hechos:n=>n+' de 12 retos hechos',racha:n=>'Racha: '+pl(n,'día','días'),sinracha:'Con un reto al día empieza tu racha',medias:'A medias',jugar:'Por jugar',hecho:'Hecho',total:n=>n+' de 12',reto:'¿Me superas?'},
 en:{titulo:'You’re Up Today',cab:'You’re<br>Up Today',idioma:'Language',sig:'Next challenge',dia:'Your day',txt:'Text to share',copiar:'Copy my day',copiado:'Copied',todos:'All games',
- mas:'More games',pie1:'Twelve new challenges every day, the same for everyone. Free games, with no prizes and no betting.',pie2:'Prototype of an independent proposal. This is not an official page of any brand. Results are saved only in this browser.',
+ ini:'Games of the day',mas:'More games',pie1:'Twelve new challenges every day, the same for everyone. Free games, with no prizes and no betting.',pie2:'Prototype of an independent proposal. This is not an official page of any brand. Results are saved only in this browser.',
  doce:'Twelve out of twelve!',manana:t=>'Twelve new challenges tomorrow, in '+t+'.',seguir:'Resume challenge',otro:'Play the next challenge',primero:'Play the first challenge',libre:'Keep playing for fun',
  hechos:n=>n+' of 12 challenges done',racha:n=>'Streak: '+pl(n,'day','days'),sinracha:'Play one challenge a day to build a streak',medias:'In progress',jugar:'To play',hecho:'Done',total:n=>n+' of 12',reto:'Can you beat me?'}};
 let T=TX[EN?'en':'es'];
@@ -148,6 +149,7 @@ const rotulo=(el,j,h)=>{const b=document.createElement('b');b.textContent=EN?j.s
 function pinta(){
   T=TX[EN?'en':'es'];document.documentElement.lang=$('lang').value=EN?'en':'es';document.title=T.titulo;$('tit').innerHTML=T.cab;$('lang').setAttribute('aria-label',T.idioma);
   document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',T[e.dataset.l]));document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+  document.querySelectorAll('.ini').forEach(a=>a.href=a.href.replace(/#.*|$/,'#idioma-'+(EN?'en':'es')));
   E=estado();const loc=EN?'en-GB':'es-ES',h=ago(0),sig=orden(E.js,pones()),x=sig||E.js[pones()];
   $('fecha').innerHTML='';$('fecha').append(h.toLocaleDateString(loc,{weekday:'long'}).replace(/^./,c=>c.toUpperCase()),document.createElement('br'),h.toLocaleDateString(loc,{day:'numeric',month:'long'}));
   $('himg').src='img/'+x.id+'.webp';$('hname').textContent=sig?nom(x):T.doce;

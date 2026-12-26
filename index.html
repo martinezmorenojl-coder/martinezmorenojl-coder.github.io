@@ -68,7 +68,9 @@ const pon=l=>{const en=l==='en';document.documentElement.lang=l;document.title=e
   document.querySelectorAll('a[href*="#"]').forEach(a=>a.href=a.href.replace(/-(es|en)$/,'-'+l));
   for(const i of['es','en'])$(i).setAttribute('aria-pressed',i===l)};
 let l=/^en/i.test(navigator.language||'')?'en':'es';try{const g=localStorage.getItem(LS);if(g==='es'||g==='en')l=g}catch(e){}
-for(const i of['es','en'])$(i).onclick=()=>{try{localStorage.setItem(LS,i)}catch(e){}pon(i)};
+/* Al volver de un juego, su enlace trae el idioma: #idioma-es o #idioma-en */
+{const h=/^#idioma-(es|en)$/.exec(location.hash);if(h){l=h[1];try{localStorage.setItem(LS,l)}catch(e){}}}
+for(const i of['es','en'])$(i).onclick=()=>{try{localStorage.setItem(LS,i)}catch(e){}if(location.hash)location.hash='idioma-'+i;pon(i)};
 pon(l);
 }
 </script>

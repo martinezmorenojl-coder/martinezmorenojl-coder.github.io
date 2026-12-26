@@ -80,7 +80,7 @@ $('k-no').onclick=$('sale').onclick=()=>{if(S&&S.puntos>record(S.j))guarda('recr
 $('pausa').onclick=()=>pausa(!pau);
 for(const b of document.querySelectorAll('.son'))b.onclick=()=>{SON.cambia();icono()};
 for(const i of['es','en'])$(i).onclick=()=>{l=i;guarda('serie-idioma',i);menu();vuelta()};
-function vuelta(){$('volver').textContent=l==='en'?'More games':'Más juegos'}vuelta();
+function vuelta(){const a=$('volver');a.textContent=l==='en'?'Games of the day':'Juegos del día';a.href=a.href.replace(/#.*|$/,'#idioma-'+l)}vuelta();
 /* Antes de jugar: de qué va, y el nivel si ya hay más de uno abierto */
 function presenta(j,n){elegido[j]=n;abre(j,n);pausa(true);capa(T['n'+may[j]],T[j][n-1],T['p'+may[j]],T.jugar);const a=abiertos(j);$('k-n').hidden=a<2;
   $('k-n').innerHTML='<span>'+T.niveles+'</span>'+[1,2,3].slice(0,a).map(i=>`<button data-n="${i}" aria-label="${T.niveles} ${i}" aria-pressed="${i===n}">${i}</button>`).join('')}

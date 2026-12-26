@@ -31,7 +31,8 @@ button{font:700 16px/1.15 var(--f);color:var(--ink);background:var(--bl);border:
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .w{max-width:1080px;margin:auto;padding-inline:18px}
-header .w{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-block:20px 16px}
+.ini{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:inherit;font-weight:700;text-underline-offset:4px}.ini::before{content:"";width:9px;height:9px;margin-left:3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
+header .w{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-block:8px 16px}
 h1{font-size:clamp(38px,11.5vw,72px)}
 #fecha{text-align:right;line-height:1.25}
 @media(max-width:350px){h1{font-size:34px}}
@@ -164,13 +165,14 @@ textarea{width:100%;height:120px;font:16px/1.4 var(--f);border:0;border-radius:1
 </head>
 <body>
 <main id="portada">
+  <div class="w"><a class="ini" href="../" data-en="Games of the day">Juegos del día</a></div>
   <header><div class="w"><h1 data-en="Time-<br>out">Tiempo<br>muerto</h1><div id="lado"><div id="ajustes"><select id="idioma" aria-label="Idioma" data-en-label="Language"><option value="es">🇪🇸 Español</option><option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 English</option></select></div><p id="fecha"></p></div></div></header>
   <div id="clasicos"><button class="t" id="b-crucigrama"><h2 data-en="Crossword">Crucigrama</h2><span id="d-crucigrama"></span><span class="e"></span></button><button class="t" id="b-autodefinido"><h2 data-en="Arrow&shy;word">Auto&shy;definido</h2><span id="d-autodefinido"></span><span class="e"></span></button><button class="t" id="b-busca"><h2 data-en="Word search">Sopa de letras</h2><span id="d-busca"></span><span class="e"></span></button><button class="t" id="b-sudoku"><h2>Sudoku</h2><span id="d-sudoku"></span><span class="e"></span></button><button class="t" id="b-clave"><h2 data-en="Codeword">En clave</h2><span id="d-clave"></span><span class="e"></span></button><button class="t" id="b-cadena"><h2 data-en="Word chain">Encade&shy;nadas</h2><span id="d-cadena"></span><span class="e"></span></button></div>
   <h2 class="w casa" data-en="House games">Juegos de la casa</h2>
   <button class="b" id="b-pases"><span class="w"><span><h2 data-en="Everyone Gets a Touch">Todos la tocan</h2><span data-en="Find the move in which the ball visits every player once.">Encuentra la jugada en la que el balón pasa una vez por cada jugador.</span><br><span class="e"></span></span><span id="d-pases"></span></span></button>
   <button class="b" id="b-quinteto"><span class="w"><span><h2 data-en="Starting Five">Quinteto</h2><span data-en="Five clues and 25 letters, with none to spare.">Cinco definiciones y 25 letras. No sobra ninguna.</span><br><span class="e"></span></span><span id="d-quinteto"></span></span></button>
   <button class="b" id="b-zona"><span class="w"><span><h2 data-en="Mixed Zone">Zona mixta</h2><span data-en="A themed word search where every letter counts.">Una sopa de letras con tema que se llena entera.</span><br><span class="e"></span></span><span id="d-zona"></span></span></button>
-  <footer><div class="w"><p id="racha"></p><button id="copiar" data-en="Copy my result">Copiar mi resultado</button><textarea id="txt" readonly hidden aria-label="Texto para compartir" data-en-label="Text to share"></textarea><p data-en="All nine puzzles change every day. Your games are saved only in this browser.">Cada día cambian los nueve pasatiempos. Tus partidas se guardan solo en este navegador.</p><a href="../" data-en="More games" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700">Más juegos</a></div></footer>
+  <footer><div class="w"><p id="racha"></p><button id="copiar" data-en="Copy my result">Copiar mi resultado</button><textarea id="txt" readonly hidden aria-label="Texto para compartir" data-en-label="Text to share"></textarea><p data-en="All nine puzzles change every day. Your games are saved only in this browser.">Cada día cambian los nueve pasatiempos. Tus partidas se guardan solo en este navegador.</p><a class="ini" href="../" data-en="More games" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700">Más juegos</a></div></footer>
 </main>
 
 <section class="j" id="cruz" hidden><div class="c">
@@ -320,6 +322,7 @@ const pis=n=>pl(n,TR('pista','hint'),TR('pistas','hints')),conPis=e=>e.h?TR(' co
 function ponIdioma(){({QS,ZS,DEFA,DEF,CRUCES,CAD,SOPAS}=DATOS[EN?'en':'es']);TECLAS=['QWERTYUIOP',EN?'ASDFGHJKL':'ASDFGHJKLÑ','ZXCVBNM'];
   document.documentElement.lang=TR('es','en');document.title=TR('Tiempo muerto','Time-out');$('idioma').value=TR('es','en');
   document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=TR(e.dataset.es,e.dataset.en)});
+  document.querySelectorAll('.ini').forEach(a=>a.href=a.href.replace(/#.*|$/,'#idioma-'+TR('es','en')));
   document.querySelectorAll('[data-en-label]').forEach(e=>{e.dataset.esLabel??=e.getAttribute('aria-label');e.setAttribute('aria-label',TR(e.dataset.esLabel,e.dataset.enLabel))})}
 
 /* ---------- Partidas guardadas ---------- */
