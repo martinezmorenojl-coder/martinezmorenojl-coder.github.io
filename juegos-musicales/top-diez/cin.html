@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html data-diario lang="es">
+<head>
+<meta charset="utf-8">
+<title>Top diez: Cine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fuentes/f3f67c1a.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b56b3,#062a57);--deep:light-dark(#08407f,#031a38);--slot:light-dark(#052856,#020f22);--gold:#f6c544;--ink:#f2f7ff;--muted:light-dark(#d3e3ff,#a4bbdd);--bad:#ffb0a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--deep);border-bottom:6px solid var(--gold)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+h1{font:400 clamp(34px,6vw,48px)/1.05 var(--f);margin:0;letter-spacing:.5px;color:var(--gold)}
+h1 small{display:block;font:600 14px/1.3 var(--f);color:var(--muted);letter-spacing:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:700}
+nav button[aria-pressed=true],.btn.main{background:var(--gold);color:#052856}
+main{padding-block:20px 48px}
+.q{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.q h2{font:400 clamp(26px,4.6vw,38px)/1.08 var(--f);margin:0;letter-spacing:.3px}
+.q p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.lives{display:flex;gap:6px;align-items:center;font-weight:700}
+.ball{width:26px;height:26px}
+.ball.lost{opacity:.22}
+.board{display:grid;gap:6px;padding:12px;background:var(--deep);border-radius:14px;box-shadow:inset 0 0 0 2px #0004}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:46px;padding:0 14px 0 0;background:var(--slot);border-radius:8px;overflow:hidden}
+.row b{align-self:stretch;display:grid;place-items:center;background:#0005;color:var(--gold);font:400 24px var(--f)}
+.row span{font-weight:700;font-size:17px}
+.row em{font-style:normal;color:var(--muted);font-size:14px;text-align:end}
+.row.hit{background:var(--gold);color:#052856}.row.new{animation:pop .35s}
+.row.hit b{background:#052856;color:var(--gold)}
+.row.hit em{color:#08407f}
+.row.miss span{color:var(--muted);font-weight:600}
+@keyframes pop{from{transform:scale(.96)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.row.new{animation:none}}
+form{position:relative;display:flex;gap:8px;margin:16px 0 6px}
+input{flex:1;font:16px var(--f);min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--gold);background:var(--slot);color:var(--ink)}
+input::placeholder{color:var(--muted)}
+#sug{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#f2f7ff;color:#031a38;border-radius:10px;box-shadow:0 8px 24px #0006;z-index:5}
+#sug:empty{display:none}
+#sug li{padding:10px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+#sug li[aria-selected=true],#sug li:hover{background:var(--gold)}
+#msg{min-height:26px;font-weight:600;margin:0 0 10px}
+#msg.bad{color:var(--bad)}#msg.good{color:var(--gold)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.end{margin-top:16px;padding:18px;border-radius:14px;background:var(--gold);color:#052856}
+.end h3{font:400 30px/1.1 var(--f);margin:0 0 6px}
+.end p{margin:0 0 12px}
+.end .btn{border-color:#052856;color:#052856}
+.end .btn.main{background:#052856;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{text-align:start;padding:16px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.card strong{font:400 21px/1.15 var(--f);letter-spacing:.3px}
+.card small{color:var(--muted);font-size:14px}
+.card:hover{background:var(--slot)}
+.gt{font:400 24px/1.1 var(--f);letter-spacing:.3px;margin:28px 0 10px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);color:#052856}
+.how{margin-top:28px;color:var(--muted);font-size:15px}
+.how h3{color:var(--ink);font-size:17px;margin:0 0 4px}
+.how ol{margin:0;padding-inline-start:20px}
+footer{font-size:13px;color:var(--muted);padding:0 0 28px}
+[hidden]{display:none!important}
+
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#27113f;--deep:#43245f;--slot:#43245f;--gold:#ffd84d;--ink:#fff6ea;--muted:#d9c6ec;--bad:#ff9db3;--dark:#27113f;--f:Rubik,Commissioner,system-ui,sans-serif}
+body{position:relative;font-family:var(--f)}
+.wrap{max-width:820px}
+#toHome{display:inline-flex!important;align-items:center;min-height:48px;background:none!important;color:var(--ink)!important;font:600 15px/1 var(--f)!important;padding:0 16px!important}
+header{background:none;border:0;box-shadow:none}
+.top{padding:0 16px 14px}
+h1{color:var(--ink);font:900 26px/1.1 var(--f);letter-spacing:-.02em}
+h1 small{font:500 14px/1.3 var(--f)}
+nav{gap:8px}
+nav button,.btn{border:0;border-radius:24px;min-height:46px;padding:0 20px;background:var(--deep);color:var(--ink)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.btn.main{background:var(--gold);color:var(--dark)}
+main{padding-block:0 48px}
+.q{position:relative;overflow:hidden;background:var(--gold);color:var(--dark);border-radius:28px;padding:20px 22px;margin-bottom:12px}
+.q>div{position:relative;z-index:1}
+.q>div:first-child{flex:1 1 100%}
+.q h2,.end h3{font:900 clamp(25px,4.6vw,38px)/1.06 var(--f);letter-spacing:-.03em;text-wrap:balance}
+.q p{color:var(--dark);margin-top:8px;max-width:62ch}
+#game .q{padding-bottom:18px}
+#game .q::after{content:"";position:absolute;right:6px;bottom:-34px;width:112px;height:112px;transform:rotate(-10deg);background:var(--disco) center/contain no-repeat}
+#game .q p{padding-right:0}
+.lives{min-height:36px;padding-right:120px}
+.ball{width:18px;height:25px;border-radius:4px;background:var(--dark)}
+.ball>*{display:none}
+.ball.lost{opacity:1;background:#ff5d84;box-shadow:inset 0 0 0 2px var(--dark)}
+.board{padding:0;background:none;box-shadow:none;border-radius:0}
+.row{grid-template-columns:46px minmax(0,1fr) auto;border-radius:23px;padding-right:18px}
+.row b{background:none;color:#cdb4e6;font:900 20px var(--f)}
+.row.hit{background:var(--ink);color:var(--dark)}
+.row.hit b{background:none;color:var(--dark)}
+.row.hit em{color:var(--dark);font-weight:600}
+.row.miss{background:#ff6f91;color:var(--dark)}
+.row.miss b,.row.miss span,.row.miss em{color:var(--dark)}
+#game{display:flex;flex-direction:column}
+#game>.q,#game>.board{order:0}
+#msg{order:1;position:sticky;bottom:78px;z-index:4;min-height:0;margin:10px 0 0;padding:10px 18px;border-radius:22px;background:#5a3580;color:var(--ink)}
+#msg:empty{visibility:hidden;padding:0;margin:0}
+#msg.good{background:var(--ink);color:var(--dark)}
+#msg.bad{background:#ff6f91;color:var(--dark)}
+#f{order:2;position:sticky;bottom:0;z-index:5;margin:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+#game>.bar{order:3;margin-top:8px}#game>.end{order:4}
+input{min-height:54px;border:0;border-radius:27px;padding:0 20px;background:var(--ink);color:var(--dark);font-family:var(--f)}
+input::placeholder{color:#6f5a86}
+#f .btn{min-height:54px;border-radius:27px}
+#sug{top:auto;bottom:calc(100% - 4px);padding:6px;background:var(--ink);color:var(--dark);border-radius:22px;box-shadow:0 8px 28px #0009}
+#sug li{padding:11px 14px;border-radius:16px}
+#count{color:var(--muted);font-size:15px;flex:1 1 180px}
+.end{border-radius:28px;padding:22px;color:var(--dark)}
+.end .btn{background:#0000;box-shadow:inset 0 0 0 2px var(--dark);color:var(--dark)}
+.end .btn.main{background:var(--dark);color:var(--ink)}
+.gt{color:var(--ink);font:900 24px/1.1 var(--f);letter-spacing:-.02em}
+.card{border-radius:24px;padding:18px}
+.card strong{font:700 18px/1.2 var(--f);letter-spacing:-.01em}
+.card:hover{background:#5a3580}
+.chip{border:0;min-height:44px;background:var(--deep);padding:0 16px}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--dark)}
+@media(max-width:560px){
+h1{position:absolute;right:16px;top:0;min-height:48px;max-width:calc(100% - 196px);display:flex;align-items:center;font-size:17px;line-height:1.05;text-align:end;text-wrap:balance}
+h1 small{display:none}
+nav{width:100%}nav button{flex:1 1 auto;padding:0 12px}
+.row{min-height:42px}.board{gap:5px}
+.q p{font-size:14px;line-height:1.4}
+}
+nav .son{flex:none!important;width:52px;padding:0!important}
+
+#game .q::after{bottom:-30px}
+#toHome{text-decoration:none}
+html:not(.adm) #tFree{display:none}
+@media(max-width:560px){
+.row.lg{grid-template-columns:46px minmax(0,1fr);padding-block:7px;row-gap:0}
+.row.lg b{grid-row:1/3}.row.lg span{line-height:1.25}.row.lg em{grid-column:2;text-align:start;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+:root{--disco:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22%231b2a5c%22/%3E%3Cpath%20d%3D%22M60%2060%2024%2014A58%2058%200%200%201%2060%202ZM60%2060%2096%20106A58%2058%200%200%201%2060%20118Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.16%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20opacity%3D%22.3%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2251%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2245%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2239%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2231%22%20fill%3D%22%23fff6ea%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2271%22%20text-anchor%3D%22middle%22%20font-family%3D%22Rubik%2CArial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2232%22%20fill%3D%22%231b2a5c%22%3E10%3C/text%3E%3C/svg%3E")}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#27113f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Musicales">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="icon" href="../icono-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>html{background:#27113f}a,button{-webkit-touch-callout:none}a,button,h1,h2,h3{-webkit-user-select:none;user-select:none}</style>
+</head>
+<body>
+<a id="toHome" href="../top-diez/index.html">← Todos los juegos</a>
+<header><div class="wrap top">
+  <h1><span id="h1"></span><small id="h1s"></small></h1>
+  <nav>
+    <button id="tDaily" type="button" aria-pressed="true"></button>
+    <button id="tFree" type="button" aria-pressed="false"></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="game">
+    <div class="q">
+      <div><h2 id="qTitle"></h2><p id="qSub"></p></div>
+      <div class="lives" id="lives"></div>
+    </div>
+    <div class="board" id="board"></div>
+    <form id="f" autocomplete="off">
+      <input id="guess" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-autocomplete="list" aria-controls="sug">
+      <button class="btn main" type="submit" id="tryB"></button>
+      <ul id="sug" role="listbox"></ul>
+    </form>
+    <p id="msg" aria-live="polite"></p>
+    <div class="bar">
+      <span id="count"></span>
+      <button class="btn" id="giveUp" type="button"></button>
+    </div>
+    <div class="end" id="end" hidden>
+      <h3 id="endT"></h3>
+      <p id="endP"></p>
+      <div class="bar" style="justify-content:flex-start">
+        <button class="btn main" id="share" type="button"></button>
+        <button class="btn" id="again" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" hidden>
+    <div class="q"><div><h2 id="allH"></h2><p id="freeP"></p></div></div>
+    <div id="cards"></div>
+  </section>
+
+  <div class="how">
+    <h3 id="how"></h3>
+    <ol id="howL"></ol>
+  </div>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+// ---------- Datos ----------
+// LISTS: id, g grupo, k tipo de respuesta, t título, s subtítulo, a respuestas [nombre, dato]. Los textos van en [es, en] cuando cambian de un idioma a otro.
+const GAME={"id":"cin","t":["Top diez: Cine","Top Ten: Film"],"sub":["Adivina la lista completa de la música del cine","Guess the whole list of music at the movies"]};
+const GROUPS=[["afi","Las listas del American Film Institute","American Film Institute lists"],["osc","Los Óscar","The Oscars"],["bon","James Bond","James Bond"],["ban","Bandas sonoras canción a canción","Soundtracks, song by song"],["com","Compositores y taquilla","Composers and box office"]];
+const LISTS=[
+{"id":"afi-musicales","g":"afi","k":"f","t":["Los 10 mejores musicales del cine según el AFI","The AFI's 10 greatest movie musicals"],"s":["Votación del American Film Institute en 2006, en orden de puesto.","American Film Institute poll, 2006, in ranked order."],"a":[[["Cantando bajo la lluvia","Singin' in the Rain"],"1952"],["West Side Story","1961"],[["El mago de Oz","The Wizard of Oz"],"1939"],[["Sonrisas y lágrimas","The Sound of Music"],"1965"],["Cabaret","1972"],["Mary Poppins","1964"],[["Ha nacido una estrella","A Star Is Born"],"1954"],["My Fair Lady","1964"],[["Un americano en París","An American in Paris"],"1951"],[["Cita en San Luis","Meet Me in St. Louis"],"1944"]]},
+{"id":"afi-canciones","g":"afi","k":"s","t":["Las 10 mejores canciones del cine según el AFI","The AFI's top 10 movie songs"],"s":["Votación del American Film Institute en 2004, en orden de puesto. Títulos originales.","American Film Institute poll, 2004, in ranked order."],"a":[["Over the Rainbow",["El mago de Oz","The Wizard of Oz"]],["As Time Goes By","Casablanca"],["Singin' in the Rain",["Cantando bajo la lluvia","Singin' in the Rain"]],["Moon River",["Desayuno con diamantes","Breakfast at Tiffany's"]],["White Christmas",["Quince días de placer","Holiday Inn"]],["Mrs. Robinson",["El graduado","The Graduate"]],["When You Wish Upon a Star",["Pinocho","Pinocchio"]],["The Way We Were",["Tal como éramos","The Way We Were"]],["Stayin' Alive",["Fiebre del sábado noche","Saturday Night Fever"]],["The Sound of Music",["Sonrisas y lágrimas","The Sound of Music"]]]},
+{"id":"afi-partituras","g":"afi","k":"f","t":["Las 10 mejores partituras del cine según el AFI","The AFI's top 10 film scores"],"s":["Películas elegidas por el American Film Institute en 2005 por su música, en orden de puesto.","Films chosen by the American Film Institute in 2005 for their music, in ranked order."],"a":[[["La guerra de las galaxias","Star Wars"],"John Williams"],[["Lo que el viento se llevó","Gone with the Wind"],"Max Steiner"],[["Lawrence de Arabia","Lawrence of Arabia"],"Maurice Jarre"],[["Psicosis","Psycho"],"Bernard Herrmann"],[["El padrino","The Godfather"],"Nino Rota"],[["Tiburón","Jaws"],"John Williams"],["Laura","David Raksin"],[["Los siete magníficos","The Magnificent Seven"],"Elmer Bernstein"],["Chinatown","Jerry Goldsmith"],[["Solo ante el peligro","High Noon"],"Dimitri Tiomkin"]]},
+{"id":"osc-musicales","g":"osc","k":"f","t":["Los musicales que ganaron el Óscar a la mejor película","Musicals that won the Oscar for Best Picture"],"s":["Año del premio a la película. La lista incluye las comedias con canciones de los primeros años.","Year of each film's award. The list includes the early comedies with songs."],"a":[[["La melodía de Broadway","The Broadway Melody"],"1929"],[["El gran Ziegfeld","The Great Ziegfeld"],"1936"],[["Siguiendo mi camino","Going My Way"],"1944"],[["Un americano en París","An American in Paris"],"1951"],["Gigi","1958"],["West Side Story","1961"],["My Fair Lady","1964"],[["Sonrisas y lágrimas","The Sound of Music"],"1965"],["Oliver!","1968"],["Chicago","2002"]]},
+{"id":"osc-cancion-2016","g":"osc","k":"s","t":["Óscar a la mejor canción, de 2016 a 2025","Oscar for Best Original Song, 2016 to 2025"],"s":["Año de la película. Títulos originales.","Year of the film."],"a":[["City of Stars","2016 · La La Land"],["Remember Me","2017 · Coco"],["Shallow",["2018 · Ha nacido una estrella","2018 · A Star Is Born"]],["(I'm Gonna) Love Me Again","2019 · Rocketman"],["Fight for You",["2020 · Judas y el mesías negro","2020 · Judas and the Black Messiah"]],["No Time to Die",["2021 · Sin tiempo para morir","2021 · No Time to Die"]],["Naatu Naatu","2022 · RRR"],["What Was I Made For?","2023 · Barbie"],["El Mal","2024 · Emilia Pérez"],["Golden",["2025 · Las guerreras k-pop","2025 · KPop Demon Hunters"]]]},
+{"id":"osc-cancion-2006","g":"osc","k":"s","t":["Óscar a la mejor canción, de 2006 a 2015","Oscar for Best Original Song, 2006 to 2015"],"s":["Año de la película. Títulos originales.","Year of the film."],"a":[["I Need to Wake Up",["2006 · Una verdad incómoda","2006 · An Inconvenient Truth"]],["Falling Slowly","2007 · Once"],["Jai Ho","2008 · Slumdog Millionaire"],["The Weary Kind",["2009 · Corazón rebelde","2009 · Crazy Heart"]],["We Belong Together","2010 · Toy Story 3"],["Man or Muppet",["2011 · Los Muppets","2011 · The Muppets"]],["Skyfall","2012 · Skyfall"],["Let It Go","2013 · Frozen"],["Glory","2014 · Selma"],["Writing's on the Wall","2015 · Spectre"]]},
+{"id":"osc-cancion-90","g":"osc","k":"s","t":["Óscar a la mejor canción en los años 90","Oscar for Best Original Song in the 1990s"],"s":["Películas de 1990 a 1999. Títulos originales.","Films from 1990 to 1999."],"a":[["Sooner or Later","1990 · Dick Tracy"],["Beauty and the Beast",["1991 · La bella y la bestia","1991 · Beauty and the Beast"]],["A Whole New World",["1992 · Aladdín","1992 · Aladdin"]],["Streets of Philadelphia","1993 · Philadelphia"],["Can You Feel the Love Tonight",["1994 · El rey león","1994 · The Lion King"]],["Colors of the Wind","1995 · Pocahontas"],["You Must Love Me","1996 · Evita"],["My Heart Will Go On","1997 · Titanic"],["When You Believe",["1998 · El príncipe de Egipto","1998 · The Prince of Egypt"]],["You'll Be in My Heart",["1999 · Tarzán","1999 · Tarzan"]]]},
+{"id":"osc-cancion-80","g":"osc","k":"s","t":["Óscar a la mejor canción en los años 80","Oscar for Best Original Song in the 1980s"],"s":["Películas de 1980 a 1989. Títulos originales.","Films from 1980 to 1989."],"a":[["Fame",["1980 · Fama","1980 · Fame"]],["Best That You Can Do",["1981 · Arthur, el soltero de oro","1981 · Arthur"]],["Up Where We Belong",["1982 · Oficial y caballero","1982 · An Officer and a Gentleman"]],["Flashdance... What a Feeling","1983 · Flashdance"],["I Just Called to Say I Love You",["1984 · La mujer de rojo","1984 · The Woman in Red"]],["Say You, Say Me",["1985 · Noches de sol","1985 · White Nights"]],["Take My Breath Away","1986 · Top Gun"],["(I've Had) The Time of My Life","1987 · Dirty Dancing"],["Let the River Run",["1988 · Armas de mujer","1988 · Working Girl"]],["Under the Sea",["1989 · La sirenita","1989 · The Little Mermaid"]]]},
+{"id":"osc-banda-2016","g":"osc","k":"f","t":["Óscar a la mejor banda sonora, de 2016 a 2025","Oscar for Best Original Score, 2016 to 2025"],"s":["Año de la película y autor de la música.","Year of the film and composer."],"a":[["La La Land","2016 · Justin Hurwitz"],[["La forma del agua","The Shape of Water"],"2017 · Alexandre Desplat"],["Black Panther","2018 · Ludwig Göransson"],["Joker","2019 · Hildur Guðnadóttir"],["Soul",["2020 · Reznor, Ross y Batiste","2020 · Reznor, Ross and Batiste"]],["Dune","2021 · Hans Zimmer"],[["Sin novedad en el frente","All Quiet on the Western Front"],"2022 · Volker Bertelmann"],["Oppenheimer","2023 · Ludwig Göransson"],["The Brutalist","2024 · Daniel Blumberg"],[["Los pecadores","Sinners"],"2025 · Ludwig Göransson"]]},
+{"id":"osc-banda-2000","g":"osc","k":"f","t":["Óscar a la mejor banda sonora, de 2000 a 2009","Oscar for Best Original Score, 2000 to 2009"],"s":["Año de la película y autor de la música.","Year of the film and composer."],"a":[[["Tigre y dragón","Crouching Tiger, Hidden Dragon"],"2000 · Tan Dun"],[["El Señor de los Anillos: La Comunidad del Anillo","The Lord of the Rings: The Fellowship of the Ring"],"2001 · Howard Shore"],["Frida","2002 · Elliot Goldenthal"],[["El Señor de los Anillos: El retorno del Rey","The Lord of the Rings: The Return of the King"],"2003 · Howard Shore"],[["Descubriendo Nunca Jamás","Finding Neverland"],"2004 · Jan A. P. Kaczmarek"],["Brokeback Mountain","2005 · Gustavo Santaolalla"],["Babel","2006 · Gustavo Santaolalla"],[["Expiación","Atonement"],"2007 · Dario Marianelli"],["Slumdog Millionaire","2008 · A. R. Rahman"],["Up","2009 · Michael Giacchino"]]},
+{"id":"osc-autores","g":"osc","k":"p","t":["Compositores con Óscar a la mejor banda sonora, de 2009 a 2019","Composers who won the Oscar for Best Original Score, 2009 to 2019"],"s":["Año de cada película. Cada nombre aparece una sola vez.","Year of each film. Each name appears only once."],"a":[["Michael Giacchino","2009 · Up"],["Trent Reznor",["2010 · La red social","2010 · The Social Network"]],["Atticus Ross",["2010 · La red social","2010 · The Social Network"]],["Ludovic Bource","2011 · The Artist"],["Mychael Danna",["2012 · La vida de Pi","2012 · Life of Pi"]],["Steven Price","2013 · Gravity"],["Alexandre Desplat",["2014 y 2017","2014 and 2017"]],["Ennio Morricone",["2015 · Los odiosos ocho","2015 · The Hateful Eight"]],["Justin Hurwitz","2016 · La La Land"],["Ludwig Göransson","2018 · Black Panther"],["Hildur Guðnadóttir","2019 · Joker"]]},
+{"id":"bond-1","g":"bon","k":"p","t":["Voces de James Bond, de 1963 a 1989","James Bond theme singers, 1963 to 1989"],"s":["Quién canta el tema principal de cada película oficial. Cada nombre aparece una sola vez.","Who sings the title song of each official film. Each name appears only once."],"a":[["Matt Monro",["Desde Rusia con amor","From Russia with Love"]],["Shirley Bassey",["Goldfinger, Diamantes para la eternidad y Moonraker","Goldfinger, Diamonds Are Forever and Moonraker"]],["Tom Jones",["Operación Trueno","Thunderball"]],["Nancy Sinatra",["Solo se vive dos veces","You Only Live Twice"]],["Paul McCartney",["Vive y deja morir, con Wings","Live and Let Die, with Wings"]],["Lulu",["El hombre de la pistola de oro","The Man with the Golden Gun"]],["Carly Simon",["La espía que me amó","The Spy Who Loved Me"]],["Sheena Easton",["Solo para sus ojos","For Your Eyes Only"]],["Rita Coolidge","Octopussy"],["Duran Duran",["Panorama para matar","A View to a Kill"]],["a-ha",["007: Alta tensión","The Living Daylights"]],["Gladys Knight",["Licencia para matar","Licence to Kill"]]]},
+{"id":"bond-2","g":"bon","k":"p","t":["Voces de James Bond desde 1995","James Bond theme singers since 1995"],"s":["Quién canta el tema principal de cada película, de GoldenEye a Sin tiempo para morir.","Who sings the title song of each film, from GoldenEye to No Time to Die."],"a":[["Tina Turner","GoldenEye"],["Sheryl Crow",["El mañana nunca muere","Tomorrow Never Dies"]],["Garbage",["El mundo nunca es suficiente","The World Is Not Enough"]],["Madonna",["Muere otro día","Die Another Day"]],["Chris Cornell","Casino Royale"],["Jack White","Quantum of Solace"],["Alicia Keys","Quantum of Solace"],["Adele","Skyfall"],["Sam Smith","Spectre"],["Billie Eilish",["Sin tiempo para morir","No Time to Die"]]]},
+{"id":"bond-barry","g":"bon","k":"f","t":["Las películas de James Bond con música de John Barry","The James Bond films scored by John Barry"],"s":["Las once que firmó como compositor de la banda sonora.","The eleven he is credited with scoring."],"a":[[["Desde Rusia con amor","From Russia with Love"],"1963"],["Goldfinger","1964"],[["Operación Trueno","Thunderball"],"1965"],[["Solo se vive dos veces","You Only Live Twice"],"1967"],[["007 al servicio secreto de Su Majestad","On Her Majesty's Secret Service"],"1969"],[["Diamantes para la eternidad","Diamonds Are Forever"],"1971"],[["El hombre de la pistola de oro","The Man with the Golden Gun"],"1974"],["Moonraker","1979"],["Octopussy","1983"],[["Panorama para matar","A View to a Kill"],"1985"],[["007: Alta tensión","The Living Daylights"],"1987"]]},
+{"id":"frozen","g":"ban","k":"s","t":["Frozen: las canciones","Frozen: the songs"],"s":["Banda sonora original de 2013, en orden y con los títulos en inglés.","Original 2013 soundtrack, in order."],"a":[["Frozen Heart","1"],["Do You Want to Build a Snowman?","2"],["For the First Time in Forever","3"],["Love Is an Open Door","4"],["Let It Go","5"],["Reindeer(s) Are Better Than People","6"],["In Summer","7"],["Fixer Upper","8"]]},
+{"id":"encanto","g":"ban","k":"s","t":["Encanto: las canciones","Encanto: the songs"],"s":["Las ocho canciones de la película, en el orden del disco.","The film's eight songs, in album order."],"a":[["The Family Madrigal","1"],["Waiting on a Miracle","2"],["Surface Pressure","3"],["We Don't Talk About Bruno","4"],["What Else Can I Do?","5"],["Dos Oruguitas","6"],["All of You","7"],["Colombia, Mi Encanto","8"]]},
+{"id":"showman","g":"ban","k":"s","t":["El gran showman: las canciones","The Greatest Showman: the songs"],"s":["En el orden del disco, sin contar repeticiones. Títulos originales.","In album order, reprises excluded."],"a":[["The Greatest Show",["Hugh Jackman y compañía","Hugh Jackman and company"]],["A Million Dreams",["Ziv Zaifman, Hugh Jackman y Michelle Williams","Ziv Zaifman, Hugh Jackman and Michelle Williams"]],["Come Alive",["Hugh Jackman y Keala Settle","Hugh Jackman and Keala Settle"]],["The Other Side",["Hugh Jackman y Zac Efron","Hugh Jackman and Zac Efron"]],["Never Enough","Loren Allred"],["This Is Me","Keala Settle"],["Rewrite the Stars",["Zac Efron y Zendaya","Zac Efron and Zendaya"]],["Tightrope","Michelle Williams"],["From Now On","Hugh Jackman"]]},
+{"id":"poppins","g":"ban","k":"s","t":["Mary Poppins: las canciones","Mary Poppins: the songs"],"s":["Banda sonora de 1964 de los hermanos Sherman, con los títulos en inglés.","The Sherman Brothers' 1964 soundtrack."],"a":[["Sister Suffragette","1"],["The Life I Lead","2"],["The Perfect Nanny","3"],["A Spoonful of Sugar","4"],["Jolly Holiday","5"],["Supercalifragilisticexpialidocious","6"],["Stay Awake","7"],["I Love to Laugh","8"],["Feed the Birds","9"],["Fidelity Fiduciary Bank","10"],["Chim Chim Cher-ee","11"],["Step in Time","12"],["A Man Has Dreams","13"],["Let's Go Fly a Kite","14"]]},
+{"id":"grease","g":"ban","k":"s","t":["Grease: canciones de la película","Grease: songs from the film"],"s":["Banda sonora de 1978, sin contar las versiones de clásicos del rock and roll ni los himnos del instituto.","The 1978 soundtrack, not counting covers of rock and roll classics or the school songs."],"a":[["Grease","1"],["Summer Nights","2"],["Look at Me, I'm Sandra Dee","3"],["Hopelessly Devoted to You","4"],["Greased Lightnin'","5"],["It's Raining on Prom Night","6"],["Beauty School Dropout","7"],["Rock n' Roll Party Queen","8"],["Those Magic Changes","9"],["Born to Hand Jive","10"],["Sandy","11"],["There Are Worse Things I Could Do","12"],["You're the One That I Want","13"],["We Go Together","14"]]},
+{"id":"pulp","g":"ban","k":"p","t":["Pulp Fiction: quién suena en la banda sonora","Pulp Fiction: artists on the soundtrack"],"s":["Los artistas del disco original de 1994.","The artists on the original 1994 album."],"a":[["Dick Dale","Misirlou"],["Kool & the Gang","Jungle Boogie"],["Al Green","Let's Stay Together"],["The Tornadoes","Bustin' Surfboards"],["Ricky Nelson","Lonesome Town"],["Dusty Springfield","Son of a Preacher Man"],["The Centurians","Bullwinkle Part II"],["Chuck Berry","You Never Can Tell"],["Urge Overkill","Girl, You'll Be a Woman Soon"],["Maria McKee","If Love Is a Red Dress"],["The Revels","Comanche"],["The Statler Brothers","Flowers on the Wall"],["The Lively Ones","Surf Rider"]]},
+{"id":"menken","g":"com","k":"f","t":["Alan Menken: películas de Disney con su música, de 1989 a 2010","Alan Menken: Disney films with his music, 1989 to 2010"],"s":["Películas de Disney con canciones o banda sonora suyas.","Disney films with songs or a score by him."],"a":[[["La sirenita","The Little Mermaid"],"1989"],[["La bella y la bestia","Beauty and the Beast"],"1991"],[["Aladdín","Aladdin"],"1992"],["Newsies","1992"],["Pocahontas","1995"],[["El jorobado de Notre Dame","The Hunchback of Notre Dame"],"1996"],[["Hércules","Hercules"],"1997"],[["Zafarrancho en el rancho","Home on the Range"],"2004"],[["Cambio de hábitos","The Shaggy Dog"],"2006"],[["Encantada","Enchanted"],"2007"],[["Enredados","Tangled"],"2010"]]},
+{"id":"taq-musicales","g":"com","k":"f","t":["Las películas musicales más taquilleras","Highest-grossing musical films"],"s":["Recaudación mundial sin ajustar a la inflación. Datos a diciembre de 2026.","Worldwide gross, not adjusted for inflation. Figures as of December 2026."],"a":[[["El rey león (2019)","The Lion King (2019)"],["1.657 millones de dólares","$1.657 billion"]],["Frozen II",["1.450 M","$1.450 billion"]],["Frozen",["1.290 M","$1.290 billion"]],[["La bella y la bestia (2017)","Beauty and the Beast (2017)"],["1.264 M","$1.264 billion"]],[["Vaiana 2","Moana 2"],["1.059 M","$1.059 billion"]],[["Aladdín (2019)","Aladdin (2019)"],["1.051 M","$1.051 billion"]],["Michael",["1.029 M","$1.029 billion"]],[["El rey león","The Lion King"],["970 M · la de 1994","$970 million · 1994 film"]],[["El libro de la selva (2016)","The Jungle Book (2016)"],["967 M","$967 million"]],["Bohemian Rhapsody",["911 M","$911 million"]]]}
+];
+const DECOY={"f":["Grease","Hairspray","Mamma Mia!","Moulin Rouge!",["Los miserables","Les Misérables"],["El fantasma de la ópera","The Phantom of the Opera"],"Evita","Dirty Dancing","Flashdance","Footloose",["Fama","Fame"],["Todos dicen I Love You","Everyone Says I Love You"],"Annie",["Un violinista en el tejado","Fiddler on the Roof"],["El rey y yo","The King and I"],"Oklahoma!","Carousel","South Pacific",["Siete novias para siete hermanos","Seven Brides for Seven Brothers"],"Brigadoon",["Un día en Nueva York","On the Town"],["Melodías de Broadway 1955","The Band Wagon"],["Sombrero de copa","Top Hat"],["La calle 42","42nd Street"],"Yentl","Hair",["Jesucristo Superstar","Jesus Christ Superstar"],"All That Jazz","Sweeney Todd","Nine","Dreamgirls","Rocketman","Elvis","Walk the Line","Ray","Wicked","Wonka",["El regreso de Mary Poppins","Mary Poppins Returns"],["El gran showman","The Greatest Showman"],"Encanto","Coco",["Vaiana","Moana"],["Mufasa: El rey león","Mufasa: The Lion King"],"Dumbo",["Pinocho","Pinocchio"],["La cenicienta","Cinderella"],"Titanic","Avatar",["E.T., el extraterrestre","E.T. the Extra-Terrestrial"],["La lista de Schindler","Schindler's List"],["Parque Jurásico","Jurassic Park"],["En busca del arca perdida","Raiders of the Lost Ark"],"Superman","Gladiator",["Origen","Inception"],"Interstellar",["Memorias de África","Out of Africa"],["Bailando con lobos","Dances with Wolves"],["La misión","The Mission"],["El bueno, el feo y el malo","The Good, the Bad and the Ugly"],["Hasta que llegó su hora","Once Upon a Time in the West"],"Cinema Paradiso",["Vértigo","Vertigo"],"Ben-Hur","Doctor Zhivago",["Carros de fuego","Chariots of Fire"],["El último emperador","The Last Emperor"],"Braveheart","Amélie",["La vida es bella","Life Is Beautiful"],"Emilia Pérez","Barbie","Skyfall","Spectre","Casino Royale","Quantum of Solace","GoldenEye",["Vive y deja morir","Live and Let Die"],["La espía que me amó","The Spy Who Loved Me"],["Solo para sus ojos","For Your Eyes Only"],["Licencia para matar","Licence to Kill"],["Agente 007 contra el Dr. No","Dr. No"],["Muere otro día","Die Another Day"],["Conan el Bárbaro","Conan the Barbarian"],["Harry Potter y la piedra filosofal","Harry Potter and the Sorcerer's Stone"],["Drácula de Bram Stoker","Bram Stoker's Dracula"],["Los odiosos ocho","The Hateful Eight"],["El gran hotel Budapest","The Grand Budapest Hotel"],["La red social","The Social Network"],["Bitelchús","Beetlejuice"],["Pesadilla antes de Navidad","The Nightmare Before Christmas"],"Sing",["Blancanieves y los siete enanitos","Snow White and the Seven Dwarfs"],["Tarzán","Tarzan"],["Mulán","Mulan"],["Tiana y el sapo","The Princess and the Frog"],["Willy Wonka y la fábrica de chocolate","Willy Wonka & the Chocolate Factory"],"Funny Girl","Hello, Dolly!",["La leyenda de la ciudad sin nombre","Paint Your Wagon"]],"s":["Speechless","How Far I'll Go","You're Welcome","Into the Unknown","Show Yourself","Circle of Life","Hakuna Matata","I Just Can't Wait to Be King","Be Prepared","Friend Like Me","Prince Ali","Part of Your World","Kiss the Girl","Be Our Guest","Belle","Un Poco Loco","Another Day of Sun","Audition","Goldfinger","Live and Let Die","Nobody Does It Better","You Know My Name","GoldenEye","I Will Always Love You","I Don't Want to Miss a Thing","Ghostbusters","Footloose","Eye of the Tiger","The Power of Love","Mamma Mia","Dancing Queen","Night Fever","More Than a Woman","How Deep Is Your Love","Last Dance","Evergreen","You Light Up My Life","The Windmills of Your Mind","Raindrops Keep Fallin' on My Head","Che sarà, sarà","Do-Re-Mi","My Favorite Things","Edelweiss","Good Morning","Make 'Em Laugh","Cheek to Cheek","The Man That Got Away","Diamonds Are a Girl's Best Friend","Hound Dog","Blue Moon","Tears on My Pillow","Lose Yourself","Into the West","Things Have Changed","If I Didn't Have You","Al otro lado del río","Everybody Hurts","I See the Light","When Will My Life Begin?","Popular","Defying Gravity","No Place Like Home","Soda Pop","Your Idol","Man in the Mirror","Two Oruguitas","Vuelie","Kids","Maybe This Time","Hold My Hand","Lift Me Up","Applause","Bohemian Rhapsody","Pavement Artist","Over at the Frankenstein Place","Time Warp"],"p":["John Williams","Hans Zimmer","Howard Shore","James Horner","Alan Menken","Danny Elfman","Nino Rota","Bernard Herrmann","Jerry Goldsmith","Max Steiner","Rachel Portman","Thomas Newman","Alberto Iglesias","Roque Baños","Gustavo Santaolalla","Jon Batiste","Volker Bertelmann","Daniel Blumberg","Nicholas Britell","Michael Kamen","John Barry","Elmer Bernstein","Maurice Jarre","Vangelis","Philip Glass","Louis Armstrong","Lana Del Rey","Dua Lipa","Amy Winehouse","Radiohead","Robbie Williams","Céline Dion","Whitney Houston","Phil Collins","Elton John","Sting","Bryan Adams","U2","Bono","Björk","Beyoncé","Lady Gaga","Rihanna","Grace Jones","k.d. lang","Moby","The Beach Boys","Neil Diamond","Bobby Womack","Stealers Wheel","Nancy Wilson","The Delfonics","Link Wray","The Shadows","The Ventures","Santa Esmeralda","Luis Bacalov","Johnny Cash","Olivia Newton-John","Frankie Valli","Bee Gees","Kenny Loggins","Irene Cara","Christopher Cross","Coldplay","Cher","Tom Petty","Ed Sheeran"]};
+const ALIAS={"Beyoncé":["beyonce knowles","queen bey"],"Sonrisas y lágrimas":["la novicia rebelde"],"Grease":["vaselina"],"Los miserables":["les mis","les miz","Les Mis"],"Wicked":["wicked for good"],"La La Land":["la ciudad de las estrellas"],"Tiburón":["tiburon"],"La guerra de las galaxias":["star wars una nueva esperanza","a new hope","star wars a new hope"],"Vaiana":["oceania"],"Un violinista en el tejado":["El violinista en el tejado"],"007 al servicio secreto de Su Majestad":["Al servicio secreto de Su Majestad"],"007: Alta tensión":["Alta tensión"],"Drácula de Bram Stoker":["Drácula","Dracula"],"E.T., el extraterrestre":["E.T.","ET"],"El Señor de los Anillos: El retorno del Rey":["El retorno del Rey","The Return of the King"],"El Señor de los Anillos: La Comunidad del Anillo":["La Comunidad del Anillo","The Fellowship of the Ring"],"Harry Potter y la piedra filosofal":["Harry Potter and the Philosopher's Stone"]};
+const ORDER=["afi-musicales","osc-musicales","frozen","osc-cancion-2016","bond-1","encanto","osc-cancion-2006","afi-canciones","osc-cancion-90","menken","showman","bond-2","osc-cancion-80","poppins","osc-banda-2016","afi-partituras","grease","osc-banda-2000","bond-barry","osc-autores","taq-musicales","pulp"];
+
+// ---------- Idioma y textos ----------
+const UI={
+es:{home:'← Todos los juegos',daily:'Reto del día',all:'Todas las listas',fails:'Fallos',livesA:'Fallos restantes: ',ph:'Escribe un nombre…',phT:'Escribe un título…',ans:'Tu respuesta',tryB:'Probar',give:'Me rindo',share:'Copiar resultado',again:'Jugar otra lista',
+ allH:'Todas las listas',freeP:'Elige una y juega cuantas veces quieras. Tu mejor marca queda guardada en este dispositivo.',how:'Cómo se juega',
+ howL:['Cada día hay una lista nueva con datos reales.','Escribe una respuesta y elige una de las sugeridas. Cada acierto se coloca en su puesto.','Tienes 3 fallos. Si escribes algo que no está en nuestra base, no cuenta como fallo.','Encuentra todas las respuestas para hacer pleno.'],
+ foot:'Datos revisados en diciembre de 2026 en la Wikipedia en inglés. Las cifras y los premios más recientes pueden cambiar.',
+ day:n=>`Reto nº ${n}: `,count:(f,t)=>`${f} de ${t} encontradas`,wrong:w=>` · Fallos: ${w}`,end:['¡Pleno!','Casi redondo','Suena bien','Hoy tocaba desafinar'],endP:(f,t)=>`Has encontrado ${f} de ${t}.`,endD:' Mañana a las 00:00 llega una lista nueva.',
+ none:'No encuentro esa respuesta. Elige una de las sugerencias.',many:'Hay varias parecidas. Elige una de la lista.',already:n=>`${n} ya está en el marcador.`,tried:n=>`Ya probaste con ${n}.`,ok:(n,i)=>`¡Sí! ${n} es el nº ${i}.`,okM:(n,k,i)=>`¡Sí! ${n} aparece ${k} veces: nº ${i}.`,no:n=>`${n} no está en la lista.`,
+ answers:n=>`${n} respuestas`,best:(b,n)=>` · Tu mejor marca: ${b}/${n}`,copied:'Resultado copiado.',copyF:'No se pudo copiar. Selecciona el texto: ',res:(f)=>`Fallos: ${f}/3`,num:' nº '},
+en:{home:'← All games',daily:'Daily list',all:'All lists',fails:'Misses',livesA:'Misses left: ',ph:'Type a name…',phT:'Type a title…',ans:'Your answer',tryB:'Guess',give:'Give up',share:'Copy result',again:'Play another list',
+ allH:'All lists',freeP:'Pick one and play as often as you like. Your best score is saved in this device.',how:'How to play',
+ howL:['There is a new list every day, built on real facts.','Type an answer and pick one of the suggestions. Each correct one goes to its place.','You have 3 misses. Typing something we do not have on file does not count as a miss.','Find every answer for full marks.'],
+ foot:'Facts checked in December 2026 against English Wikipedia. The most recent figures and awards may change.',
+ day:n=>`List no. ${n}: `,count:(f,t)=>`${f} of ${t} found`,wrong:w=>` · Misses: ${w}`,end:['Full marks!','So close','Sounding good','A bit off-key today'],endP:(f,t)=>`You found ${f} of ${t}.`,endD:' A new list arrives at midnight.',
+ none:'I can’t find that answer. Pick one of the suggestions.',many:'There are several like that. Pick one from the list.',already:n=>`${n} is already on the board.`,tried:n=>`You already tried ${n}.`,ok:(n,i)=>`Yes! ${n} is no. ${i}.`,okM:(n,k,i)=>`Yes! ${n} appears ${k} times: nos. ${i}.`,no:n=>`${n} is not on the list.`,
+ answers:n=>`${n} answers`,best:(b,n)=>` · Your best: ${b}/${n}`,copied:'Result copied.',copyF:'Could not copy. Select the text: ',res:(f)=>`Misses: ${f}/3`,num:' no. '}};
+const RAIZ=document.documentElement,H=location.hash.slice(1).split('-');
+let LG=H[0];const RND=H.includes('r');
+try{if(UI[LG])localStorage.setItem('ui:lang',LG);else LG=localStorage.getItem('ui:lang')}catch{}
+if(!UI[LG])LG=(navigator.language||'es').startsWith('es')?'es':UI[(navigator.language||'').slice(0,2)]?'en':'es';
+RAIZ.lang=LG;
+const LI=LG==='en'?1:0,T=UI[LG],tx=v=>Array.isArray(v)?v[LI]:v;
+
+// Acceso de administrador: solo con él se ve el catálogo completo de listas
+const ADM='3244b9e9f48bdda6b0292b5e689f041e2ad87c17749ce81cfbd7932f0da6c8db',KEY=H.find(x=>/^k[a-z0-9]{11}$/.test(x)),isAdm=()=>RAIZ.classList.contains('adm');
+try{if(localStorage.getItem('admin')===ADM)RAIZ.classList.add('adm')}catch{}
+if(KEY){
+  try{history.replaceState(null,'','#'+H.filter(x=>x!==KEY).join('-'))}catch{}
+  crypto.subtle?.digest('SHA-256',new TextEncoder().encode(KEY)).then(b=>{
+    if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==ADM)return;
+    RAIZ.classList.add('adm');try{localStorage.setItem('admin',ADM)}catch{}
+  });
+}
+
+// ---------- Utilidades ----------
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/æ/g,'ae').replace(/ß/g,'ss').replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Nombres por tipo. Cada uno se identifica por su forma española y se busca por cualquiera de sus dos títulos o por un alias.
+const NAME={},LOOK={};
+for(const k of new Set(LISTS.map(l=>l.k))){
+  const N=NAME[k]=new Map(),m=LOOK[k]=new Map(),add=(x,id)=>{x=norm(x);if(x&&!m.has(x))m.set(x,id)};
+  const put=v=>{const [a,b]=Array.isArray(v)?v:[v,v];if(!N.has(a))N.set(a,[a,b])};
+  LISTS.filter(l=>l.k===k).forEach(l=>l.a.forEach(([n])=>put(n)));(DECOY[k]||[]).forEach(put);
+  for(const [id,v] of N)v.forEach(x=>{add(x,id);if(x.includes('&'))add(x.replace(/&/g,' y '),id)});
+  // Alias, título sin artículo ni paréntesis y apellido suelto: valen solo si no señalan a dos respuestas a la vez
+  const extra=new Map(),mas=(x,id)=>{x=norm(x);if(x&&!m.has(x))extra.set(x,extra.has(x)&&extra.get(x)!==id?null:id)};
+  for(const [id,v] of N){
+    (ALIAS[id]||[]).forEach(x=>add(x,id));
+    v.forEach(x=>{const w=x.replace(/\s*\([^)]*\)\s*/g,' ').trim();if(w!==x)mas(w,id);if(k!=='p')mas(norm(w).replace(/^(the|a|an|el|la|los|las|un|una|il|le|les|der|die|das) /,''),id);
+      if(k==='p'||k==='w'){const q=norm(x).split(' ');if(q.length>1&&q.at(-1).length>2)mas(q.at(-1),id);if(q[0]==='the')mas(q.slice(1).join(' '),id)}});
+  }
+  for(const [x,id] of extra)if(id)m.set(x,id);
+}
+const show1=id=>NAME[L().k].get(id)?.[LI]??id;
+const idOf=v=>Array.isArray(v)?v[0]:v;
+
+// ---------- Estado ----------
+const DAY0=Date.UTC(2026,11,26);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
+const dayNo=()=>Math.floor((today()-DAY0)/864e5)+1;
+const dailyId=()=>ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length];
+const PRE='diezmus-'+GAME.id+':';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(PRE+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch{}}};
+
+let S=null; // {mode,id,found:[idx],wrong:[ids],lives,over,day}
+const L=()=>LISTS.find(l=>l.id===S.id);
+function newGame(mode,id){
+  if(mode==='daily'){
+    const saved=store.get('daily',null);
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;return render()}
+    S={mode,id:dailyId(),found:[],wrong:[],lives:3,over:false,day:dayNo()};
+  }else S={mode,id,found:[],wrong:[],lives:3,over:false};
+  render();
+}
+function save(){if(S.mode==='daily')store.set('daily',S);window.claude?.hot?.snapshot?.(()=>({S,view:view()}))}
+
+// ---------- Pintado ----------
+$('h1').textContent=tx(GAME.t);$('h1s').textContent=tx(GAME.sub);document.title=tx(GAME.t);
+for(const [i,k] of Object.entries({toHome:'home',tDaily:'daily',tFree:'all',tryB:'tryB',giveUp:'give',share:'share',again:'again',allH:'allH',freeP:'freeP',how:'how',foot:'foot'}))$(i).textContent=T[k];
+$('toHome').href+='#'+LG;$('guess').setAttribute('aria-label',T.ans);$('howL').innerHTML=T.howL.map(x=>`<li>${esc(x)}</li>`).join('');
+function render(){
+  const l=L(),n=l.a.length;
+  $('qTitle').textContent=(S.mode==='daily'?T.day(S.day):'')+tx(l.t);
+  $('qSub').textContent=tx(l.s);
+  $('lives').setAttribute('role','img');$('lives').setAttribute('aria-label',T.livesA+S.lives);
+  $('lives').innerHTML=`<span>${T.fails}</span>`+[0,1,2].map(i=>`<i class="ball${i>=S.lives?' lost':''}"></i>`).join('');
+  $('board').innerHTML=l.a.map(([v,d],i)=>{
+    const hit=S.found.includes(i),vis=hit||S.over,dd=String(tx(d));
+    return `<div class="row ${hit?'hit':S.over?'miss':''}${vis&&dd.length>12?' lg':''}${hit&&!S.over&&i===S.found.at(-1)?' new':''}"><b>${i+1}</b><span>${vis?esc(tx(v)):''}</span><em>${vis?esc(dd):''}</em></div>`;
+  }).join('');
+  $('guess').placeholder='pwcci'.includes(l.k)?T.ph:T.phT;
+  $('count').textContent=T.count(S.found.length,n)+(S.wrong.length?T.wrong(S.wrong.map(show1).join(', ')):'');
+  $('guess').disabled=S.over;$('f').hidden=S.over;$('giveUp').hidden=S.over;$('end').hidden=!S.over;
+  if(S.over){
+    const f=S.found.length;
+    $('endT').textContent=T.end[f===n?0:f>=n*.7?1:f>=n*.4?2:3];
+    $('endP').textContent=T.endP(f,n)+(S.mode==='daily'?T.endD:'');
+    const best=store.get('best',{});if((best[l.id]??-1)<f){best[l.id]=f;store.set('best',best)}
+  }
+  sug([]);
+}
+function msg(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
+
+// ---------- Jugar ----------
+function guess(id){
+  if(S.over)return;
+  const l=L(),name=show1(id),idx=l.a.map(([v],j)=>idOf(v)===id?j:-1).filter(j=>j>=0);
+  if(idx.length&&idx.every(j=>S.found.includes(j)))return msg(T.already(name),'bad');
+  if(S.wrong.includes(id))return msg(T.tried(name),'bad');
+  if(idx.length){S.found.push(...idx.filter(j=>!S.found.includes(j)));if(S.found.length===l.a.length)S.over=true;msg(idx.length>1?T.okM(name,idx.length,idx.map(j=>j+1).join(', ')):T.ok(name,idx[0]+1),'good')}
+  else{S.wrong.push(id);S.lives--;if(S.lives<=0)S.over=true;msg(T.no(name),'bad')}
+  $('guess').value='';save();render();if(!S.over)$('guess').focus({preventScroll:true});
+}
+let sel=-1,opts=[];
+function sug(list){opts=list;sel=-1;$('sug').innerHTML=list.map((id,i)=>`<li role="option" id="o${i}" aria-selected="false">${esc(show1(id))}</li>`).join('')}
+function mark(){[...$('sug').children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel));$('guess').setAttribute('aria-activedescendant',sel<0?'':'o'+sel)}
+const busca=q=>{
+  const m=LOOK[L().k],hits=new Map();
+  if(q.length<2)return m.has(q)?[m.get(q)]:[];
+  for(const [key,id] of m){const i=(' '+key).indexOf(' '+q);if(i>=0)hits.set(id,Math.min(hits.get(id)??9,key===q?0:i?2:1))}
+  return [...hits].sort((a,b)=>a[1]-b[1]||show1(a[0]).localeCompare(show1(b[0]),LG)).map(x=>x[0]);
+};
+$('guess').addEventListener('input',e=>sug(busca(norm(e.target.value)).slice(0,7)));
+$('guess').addEventListener('keydown',e=>{
+  if(!opts.length)return;
+  if(e.key==='ArrowDown'){sel=(sel+1)%opts.length;mark();e.preventDefault()}
+  else if(e.key==='ArrowUp'){sel=(sel-1+opts.length)%opts.length;mark();e.preventDefault()}
+  else if(e.key==='Escape')sug([]);
+});
+$('sug').addEventListener('mousedown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const li=e.target.closest('li');if(li)guess(opts[+li.id.slice(1)])});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const q=norm($('guess').value),m=LOOK[L().k];
+  if(sel>=0)return guess(opts[sel]);
+  if(!q)return;
+  if(m.has(q))return guess(m.get(q));
+  const h=busca(q);
+  if(h.length===1)return guess(h[0]);
+  msg(h.length?T.many:T.none,'bad');
+});
+$('giveUp').addEventListener('click',()=>{S.over=true;msg('');save();render()});
+$('share').addEventListener('click',async()=>{
+  const l=L(),sq=l.a.map((_,i)=>S.found.includes(i)?'🟨':'⬛').join('');
+  const t=`${tx(GAME.t)}${S.mode==='daily'?T.num+S.day:''}\n${tx(l.t)}\n${S.found.length}/${l.a.length} ${sq}\n${T.res(3-S.lives)}`;
+  try{await navigator.clipboard.writeText(t);msg(T.copied,'good')}catch{msg(T.copyF+t.replace(/\n/g,' · '),'bad')}
+});
+
+// ---------- Vistas ----------
+const view=()=>$('free').hidden?'game':'free';
+function show(v){
+  const free=v==='free';
+  $('free').hidden=!free;$('game').hidden=free;
+  $('tDaily').setAttribute('aria-pressed',!free&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',free||S?.mode==='free');
+  if(free){const best=store.get('best',{});
+    $('cards').innerHTML=GROUPS.map(([g,...t])=>`<h3 class="gt">${esc(t[LI])}</h3><div class="grid">${LISTS.filter(l=>l.g===g).map(l=>`<button class="card" type="button" data-id="${l.id}"><strong>${esc(tx(l.t))}</strong><small>${T.answers(l.a.length)}${best[l.id]!=null?T.best(best[l.id],l.a.length):''}</small></button>`).join('')}</div>`).join('');}
+}
+const play=id=>{msg('');newGame('free',id);show('game');$('guess').focus({preventScroll:true})};
+// Lista al azar sin enseñar el catálogo: la abren #...-r y, para los visitantes, «Jugar otra lista»
+const azar=()=>{const o=LISTS.filter(l=>l.id!==S?.id&&l.id!==dailyId());play(o[Math.floor(Math.random()*o.length)].id);scrollTo(0,0)};
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){play(c.dataset.id);scrollTo(0,0)}});
+$('tDaily').addEventListener('click',()=>{msg('');newGame('daily');show('game')});
+$('tFree').addEventListener('click',()=>show('free'));
+$('again').addEventListener('click',()=>isAdm()?show('free'):azar());
+
+const start=d=>{if(d?.S&&LISTS.some(l=>l.id===d.S.id)){S=d.S;render();show(d.view||'game')}else if(RND)azar();else{newGame('daily');show('game')}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script id="sonido">
+/* ---------- Efectos sonoros ---------- */
+/* Todo se genera con Web Audio, sin archivos. El contexto nace con el primer toque y se reanuda si el móvil lo para. */
+const SON=(()=>{
+  let ac=null,sal,rui,mudo=false;
+  try{mudo=localStorage.getItem('serie-mute')==='1'}catch(e){}
+  function abre(){
+    if(mudo)return;
+    if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return}
+    try{ac=new(window.AudioContext||window.webkitAudioContext)();
+      const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;sal=ac.createGain();sal.gain.value=.8;sal.connect(c).connect(ac.destination);
+      rui=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=rui.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){ac=null}}
+  for(const t of['touchend','pointerup','click','keydown'])addEventListener(t,abre,true);
+  const env=(v,t,len,att)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(sal);return g};
+  /* f: frecuencia inicial y final; v: volumen; len: duración; at: retraso */
+  function tono(f,to,v,len,at=0,type='sine'){const t=ac.currentTime+at,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len);o.connect(env(v,t,len,.004));o.start(t);o.stop(t+len+.02)}
+  function soplo(type,f,q,v,len,at=0,att=.003){const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=rui;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;s.connect(b).connect(env(v,t,len,att));s.start(t,Math.random()*.9);s.stop(t+len+.02)}
+  /* Trombón con sordina: cada nota resbala un poco hacia abajo */
+  function trombon(f,at,len){const t=ac.currentTime+at,o=ac.createOscillator(),b=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.94,t+len);b.type='lowpass';b.frequency.setValueAtTime(500,t);b.frequency.linearRampToValueAtTime(1300,t+len*.4);b.frequency.linearRampToValueAtTime(400,t+len);o.connect(b).connect(env(.3,t,len,.04));o.start(t);o.stop(t+len+.02)}
+  const ESC=[0,2,4,7,9,12,14,16,19,21,24],nota=(n,b=392)=>b*2**(ESC[Math.min(Math.max(n,0),ESC.length-1)]/12);
+  /* Aplauso: muchas palmadas cortas, cada vez más espaciadas */
+  const aplauso=(at,v=.3)=>{for(let i=0;i<46;i++){const x=Math.random()**1.4*2.2;soplo('bandpass',900+Math.random()*1300,1.2,v*(1-x/2.6)*(.5+Math.random()*.6),.045,at+x)}};
+  const FX={
+    toque(){tono(620,540,.3,.09)},
+    tecla(){tono(520,440,.38,.08);soplo('highpass',2600,.7,.14,.03)},
+    borra(){tono(420,240,.36,.12)},
+    letra(n){tono(nota(n-1),nota(n-1),.34,.16,0,'triangle')},
+    /* Acierto: sube de tono con cada uno */
+    bien(n){const f=nota(n-1);tono(f,f,.26,.16,0,'triangle');tono(f*1.5,f*1.5,.26,.32,.09,'triangle');tono(f*3,f*3,.05,.3,.09)},
+    no(){tono(230,170,.5,.18,0,'triangle')},
+    mal(){tono(233,220,.26,.16,0,'triangle');tono(165,139,.3,.34,.13,'triangle');soplo('lowpass',420,.7,.2,.12)},
+    pista(){[1047,1319,1568].forEach((f,i)=>tono(f,f,.18,.24,i*.07))},
+    /* Lo has completado: fanfarria y aplausos */
+    fin(){[523,659,784,1047].forEach((f,i)=>tono(f,f,.22,.2,i*.1,'triangle'));for(const f of[523,784,1047,1319])tono(f,f,.12,.9,.42,'triangle');aplauso(.3,.45)},
+    /* Se acabó sin completarlo: cuatro notas de trombón cuesta abajo */
+    final(){[[233,.2,.3],[220,.52,.3],[208,.84,.3],[196,1.16,.85]].forEach(([f,a,l])=>trombon(f,a,l))}
+  };
+  let hecho=false;
+  const son=(n,x)=>{hecho=true;if(mudo||!ac)return;try{FX[n](x)}catch(e){}};
+  /* Los botones que no tienen sonido propio dan un toque suave. Se mira al empezar el clic porque el juego puede repintarlos */
+  let boton=false;
+  addEventListener('click',e=>{hecho=false;boton=!!e.target.closest?.('button:not([type=submit]),a')},true);
+  addEventListener('click',()=>{if(boton&&!hecho)son('toque')});
+  const PALABRA={es:'Sonido',en:'Sound'};
+  const botones=[];
+  function rotula(){for(const b of botones){b.setAttribute('aria-label',PALABRA[document.documentElement.lang]||'Sonido');b.setAttribute('aria-pressed',!mudo);b.querySelector('.on').style.display=mudo?'none':'';b.querySelector('.off').style.display=mudo?'':'none'}}
+  function botonSonido(){const b=document.createElement('button');b.type='button';b.className='son';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display:block;width:24px;height:24px;margin:auto" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+    b.addEventListener('click',()=>{mudo=!mudo;try{localStorage.setItem('serie-mute',mudo?'1':'0')}catch(e){}abre();rotula()});botones.push(b);rotula();return b}
+  return{son,botonSonido,rotula}
+})();
+/* El juego marca cada jugada con la clase de #msg; aquí se mira qué ha cambiado en el tablero y suena lo que toca */
+{
+const $=i=>document.getElementById(i),{son,botonSonido}=SON;
+document.querySelector('header nav').append(botonSonido());
+const mira=()=>({ok:document.querySelectorAll('#board .hit').length,mal:document.querySelectorAll('#lives .lost').length,fin:!$('end').hidden});
+let a=mira();
+new MutationObserver(()=>{const b=mira(),c=$('msg').className,total=$('board').children.length;
+  if(c==='good'&&b.ok>a.ok)son(b.ok===total?'fin':'bien',Math.ceil(b.ok/total*10));
+  else if(c==='bad'&&b.mal>a.mal){son('mal');if(b.fin)son('final')}
+  else if(c==='bad')son('no');
+  a=b}).observe($('msg'),{attributes:true,attributeFilter:['class']});
+$('giveUp').addEventListener('click',()=>son('final'));
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>

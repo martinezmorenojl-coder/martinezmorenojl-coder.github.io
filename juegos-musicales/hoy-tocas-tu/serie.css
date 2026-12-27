@@ -1,0 +1,49 @@
+/* Aspecto común de los doce juegos */
+:root{color-scheme:dark;--azul:#2742c9;--ink:#101a4d;--caja:#141c56;--soft:#2b3890;--ama:#ffd24d;--rosa:#ffb3cf;--tit:Shrikhand,"Cooper Black",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:400 16px/1.42 Rubik,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+[hidden]{display:none!important}
+button{font:500 17px/1.15 Rubik,system-ui,sans-serif;min-height:50px;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:var(--soft);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--ama);color:var(--ink);font-size:20px;font-weight:700;min-height:56px}
+button:active{filter:brightness(.92)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#hud{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;pointer-events:none}
+#hud button{pointer-events:auto;flex:none;min-height:46px;background:#101a4de6;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:16px}
+#hud svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#hud .x{flex:1}
+.dato{background:#101a4de6;border-radius:14px;height:46px;padding:0 13px;display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}
+.dato b{font:400 25px/1 var(--tit);font-variant-numeric:tabular-nums}
+.view{position:fixed;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;overflow-y:auto;padding:calc(68px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#home{pointer-events:none}#home .card{pointer-events:auto}
+h1{margin:0;font:400 clamp(40px,12.5vw,76px)/.95 var(--tit);color:#fff;text-align:center;text-wrap:balance;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;stroke-linejoin:round}
+h2{margin:0;font:400 24px/1.12 var(--tit);text-wrap:balance}
+.card{width:100%;max-width:440px;background:var(--caja);border-radius:22px;padding:16px;display:grid;gap:11px}
+.card p{margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+#week b{display:grid;place-items:center;height:34px;border-radius:9px;background:var(--soft);font:500 15px/1 Rubik,sans-serif;margin-top:2px}
+#week .on b{background:var(--rosa);color:var(--ink)}
+#week .today b{box-shadow:0 0 0 3px var(--ama)}
+.facts{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:15px}
+#over,#pause{background:#0a1036c9;justify-content:center;z-index:4}
+#over{padding-top:14px}
+#over .card{text-align:center;margin:auto}
+#num{font:400 72px/.95 var(--tit);color:var(--ama);padding-top:4px}
+#num.l{font-size:clamp(36px,11.500vw,50px)}
+#marks{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-height:84px;overflow:auto}
+#marks i{width:14px;height:14px;border-radius:4px;background:var(--rosa)}
+#marks .m0{background:#4a56a8}#marks .m2{background:var(--ama)}
+#bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--ama)}
+#sig{display:grid;gap:10px;border-top:2px solid var(--soft);padding-top:12px}
+#sig .main{font-size:17px}
+#txt{width:100%;height:120px;font:16px/1.4 Rubik,sans-serif;border:0;border-radius:10px;padding:8px;-webkit-user-select:text;user-select:text;color:var(--ink);background:#fff}
+#btns{position:fixed;z-index:3;left:0;right:0;bottom:0;margin:auto;max-width:560px;display:flex;gap:8px;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));touch-action:none}
+#btns button{flex:1;min-height:68px;font-size:18px;font-weight:700;padding:6px;border-radius:18px;touch-action:none;background:#101a4de6;display:grid;place-items:center}
+#btns button.main{background:var(--ama)}
+#btns button.on{filter:brightness(1.35)}
+#btns svg{width:34px;height:34px;fill:currentColor}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:660px){#home{gap:8px;padding-top:62px}h1{font-size:clamp(30px,8.5vw,46px)}.card{gap:9px;padding:14px}}

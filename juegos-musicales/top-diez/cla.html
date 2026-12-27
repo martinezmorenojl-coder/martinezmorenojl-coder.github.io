@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html data-diario lang="es">
+<head>
+<meta charset="utf-8">
+<title>Top diez: Clásica y ópera</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fuentes/f3f67c1a.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b56b3,#062a57);--deep:light-dark(#08407f,#031a38);--slot:light-dark(#052856,#020f22);--gold:#f6c544;--ink:#f2f7ff;--muted:light-dark(#d3e3ff,#a4bbdd);--bad:#ffb0a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--deep);border-bottom:6px solid var(--gold)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+h1{font:400 clamp(34px,6vw,48px)/1.05 var(--f);margin:0;letter-spacing:.5px;color:var(--gold)}
+h1 small{display:block;font:600 14px/1.3 var(--f);color:var(--muted);letter-spacing:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:700}
+nav button[aria-pressed=true],.btn.main{background:var(--gold);color:#052856}
+main{padding-block:20px 48px}
+.q{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.q h2{font:400 clamp(26px,4.6vw,38px)/1.08 var(--f);margin:0;letter-spacing:.3px}
+.q p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.lives{display:flex;gap:6px;align-items:center;font-weight:700}
+.ball{width:26px;height:26px}
+.ball.lost{opacity:.22}
+.board{display:grid;gap:6px;padding:12px;background:var(--deep);border-radius:14px;box-shadow:inset 0 0 0 2px #0004}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:46px;padding:0 14px 0 0;background:var(--slot);border-radius:8px;overflow:hidden}
+.row b{align-self:stretch;display:grid;place-items:center;background:#0005;color:var(--gold);font:400 24px var(--f)}
+.row span{font-weight:700;font-size:17px}
+.row em{font-style:normal;color:var(--muted);font-size:14px;text-align:end}
+.row.hit{background:var(--gold);color:#052856}.row.new{animation:pop .35s}
+.row.hit b{background:#052856;color:var(--gold)}
+.row.hit em{color:#08407f}
+.row.miss span{color:var(--muted);font-weight:600}
+@keyframes pop{from{transform:scale(.96)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.row.new{animation:none}}
+form{position:relative;display:flex;gap:8px;margin:16px 0 6px}
+input{flex:1;font:16px var(--f);min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--gold);background:var(--slot);color:var(--ink)}
+input::placeholder{color:var(--muted)}
+#sug{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#f2f7ff;color:#031a38;border-radius:10px;box-shadow:0 8px 24px #0006;z-index:5}
+#sug:empty{display:none}
+#sug li{padding:10px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+#sug li[aria-selected=true],#sug li:hover{background:var(--gold)}
+#msg{min-height:26px;font-weight:600;margin:0 0 10px}
+#msg.bad{color:var(--bad)}#msg.good{color:var(--gold)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.end{margin-top:16px;padding:18px;border-radius:14px;background:var(--gold);color:#052856}
+.end h3{font:400 30px/1.1 var(--f);margin:0 0 6px}
+.end p{margin:0 0 12px}
+.end .btn{border-color:#052856;color:#052856}
+.end .btn.main{background:#052856;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{text-align:start;padding:16px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.card strong{font:400 21px/1.15 var(--f);letter-spacing:.3px}
+.card small{color:var(--muted);font-size:14px}
+.card:hover{background:var(--slot)}
+.gt{font:400 24px/1.1 var(--f);letter-spacing:.3px;margin:28px 0 10px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);color:#052856}
+.how{margin-top:28px;color:var(--muted);font-size:15px}
+.how h3{color:var(--ink);font-size:17px;margin:0 0 4px}
+.how ol{margin:0;padding-inline-start:20px}
+footer{font-size:13px;color:var(--muted);padding:0 0 28px}
+[hidden]{display:none!important}
+
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#27113f;--deep:#43245f;--slot:#43245f;--gold:#ffd84d;--ink:#fff6ea;--muted:#d9c6ec;--bad:#ff9db3;--dark:#27113f;--f:Rubik,Commissioner,system-ui,sans-serif}
+body{position:relative;font-family:var(--f)}
+.wrap{max-width:820px}
+#toHome{display:inline-flex!important;align-items:center;min-height:48px;background:none!important;color:var(--ink)!important;font:600 15px/1 var(--f)!important;padding:0 16px!important}
+header{background:none;border:0;box-shadow:none}
+.top{padding:0 16px 14px}
+h1{color:var(--ink);font:900 26px/1.1 var(--f);letter-spacing:-.02em}
+h1 small{font:500 14px/1.3 var(--f)}
+nav{gap:8px}
+nav button,.btn{border:0;border-radius:24px;min-height:46px;padding:0 20px;background:var(--deep);color:var(--ink)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.btn.main{background:var(--gold);color:var(--dark)}
+main{padding-block:0 48px}
+.q{position:relative;overflow:hidden;background:var(--gold);color:var(--dark);border-radius:28px;padding:20px 22px;margin-bottom:12px}
+.q>div{position:relative;z-index:1}
+.q>div:first-child{flex:1 1 100%}
+.q h2,.end h3{font:900 clamp(25px,4.6vw,38px)/1.06 var(--f);letter-spacing:-.03em;text-wrap:balance}
+.q p{color:var(--dark);margin-top:8px;max-width:62ch}
+#game .q{padding-bottom:18px}
+#game .q::after{content:"";position:absolute;right:6px;bottom:-34px;width:112px;height:112px;transform:rotate(-10deg);background:var(--disco) center/contain no-repeat}
+#game .q p{padding-right:0}
+.lives{min-height:36px;padding-right:120px}
+.ball{width:18px;height:25px;border-radius:4px;background:var(--dark)}
+.ball>*{display:none}
+.ball.lost{opacity:1;background:#ff5d84;box-shadow:inset 0 0 0 2px var(--dark)}
+.board{padding:0;background:none;box-shadow:none;border-radius:0}
+.row{grid-template-columns:46px minmax(0,1fr) auto;border-radius:23px;padding-right:18px}
+.row b{background:none;color:#cdb4e6;font:900 20px var(--f)}
+.row.hit{background:var(--ink);color:var(--dark)}
+.row.hit b{background:none;color:var(--dark)}
+.row.hit em{color:var(--dark);font-weight:600}
+.row.miss{background:#ff6f91;color:var(--dark)}
+.row.miss b,.row.miss span,.row.miss em{color:var(--dark)}
+#game{display:flex;flex-direction:column}
+#game>.q,#game>.board{order:0}
+#msg{order:1;position:sticky;bottom:78px;z-index:4;min-height:0;margin:10px 0 0;padding:10px 18px;border-radius:22px;background:#5a3580;color:var(--ink)}
+#msg:empty{visibility:hidden;padding:0;margin:0}
+#msg.good{background:var(--ink);color:var(--dark)}
+#msg.bad{background:#ff6f91;color:var(--dark)}
+#f{order:2;position:sticky;bottom:0;z-index:5;margin:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+#game>.bar{order:3;margin-top:8px}#game>.end{order:4}
+input{min-height:54px;border:0;border-radius:27px;padding:0 20px;background:var(--ink);color:var(--dark);font-family:var(--f)}
+input::placeholder{color:#6f5a86}
+#f .btn{min-height:54px;border-radius:27px}
+#sug{top:auto;bottom:calc(100% - 4px);padding:6px;background:var(--ink);color:var(--dark);border-radius:22px;box-shadow:0 8px 28px #0009}
+#sug li{padding:11px 14px;border-radius:16px}
+#count{color:var(--muted);font-size:15px;flex:1 1 180px}
+.end{border-radius:28px;padding:22px;color:var(--dark)}
+.end .btn{background:#0000;box-shadow:inset 0 0 0 2px var(--dark);color:var(--dark)}
+.end .btn.main{background:var(--dark);color:var(--ink)}
+.gt{color:var(--ink);font:900 24px/1.1 var(--f);letter-spacing:-.02em}
+.card{border-radius:24px;padding:18px}
+.card strong{font:700 18px/1.2 var(--f);letter-spacing:-.01em}
+.card:hover{background:#5a3580}
+.chip{border:0;min-height:44px;background:var(--deep);padding:0 16px}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--dark)}
+@media(max-width:560px){
+h1{position:absolute;right:16px;top:0;min-height:48px;max-width:calc(100% - 196px);display:flex;align-items:center;font-size:17px;line-height:1.05;text-align:end;text-wrap:balance}
+h1 small{display:none}
+nav{width:100%}nav button{flex:1 1 auto;padding:0 12px}
+.row{min-height:42px}.board{gap:5px}
+.q p{font-size:14px;line-height:1.4}
+}
+nav .son{flex:none!important;width:52px;padding:0!important}
+
+#game .q::after{bottom:-30px}
+#toHome{text-decoration:none}
+html:not(.adm) #tFree{display:none}
+@media(max-width:560px){
+.row.lg{grid-template-columns:46px minmax(0,1fr);padding-block:7px;row-gap:0}
+.row.lg b{grid-row:1/3}.row.lg span{line-height:1.25}.row.lg em{grid-column:2;text-align:start;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+:root{--disco:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22%235a2e12%22/%3E%3Cpath%20d%3D%22M60%2060%2024%2014A58%2058%200%200%201%2060%202ZM60%2060%2096%20106A58%2058%200%200%201%2060%20118Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.16%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20opacity%3D%22.3%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2251%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2245%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2239%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2231%22%20fill%3D%22%23ffd0a6%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2271%22%20text-anchor%3D%22middle%22%20font-family%3D%22Rubik%2CArial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2232%22%20fill%3D%22%235a2e12%22%3E10%3C/text%3E%3C/svg%3E")}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#27113f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Musicales">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="icon" href="../icono-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>html{background:#27113f}a,button{-webkit-touch-callout:none}a,button,h1,h2,h3{-webkit-user-select:none;user-select:none}</style>
+</head>
+<body>
+<a id="toHome" href="../top-diez/index.html">← Todos los juegos</a>
+<header><div class="wrap top">
+  <h1><span id="h1"></span><small id="h1s"></small></h1>
+  <nav>
+    <button id="tDaily" type="button" aria-pressed="true"></button>
+    <button id="tFree" type="button" aria-pressed="false"></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="game">
+    <div class="q">
+      <div><h2 id="qTitle"></h2><p id="qSub"></p></div>
+      <div class="lives" id="lives"></div>
+    </div>
+    <div class="board" id="board"></div>
+    <form id="f" autocomplete="off">
+      <input id="guess" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-autocomplete="list" aria-controls="sug">
+      <button class="btn main" type="submit" id="tryB"></button>
+      <ul id="sug" role="listbox"></ul>
+    </form>
+    <p id="msg" aria-live="polite"></p>
+    <div class="bar">
+      <span id="count"></span>
+      <button class="btn" id="giveUp" type="button"></button>
+    </div>
+    <div class="end" id="end" hidden>
+      <h3 id="endT"></h3>
+      <p id="endP"></p>
+      <div class="bar" style="justify-content:flex-start">
+        <button class="btn main" id="share" type="button"></button>
+        <button class="btn" id="again" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" hidden>
+    <div class="q"><div><h2 id="allH"></h2><p id="freeP"></p></div></div>
+    <div id="cards"></div>
+  </section>
+
+  <div class="how">
+    <h3 id="how"></h3>
+    <ol id="howL"></ol>
+  </div>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+// ---------- Datos ----------
+// LISTS: id, g grupo, k tipo de respuesta, t título, s subtítulo, a respuestas [nombre, dato]. Los textos van en [es, en] cuando cambian de un idioma a otro.
+const GAME={"id":"cla","t":["Top diez: Clásica y ópera","Top Ten: Classical and opera"],"sub":["Adivina la lista completa de la clásica y la ópera","Guess the whole classical and opera list"]};
+const GROUPS=[["ope","Óperas","Operas"],["pie","Obras y movimientos","Works and movements"],["dir","Directores e intérpretes","Conductors and performers"],["pre","Premios y concursos","Prizes and competitions"]];
+const LISTS=[
+{"id":"verdi-2","g":"ope","k":"o","t":["Las óperas de Verdi desde «Rigoletto»","Verdi's operas from “Rigoletto” on"],"s":["Año del estreno, sin contar las revisiones de una misma obra.","Year of the premiere, revisions of the same work not counted."],"a":[["Rigoletto","1851"],["Il trovatore","1853"],["La traviata","1853"],[["Las vísperas sicilianas","Les vêpres siciliennes"],"1855"],["Simon Boccanegra","1857"],["Aroldo","1857"],["Un ballo in maschera","1859"],["La forza del destino","1862"],["Don Carlos","1867"],["Aida","1871"],["Otello","1887"],["Falstaff","1893"]]},
+{"id":"verdi-1","g":"ope","k":"o","t":["Las óperas de Verdi antes de «Rigoletto»","Verdi's operas before “Rigoletto”"],"s":["Año del estreno, de 1839 a 1850.","Year of the premiere, 1839 to 1850."],"a":[["Oberto","1839"],["Un giorno di regno","1840"],["Nabucco","1842"],["I Lombardi alla prima crociata","1843"],["Ernani","1844"],["I due Foscari","1844"],["Giovanna d'Arco","1845"],["Alzira","1845"],["Attila","1846"],["Macbeth","1847"],["I masnadieri","1847"],["Jérusalem","1847"],["Il corsaro","1848"],["La battaglia di Legnano","1849"],["Luisa Miller","1849"],["Stiffelio","1850"]]},
+{"id":"puccini","g":"ope","k":"o","t":["Todas las óperas de Puccini","Every Puccini opera"],"s":["Año del estreno. Las tres de «El tríptico» cuentan por separado.","Year of the premiere. The three parts of “Il trittico” count separately."],"a":[["Le Villi","1884"],["Edgar","1889"],["Manon Lescaut","1893"],["La bohème","1896"],["Tosca","1900"],["Madama Butterfly","1904"],["La fanciulla del West","1910"],["La rondine","1917"],["Il tabarro","1918"],["Suor Angelica","1918"],["Gianni Schicchi","1918"],["Turandot","1926"]]},
+{"id":"rossini","g":"ope","k":"o","t":["Las óperas de Rossini, de 1813 a 1817","Rossini's operas, 1813 to 1817"],"s":["Quince estrenos en cinco años.","Fifteen premieres in five years."],"a":[["Il signor Bruschino","1813"],["Tancredi","1813"],[["La italiana en Argel","L'italiana in Algeri"],"1813"],["Aureliano in Palmira","1813"],[["El turco en Italia","Il turco in Italia"],"1814"],["Sigismondo","1814"],["Elisabetta, regina d'Inghilterra","1815"],["Torvaldo e Dorliska","1815"],[["El barbero de Sevilla","The Barber of Seville"],"1816"],["La gazzetta","1816"],["Otello","1816"],["La Cenerentola","1817"],["La gazza ladra","1817"],["Armida","1817"],["Adelaide di Borgogna","1817"]]},
+{"id":"mozart","g":"ope","k":"o","t":["Las óperas de Mozart desde 1775","Mozart's operas from 1775 on"],"s":["Año de composición o estreno. Incluye tres que dejó sin acabar.","Year of composition or premiere. Includes three he left unfinished."],"a":[["La finta giardiniera","1775"],["Il re pastore","1775"],["Zaide",["1780 · inacabada","1780 · unfinished"]],["Idomeneo","1781"],[["El rapto en el serrallo","The Abduction from the Seraglio"],"1782"],["L'oca del Cairo",["1783 · inacabada","1783 · unfinished"]],["Lo sposo deluso",["1783 · inacabada","1783 · unfinished"]],[["El empresario","The Impresario"],"1786"],[["Las bodas de Fígaro","The Marriage of Figaro"],"1786"],["Don Giovanni","1787"],["Così fan tutte","1790"],["La clemenza di Tito","1791"],[["La flauta mágica","The Magic Flute"],"1791"]]},
+{"id":"wagner","g":"ope","k":"o","t":["Las trece óperas que terminó Wagner","Wagner's thirteen completed operas"],"s":["Año del estreno, en orden de composición.","Year of the premiere, in order of composition."],"a":[[["Las hadas","Die Feen"],"1888"],[["La prohibición de amar","Das Liebesverbot"],"1836"],["Rienzi","1842"],[["El holandés errante","The Flying Dutchman"],"1843"],["Tannhäuser","1845"],["Lohengrin","1850"],[["El oro del Rin","Das Rheingold"],"1869"],[["La valquiria","Die Walküre"],"1870"],[["Tristán e Isolda","Tristan und Isolde"],"1865"],[["Los maestros cantores de Núremberg","Die Meistersinger von Nürnberg"],"1868"],[["Sigfrido","Siegfried"],"1876"],[["El ocaso de los dioses","Götterdämmerung"],"1876"],["Parsifal","1882"]]},
+{"id":"strauss","g":"ope","k":"o","t":["Las quince óperas de Richard Strauss","Richard Strauss's fifteen operas"],"s":["Año del estreno.","Year of the premiere."],"a":[["Guntram","1894"],["Feuersnot","1901"],[["Salomé","Salome"],"1905"],["Elektra","1909"],[["El caballero de la rosa","Der Rosenkavalier"],"1911"],[["Ariadna en Naxos","Ariadne auf Naxos"],"1912"],[["La mujer sin sombra","Die Frau ohne Schatten"],"1919"],["Intermezzo","1924"],[["Helena egipcíaca","Die ägyptische Helena"],"1928"],["Arabella","1933"],[["La mujer silenciosa","Die schweigsame Frau"],"1935"],[["Día de paz","Friedenstag"],"1938"],["Daphne","1938"],["Capriccio","1942"],[["El amor de Dánae","Die Liebe der Danae"],"1952"]]},
+{"id":"bellini","g":"ope","k":"o","t":["Las diez óperas de Bellini","Bellini's ten operas"],"s":["Año del estreno. Murió con 33 años.","Year of the premiere. He died aged 33."],"a":[["Adelson e Salvini","1825"],["Bianca e Fernando","1826"],["Il pirata","1827"],["La straniera","1829"],["Zaira","1829"],["I Capuleti e i Montecchi","1830"],["La sonnambula","1831"],["Norma","1831"],["Beatrice di Tenda","1833"],["I puritani","1835"]]},
+{"id":"gilbert","g":"ope","k":"o","t":["Las catorce operetas de Gilbert y Sullivan","Gilbert and Sullivan's fourteen comic operas"],"s":["Año del estreno en Londres, de 1871 a 1896.","Year of the London premiere, 1871 to 1896."],"a":[["Thespis","1871"],["Trial by Jury","1875"],["The Sorcerer","1877"],["H.M.S. Pinafore","1878"],[["Los piratas de Penzance","The Pirates of Penzance"],"1879"],["Patience","1881"],["Iolanthe","1882"],["Princess Ida","1884"],[["El Mikado","The Mikado"],"1885"],["Ruddigore","1887"],["The Yeomen of the Guard","1888"],[["Los gondoleros","The Gondoliers"],"1889"],["Utopia, Limited","1893"],["The Grand Duke","1896"]]},
+{"id":"rin","g":"ope","k":"w","t":["Los personajes de «El oro del Rin»","The characters in “Das Rheingold”"],"s":["La primera ópera de «El anillo del nibelungo».","The first opera of Wagner's “Ring”."],"a":[["Wotan",["dios","god"]],["Fricka",["diosa","goddess"]],["Loge",["semidiós del fuego","demigod of fire"]],["Freia",["diosa","goddess"]],["Donner",["dios del trueno","god of thunder"]],["Froh",["dios","god"]],["Erda",["diosa de la tierra","earth goddess"]],["Woglinde",["hija del Rin","Rhinemaiden"]],["Wellgunde",["hija del Rin","Rhinemaiden"]],["Flosshilde",["hija del Rin","Rhinemaiden"]],["Fasolt",["gigante","giant"]],["Fafner",["gigante","giant"]],["Alberich",["nibelungo","Nibelung"]],["Mime",["nibelungo","Nibelung"]]]},
+{"id":"valquirias","g":"ope","k":"w","t":["Las nueve valquirias de Wagner","Wagner's nine Valkyries"],"s":["Las hermanas de «La valquiria». Solo una es protagonista.","The sisters of “Die Walküre”. Only one is a lead role."],"a":[["Brünnhilde",["protagonista","lead role"]],["Gerhilde",["cabalgata","Ride"]],["Ortlinde",["cabalgata","Ride"]],["Waltraute",["cabalgata y «El ocaso»","Ride and “Götterdämmerung”"]],["Schwertleite",["cabalgata","Ride"]],["Helmwige",["cabalgata","Ride"]],["Siegrune",["cabalgata","Ride"]],["Grimgerde",["cabalgata","Ride"]],["Rossweisse",["cabalgata","Ride"]]]},
+{"id":"cuadros","g":"pie","k":"pz","t":["Músorgski: los diez cuadros de una exposición","Mussorgsky: the ten pictures at an exhibition"],"s":["Los cuadros en orden, sin contar los paseos.","The pictures in order, promenades not counted."],"a":[["Gnomus","1"],[["El viejo castillo","The Old Castle"],"2"],[["Tullerías","Tuileries"],"3"],["Bydło","4"],[["Ballet de los polluelos en sus cascarones","Ballet of Unhatched Chicks"],"5"],[["Samuel Goldenberg y Schmuÿle","Samuel Goldenberg and Schmuÿle"],"6"],[["El mercado de Limoges","The Market at Limoges"],"7"],[["Catacumbas","Catacombs"],"8"],[["La cabaña sobre patas de gallina","The Hut on Hen's Legs"],"9"],[["La gran puerta de Kiev","The Great Gate of Kiev"],"10"]]},
+{"id":"carnaval","g":"pie","k":"pz","t":["Saint-Saëns: «El carnaval de los animales»","Saint-Saëns: “The Carnival of the Animals”"],"s":["Las catorce piezas, en orden.","All fourteen pieces, in order."],"a":[[["Introducción y marcha real del león","Introduction and Royal March of the Lion"],"1"],[["Gallinas y gallos","Hens and Roosters"],"2"],[["Asnos salvajes","Wild Donkeys"],"3"],[["Tortugas","Tortoises"],"4"],[["El elefante","The Elephant"],"5"],[["Canguros","Kangaroos"],"6"],[["Acuario","Aquarium"],"7"],[["Personajes de orejas largas","Characters with Long Ears"],"8"],[["El cuco en el fondo del bosque","The Cuckoo in the Depths of the Woods"],"9"],[["Pajarera","Aviary"],"10"],[["Pianistas","Pianists"],"11"],[["Fósiles","Fossils"],"12"],[["El cisne","The Swan"],"13"],[["Final","Finale"],"14"]]},
+{"id":"cascanueces","g":"pie","k":"pz","t":["Chaikovski: la suite de «El cascanueces»","Tchaikovsky: the “Nutcracker” suite"],"s":["Los ocho números que eligió el propio compositor.","The eight numbers chosen by the composer himself."],"a":[[["Obertura miniatura","Miniature Overture"],"1"],[["Marcha","March"],"2"],[["Danza del hada de azúcar","Dance of the Sugar Plum Fairy"],"3"],[["Danza rusa","Russian Dance"],"4 · Trepak"],[["Danza árabe","Arabian Dance"],["5 · café","5 · coffee"]],[["Danza china","Chinese Dance"],["6 · té","6 · tea"]],[["Danza de los mirlitones","Dance of the Reed Flutes"],"7"],[["Vals de las flores","Waltz of the Flowers"],"8"]]},
+{"id":"peergynt","g":"pie","k":"pz","t":["Grieg: las dos suites de «Peer Gynt»","Grieg: the two “Peer Gynt” suites"],"s":["Cuatro piezas en cada suite.","Four pieces in each suite."],"a":[[["La mañana","Morning Mood"],"1 · 1"],[["La muerte de Åse","The Death of Åse"],"1 · 2"],[["La danza de Anitra","Anitra's Dance"],"1 · 3"],[["En la gruta del rey de la montaña","In the Hall of the Mountain King"],"1 · 4"],[["El rapto de la novia","The Abduction of the Bride"],"2 · 1"],[["Danza árabe","Arabian Dance"],"2 · 2"],[["El regreso de Peer Gynt","Peer Gynt's Homecoming"],"2 · 3"],[["Canción de Solveig","Solveig's Song"],"2 · 4"]]},
+{"id":"iberia","g":"pie","k":"pz","t":["Albéniz: las doce piezas de «Iberia»","Albéniz: the twelve pieces of “Iberia”"],"s":["Cuatro cuadernos de tres piezas cada uno.","Four books of three pieces each."],"a":[["Evocación","I"],["El puerto","I"],[["El Corpus Christi en Sevilla","Corpus Christi in Seville"],"I"],["Rondeña","II"],["Almería","II"],["Triana","II"],["El Albaicín","III"],["El polo","III"],["Lavapiés","III"],["Málaga","IV"],["Jerez","IV"],["Eritaña","IV"]]},
+{"id":"planetas","g":"pie","k":"pz","t":["Holst: los movimientos de «Los planetas»","Holst: the movements of “The Planets”"],"s":["Siete movimientos, cada uno con su apodo.","Seven movements, each with its nickname."],"a":[[["Marte","Mars"],["1 · el portador de la guerra","1 · the Bringer of War"]],["Venus",["2 · el portador de la paz","2 · the Bringer of Peace"]],[["Mercurio","Mercury"],["3 · el mensajero alado","3 · the Winged Messenger"]],[["Júpiter","Jupiter"],["4 · el portador de la alegría","4 · the Bringer of Jollity"]],[["Saturno","Saturn"],["5 · el portador de la vejez","5 · the Bringer of Old Age"]],[["Urano","Uranus"],["6 · el mago","6 · the Magician"]],[["Neptuno","Neptune"],["7 · el místico","7 · the Mystic"]]]},
+{"id":"haydn","g":"pie","k":"pz","t":["Haydn: los sobrenombres de sus sinfonías desde la 82","Haydn: symphony nicknames from No. 82 on"],"s":["Se busca el sobrenombre, con el número de cada sinfonía.","Name the nickname. The number of each symphony is the clue."],"a":[[["El oso","The Bear"],"82"],[["La gallina","The Hen"],"83"],["In nomine Domini","84"],[["La reina","The Queen"],"85"],["Oxford","92"],[["La sorpresa","The Surprise"],"94"],[["El milagro","The Miracle"],"96"],[["Militar","Military"],"100"],[["El reloj","The Clock"],"101"],[["El redoble de timbal","Drumroll"],"103"],[["Londres","London"],"104"]]},
+{"id":"berlin","g":"dir","k":"p","t":["Directores principales de la Filarmónica de Berlín","Chief conductors of the Berlin Philharmonic"],"s":["De la fundación en 1882 hasta hoy.","From its founding in 1882 to today."],"a":[["Ludwig von Brenner","1882-1887"],["Hans von Bülow","1887-1893"],["Richard Strauss","1894-1895"],["Arthur Nikisch","1895-1922"],["Wilhelm Furtwängler","1922-1945, 1952-1954"],["Leo Borchard","1945"],["Sergiu Celibidache","1945-1952"],["Herbert von Karajan","1954-1989"],["Claudio Abbado","1989-2002"],["Simon Rattle","2002-2018"],["Kirill Petrenko","2019-"]]},
+{"id":"nuevayork","g":"dir","k":"p","t":["Directores musicales de la Filarmónica de Nueva York","Music directors of the New York Philharmonic"],"s":["Desde 1943 hasta hoy.","From 1943 to today."],"a":[["Artur Rodziński","1943-1947"],["Bruno Walter","1947-1949"],["Dimitri Mitropoulos","1949-1958"],["Leonard Bernstein","1958-1969"],["Pierre Boulez","1971-1977"],["Zubin Mehta","1978-1991"],["Kurt Masur","1991-2002"],["Lorin Maazel","2002-2009"],["Alan Gilbert","2009-2017"],["Jaap van Zweden","2018-2024"],["Gustavo Dudamel","2026-"]]},
+{"id":"concertgebouw","g":"dir","k":"p","t":["Directores titulares del Concertgebouw de Ámsterdam","Chief conductors of the Concertgebouw Orchestra"],"s":["De la fundación en 1888 a 2018.","From its founding in 1888 to 2018."],"a":[["Willem Kes","1888"],["Willem Mengelberg","1895"],["Eduard van Beinum","1945"],["Eugen Jochum","1961"],["Bernard Haitink","1961"],["Riccardo Chailly","1988"],["Mariss Jansons","2004"],["Daniele Gatti","2016"]]},
+{"id":"anonuevo","g":"dir","k":"p","t":["Quién ha dirigido el Concierto de Año Nuevo desde 2006","Who has conducted the New Year's Concert since 2006"],"s":["El de la Filarmónica de Viena, hasta 2026, con todos sus años.","The Vienna Philharmonic's, up to 2026, with every year they led it."],"a":[["Mariss Jansons","2006, 2012, 2016"],["Zubin Mehta","2007, 2015"],["Georges Prêtre","2008, 2010"],["Daniel Barenboim","2009, 2014, 2022"],["Franz Welser-Möst","2011, 2013, 2023"],["Gustavo Dudamel","2017"],["Riccardo Muti","2018, 2021, 2025"],["Christian Thielemann","2019, 2024"],["Andris Nelsons","2020"],["Yannick Nézet-Séguin","2026"]]},
+{"id":"anonuevo-1","g":"dir","k":"p","t":["Quién dirigió el Concierto de Año Nuevo, de 1939 a 2005","Who conducted the New Year's Concert, 1939 to 2005"],"s":["El de la Filarmónica de Viena, por orden de su primera vez.","The Vienna Philharmonic's, in order of first appearance."],"a":[["Clemens Krauss","1939"],["Josef Krips","1946"],["Willi Boskovsky","1955"],["Lorin Maazel","1980"],["Herbert von Karajan","1987"],["Claudio Abbado","1988"],["Carlos Kleiber","1989"],["Zubin Mehta","1990"],["Riccardo Muti","1993"],["Nikolaus Harnoncourt","2001"],["Seiji Ozawa","2002"]]},
+{"id":"chopin","g":"pre","k":"p","t":["Ganadores del Concurso Chopin desde 1955","Winners of the Chopin Competition since 1955"],"s":["El gran concurso de piano de Varsovia. En 1990 y 1995 quedó desierto.","Warsaw's great piano competition. No first prize was awarded in 1990 and 1995."],"a":[["Adam Harasiewicz",["1955 · Polonia","1955 · Poland"]],["Maurizio Pollini",["1960 · Italia","1960 · Italy"]],["Martha Argerich","1965 · Argentina"],["Garrick Ohlsson",["1970 · EE. UU.","1970 · USA"]],["Krystian Zimerman",["1975 · Polonia","1975 · Poland"]],["Dang Thai Son","1980 · Vietnam"],["Stanislav Bunin",["1985 · URSS","1985 · USSR"]],["Yundi Li","2000 · China"],["Rafał Blechacz",["2005 · Polonia","2005 · Poland"]],["Yulianna Avdeeva",["2010 · Rusia","2010 · Russia"]],["Seong-Jin Cho",["2015 · Corea del Sur","2015 · South Korea"]],["Bruce Liu",["2021 · Canadá","2021 · Canada"]],["Eric Lu",["2025 · EE. UU.","2025 · USA"]]]},
+{"id":"polar-22","g":"pre","k":"p","t":["Premio Polar, de 2022 a 2025","Polar Music Prize, 2022 to 2025"],"s":["El gran premio sueco de la música, para clásica y popular.","Sweden's great music prize, for classical and popular alike."],"a":[["Iggy Pop","2022"],["Ensemble intercontemporain","2022"],["Chris Blackwell","2023"],["Angélique Kidjo","2023"],["Arvo Pärt","2023"],["Nile Rodgers","2024"],["Esa-Pekka Salonen","2024"],["Barbara Hannigan","2025"],["Herbie Hancock","2025"],["Queen","2025"]]},
+{"id":"polar-15","g":"pre","k":"p","t":["Premio Polar, de 2015 a 2020","Polar Music Prize, 2015 to 2020"],"s":["El gran premio sueco de la música, para clásica y popular.","Sweden's great music prize, for classical and popular alike."],"a":[["Emmylou Harris","2015"],["Evelyn Glennie","2015"],["Max Martin","2016"],["Cecilia Bartoli","2016"],["Sting","2017"],["Wayne Shorter","2017"],[["Instituto Nacional de Música de Afganistán","Afghanistan National Institute of Music"],"2018"],["Metallica","2018"],["Grandmaster Flash","2019"],["Anne-Sophie Mutter","2019"],["Playing for Change","2019"],["Anna Netrebko","2020"],["Diane Warren","2020"]]},
+{"id":"polar-95","g":"pre","k":"p","t":["Premio Polar, de 1995 a 2000","Polar Music Prize, 1995 to 2000"],"s":["El gran premio sueco de la música, para clásica y popular.","Sweden's great music prize, for classical and popular alike."],"a":[["Elton John","1995"],["Mstislav Rostropovich","1995"],["Joni Mitchell","1996"],["Pierre Boulez","1996"],["Bruce Springsteen","1997"],["Eric Ericson","1997"],["Ray Charles","1998"],["Ravi Shankar","1998"],["Stevie Wonder","1999"],["Iannis Xenakis","1999"],["Bob Dylan","2000"],["Isaac Stern","2000"]]}
+];
+const DECOY={"p":["Arturo Toscanini","Karl Böhm","Georg Solti","John Barbirolli","Otto Klemperer","Leopold Stokowski","George Szell","Fritz Reiner","Eugene Ormandy","Erich Kleiber","James Levine","Colin Davis","Valery Gergiev","Vladimir Jurowski","Klaus Mäkelä","Antonio Pappano","Daniel Harding","Marin Alsop","Semyon Bychkov","Iván Fischer","Paavo Järvi","Ataúlfo Argenta","Rafael Frühbeck de Burgos","Jesús López Cobos","Pablo Heras-Casado","Gustav Mahler","Felix Weingartner","Hans Richter","Glenn Gould","Vladimir Horowitz","Arthur Rubinstein","Sviatoslav Richter","Vladimir Ashkenazy","Alicia de Larrocha","Mitsuko Uchida","Evgeny Kissin","Lang Lang","Yuja Wang","Daniil Trifonov","Ivo Pogorelich","Charles Richard-Hamelin","Kyohei Sorita","Javier Perianes","Maria João Pires","András Schiff","Yo-Yo Ma","Paul McCartney","Quincy Jones","Björk","Ennio Morricone","Patti Smith","Paul Simon","Youssou N'Dour","Chuck Berry","Philip Glass","John Williams","Hans Zimmer","Plácido Domingo","Luciano Pavarotti","Joyce DiDonato","Elīna Garanča","Jonas Kaufmann","Hilary Hahn","Jordi Savall","Joan Baez","Neil Young","David Bowie","Leonard Cohen","Eric Clapton","Annie Lennox","Peter Gabriel","Led Zeppelin","Pink Floyd","Keith Jarrett","Miriam Makeba","Dolly Parton"],"o":["Carmen",["Fausto","Faust"],"Werther","Manon",["Los cuentos de Hoffmann","The Tales of Hoffmann"],"Pagliacci","Cavalleria rusticana","Andrea Chénier","La Gioconda","Adriana Lecouvreur","Lucia di Lammermoor","L'elisir d'amore","Don Pasquale","Anna Bolena","La favorite","Maria Stuarda","La fille du régiment","Roberto Devereux","Semiramide",["Guillermo Tell","William Tell"],"La scala di seta",["El viaje a Reims","Il viaggio a Reims"],"Le comte Ory","Mosè in Egitto","La donna del lago","Fidelio",["El cazador furtivo","Der Freischütz"],["Hansel y Gretel","Hansel and Gretel"],["El murciélago","Die Fledermaus"],["La viuda alegre","The Merry Widow"],"Wozzeck","Lulu","Jenůfa","Rusalka",["La novia vendida","The Bartered Bride"],["Eugenio Oneguin","Eugene Onegin"],["La dama de picas","The Queen of Spades"],["Borís Godunov","Boris Godunov"],["El castillo de Barbazul","Bluebeard's Castle"],["Pelléas y Mélisande","Pelléas et Mélisande"],["Orfeo y Eurídice","Orfeo ed Euridice"],["Dido y Eneas","Dido and Aeneas"],"L'Orfeo",["Julio César","Giulio Cesare"],"Rinaldo","Serse","Alcina","Mitridate, re di Ponto","Lucio Silla","Peter Grimes","Billy Budd",["Porgy y Bess","Porgy and Bess"],"La vida breve",["Orfeo en los infiernos","Orpheus in the Underworld"],["La bella Helena","La belle Hélène"],"Cox and Box","The Rose of Persia","Ivanhoe","Merrie England","Medea","La Wally","Mefistofele","Doktor Faust","Lakmé",["Los troyanos","Les Troyens"]],"w":["Siegfried","Gunther","Hagen","Gutrune","Siegmund","Sieglinde","Hunding",["Tristán","Tristan"],["Isolda","Isolde"],"Kundry","Amfortas","Gurnemanz","Klingsor","Elsa","Ortrud","Telramund","Senta","Elisabeth","Eva","Hans Sachs","Beckmesser","Brangäne","Kurwenal","Lohengrin","Parsifal","Papageno","Pamina","Sarastro","Leonora","Azucena","Musetta","Scarpia"],"pz":[["La Tierra","Earth"],["Plutón","Pluto"],["La primavera","Spring"],["El verano","Summer"],["El otoño","Autumn"],["El invierno","Winter"],["Claro de luna","Moonlight"],["Heroica","Eroica"],"Pastoral",["Patética","Pathétique"],["Praga","Prague"],["Italiana","Italian"],["Escocesa","Scottish"],["Inacabada","Unfinished"],["Del Nuevo Mundo","From the New World"],["Resurrección","Resurrection"],["Titán","Titan"],["Los adioses","Farewell"],["La caza","The Hunt"],["Sueños de amor","Liebestraum"],["Danza macabra","Danse macabre"],["Danza húngara","Hungarian Dance"],["Danza del fuego","Ritual Fire Dance"],["Danza de los caballeros","Dance of the Knights"],["Vals triste","Valse triste"],["Vals del emperador","Emperor Waltz"],["El Danubio azul","The Blue Danube"],["Marcha Radetzky","Radetzky March"],["Marcha nupcial","Wedding March"],["Danza española","Spanish Dance"],"Pas de deux","Sevilla","Granada","Córdoba","Asturias","Cádiz","Navarra","Castilla","Aragón","Cuba","El pelele","Los requiebros",["Quejas o la maja y el ruiseñor","The Maiden and the Nightingale"],["El vuelo del moscardón","Flight of the Bumblebee"],["Una noche en el monte pelado","Night on Bald Mountain"],["El aprendiz de brujo","The Sorcerer's Apprentice"],["La trucha","The Trout"],["Mariposas","Papillons"],["El ruiseñor","The Nightingale"],["Danza del sable","Sabre Dance"],["Danza noruega","Norwegian Dance"]]};
+const ALIAS={"Bruce Springsteen":["the boss","el boss"],"Yundi Li":["li yundi","yundi"],"Franz Welser-Möst":["welser most","welser"],"Herbert von Karajan":["karajan"],"Hans von Bülow":["bulow"],"Eduard van Beinum":["beinum"],"Jaap van Zweden":["zweden"],"Dang Thai Son":["dang thai"],"Nabucco":["nabucodonosor","nabuco"],"I Lombardi alla prima crociata":["i lombardi","los lombardos"],"Il trovatore":["el trovador"],"La forza del destino":["la fuerza del destino","the force of destiny"],"Un ballo in maschera":["un baile de mascaras","a masked ball"],"Las vísperas sicilianas":["i vespri siciliani","the sicilian vespers","visperas sicilianas"],"Don Carlos":["don carlo"],"Simon Boccanegra":["boccanegra"],"Oberto":["oberto conte di san bonifacio"],"Un giorno di regno":["un dia de reinado"],"Madama Butterfly":["madame butterfly","butterfly"],"La bohème":["la boheme","bohemia"],"La fanciulla del West":["la chica del oeste","the girl of the west","fanciulla"],"La rondine":["la golondrina","the swallow"],"El barbero de Sevilla":["il barbiere di siviglia","barbero"],"La italiana en Argel":["la italiana","the italian girl in algiers"],"El turco en Italia":["the turk in italy"],"La Cenerentola":["la cenicienta","cenicienta","cinderella"],"La gazza ladra":["la urraca ladrona","the thieving magpie"],"La gazzetta":["la gaceta"],"Las bodas de Fígaro":["le nozze di figaro","bodas de figaro"],"La flauta mágica":["die zauberflote","flauta magica"],"El rapto en el serrallo":["die entfuhrung aus dem serail","rapto en el serrallo","abduction from the seraglio"],"Così fan tutte":["asi hacen todas"],"La clemenza di Tito":["la clemencia de tito"],"La finta giardiniera":["la falsa jardinera"],"Il re pastore":["el rey pastor"],"El empresario":["der schauspieldirektor"],"L'oca del Cairo":["la oca del cairo","the goose of cairo"],"Lo sposo deluso":["el esposo burlado"],"El holandés errante":["der fliegende hollander","el buque fantasma","holandes"],"El oro del Rin":["the rhine gold","the rhinegold","oro del rin"],"La valquiria":["the valkyrie","las valquirias","walkure"],"Tristán e Isolda":["tristan and isolde","tristan","tristan e isolda"],"Los maestros cantores de Núremberg":["los maestros cantores","the mastersingers of nuremberg","the mastersingers","meistersinger"],"El ocaso de los dioses":["twilight of the gods","el crepusculo de los dioses","gotterdammerung"],"Las hadas":["the fairies"],"La prohibición de amar":["the ban on love"],"El caballero de la rosa":["the knight of the rose","rosenkavalier"],"La mujer sin sombra":["the woman without a shadow"],"Helena egipcíaca":["the egyptian helen","la helena egipcia"],"La mujer silenciosa":["the silent woman"],"Ariadna en Naxos":["ariadne"],"I Capuleti e i Montecchi":["capuletos y montescos","i capuleti"],"La sonnambula":["la sonambula"],"I puritani":["los puritanos","the puritans"],"Il pirata":["el pirata","the pirate"],"La straniera":["la extranjera"],"Los piratas de Penzance":["pirates"],"H.M.S. Pinafore":["hms pinafore","pinafore"],"La gran puerta de Kiev":["the great gate of kyiv","la gran puerta de kyiv","puerta de kiev"],"La cabaña sobre patas de gallina":["baba yaga","la cabana de baba yaga"],"El viejo castillo":["il vecchio castello"],"Gnomus":["el gnomo","the gnome","gnomo"],"Bydło":["bydlo","cattle","la carreta","carreta de bueyes"],"Personajes de orejas largas":["burros","donkeys"],"Asnos salvajes":["hemiones","hemionos"],"Danza rusa":["trepak","danza rusa trepak"],"Danza árabe":["cafe","coffee"],"Danza china":["te","tea"],"Danza de los mirlitones":["mirlitones","danza de las flautas","mirlitons"],"Danza del hada de azúcar":["danza del hada del azucar","hada de azucar","sugar plum fairy"],"En la gruta del rey de la montaña":["mountain king","en la cueva del rey de la montana"],"La mañana":["morgenstemning","amanecer","morning"],"El rapto de la novia":["lamento de ingrid","ingrid's lament"],"El Albaicín":["albaicin"],"El Corpus Christi en Sevilla":["corpus christi","fete dieu a seville","el corpus en sevilla"],"Tullerías":["tullerias"],"El redoble de timbal":["redoble","drum roll"],"La sorpresa":["surprise"],"El reloj":["clock"],"Militar":["militar"],"Kirill Petrenko":["petrenko"]};
+const ORDER=["verdi-2","cuadros","verdi-1","berlin","puccini","carnaval","chopin","rossini","nuevayork","cascanueces","mozart","wagner","polar-22","peergynt","concertgebouw","strauss","iberia","bellini","polar-15","anonuevo","gilbert","planetas","rin","haydn","valquirias","anonuevo-1","polar-95"];
+
+// ---------- Idioma y textos ----------
+const UI={
+es:{home:'← Todos los juegos',daily:'Reto del día',all:'Todas las listas',fails:'Fallos',livesA:'Fallos restantes: ',ph:'Escribe un nombre…',phT:'Escribe un título…',ans:'Tu respuesta',tryB:'Probar',give:'Me rindo',share:'Copiar resultado',again:'Jugar otra lista',
+ allH:'Todas las listas',freeP:'Elige una y juega cuantas veces quieras. Tu mejor marca queda guardada en este dispositivo.',how:'Cómo se juega',
+ howL:['Cada día hay una lista nueva con datos reales.','Escribe una respuesta y elige una de las sugeridas. Cada acierto se coloca en su puesto.','Tienes 3 fallos. Si escribes algo que no está en nuestra base, no cuenta como fallo.','Encuentra todas las respuestas para hacer pleno.'],
+ foot:'Datos revisados en diciembre de 2026 en la Wikipedia en inglés. Las cifras y los premios más recientes pueden cambiar.',
+ day:n=>`Reto nº ${n}: `,count:(f,t)=>`${f} de ${t} encontradas`,wrong:w=>` · Fallos: ${w}`,end:['¡Pleno!','Casi redondo','Suena bien','Hoy tocaba desafinar'],endP:(f,t)=>`Has encontrado ${f} de ${t}.`,endD:' Mañana a las 00:00 llega una lista nueva.',
+ none:'No encuentro esa respuesta. Elige una de las sugerencias.',many:'Hay varias parecidas. Elige una de la lista.',already:n=>`${n} ya está en el marcador.`,tried:n=>`Ya probaste con ${n}.`,ok:(n,i)=>`¡Sí! ${n} es el nº ${i}.`,okM:(n,k,i)=>`¡Sí! ${n} aparece ${k} veces: nº ${i}.`,no:n=>`${n} no está en la lista.`,
+ answers:n=>`${n} respuestas`,best:(b,n)=>` · Tu mejor marca: ${b}/${n}`,copied:'Resultado copiado.',copyF:'No se pudo copiar. Selecciona el texto: ',res:(f)=>`Fallos: ${f}/3`,num:' nº '},
+en:{home:'← All games',daily:'Daily list',all:'All lists',fails:'Misses',livesA:'Misses left: ',ph:'Type a name…',phT:'Type a title…',ans:'Your answer',tryB:'Guess',give:'Give up',share:'Copy result',again:'Play another list',
+ allH:'All lists',freeP:'Pick one and play as often as you like. Your best score is saved in this device.',how:'How to play',
+ howL:['There is a new list every day, built on real facts.','Type an answer and pick one of the suggestions. Each correct one goes to its place.','You have 3 misses. Typing something we do not have on file does not count as a miss.','Find every answer for full marks.'],
+ foot:'Facts checked in December 2026 against English Wikipedia. The most recent figures and awards may change.',
+ day:n=>`List no. ${n}: `,count:(f,t)=>`${f} of ${t} found`,wrong:w=>` · Misses: ${w}`,end:['Full marks!','So close','Sounding good','A bit off-key today'],endP:(f,t)=>`You found ${f} of ${t}.`,endD:' A new list arrives at midnight.',
+ none:'I can’t find that answer. Pick one of the suggestions.',many:'There are several like that. Pick one from the list.',already:n=>`${n} is already on the board.`,tried:n=>`You already tried ${n}.`,ok:(n,i)=>`Yes! ${n} is no. ${i}.`,okM:(n,k,i)=>`Yes! ${n} appears ${k} times: nos. ${i}.`,no:n=>`${n} is not on the list.`,
+ answers:n=>`${n} answers`,best:(b,n)=>` · Your best: ${b}/${n}`,copied:'Result copied.',copyF:'Could not copy. Select the text: ',res:(f)=>`Misses: ${f}/3`,num:' no. '}};
+const RAIZ=document.documentElement,H=location.hash.slice(1).split('-');
+let LG=H[0];const RND=H.includes('r');
+try{if(UI[LG])localStorage.setItem('ui:lang',LG);else LG=localStorage.getItem('ui:lang')}catch{}
+if(!UI[LG])LG=(navigator.language||'es').startsWith('es')?'es':UI[(navigator.language||'').slice(0,2)]?'en':'es';
+RAIZ.lang=LG;
+const LI=LG==='en'?1:0,T=UI[LG],tx=v=>Array.isArray(v)?v[LI]:v;
+
+// Acceso de administrador: solo con él se ve el catálogo completo de listas
+const ADM='3244b9e9f48bdda6b0292b5e689f041e2ad87c17749ce81cfbd7932f0da6c8db',KEY=H.find(x=>/^k[a-z0-9]{11}$/.test(x)),isAdm=()=>RAIZ.classList.contains('adm');
+try{if(localStorage.getItem('admin')===ADM)RAIZ.classList.add('adm')}catch{}
+if(KEY){
+  try{history.replaceState(null,'','#'+H.filter(x=>x!==KEY).join('-'))}catch{}
+  crypto.subtle?.digest('SHA-256',new TextEncoder().encode(KEY)).then(b=>{
+    if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==ADM)return;
+    RAIZ.classList.add('adm');try{localStorage.setItem('admin',ADM)}catch{}
+  });
+}
+
+// ---------- Utilidades ----------
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/æ/g,'ae').replace(/ß/g,'ss').replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Nombres por tipo. Cada uno se identifica por su forma española y se busca por cualquiera de sus dos títulos o por un alias.
+const NAME={},LOOK={};
+for(const k of new Set(LISTS.map(l=>l.k))){
+  const N=NAME[k]=new Map(),m=LOOK[k]=new Map(),add=(x,id)=>{x=norm(x);if(x&&!m.has(x))m.set(x,id)};
+  const put=v=>{const [a,b]=Array.isArray(v)?v:[v,v];if(!N.has(a))N.set(a,[a,b])};
+  LISTS.filter(l=>l.k===k).forEach(l=>l.a.forEach(([n])=>put(n)));(DECOY[k]||[]).forEach(put);
+  for(const [id,v] of N)v.forEach(x=>{add(x,id);if(x.includes('&'))add(x.replace(/&/g,' y '),id)});
+  // Alias, título sin artículo ni paréntesis y apellido suelto: valen solo si no señalan a dos respuestas a la vez
+  const extra=new Map(),mas=(x,id)=>{x=norm(x);if(x&&!m.has(x))extra.set(x,extra.has(x)&&extra.get(x)!==id?null:id)};
+  for(const [id,v] of N){
+    (ALIAS[id]||[]).forEach(x=>add(x,id));
+    v.forEach(x=>{const w=x.replace(/\s*\([^)]*\)\s*/g,' ').trim();if(w!==x)mas(w,id);if(k!=='p')mas(norm(w).replace(/^(the|a|an|el|la|los|las|un|una|il|le|les|der|die|das) /,''),id);
+      if(k==='p'||k==='w'){const q=norm(x).split(' ');if(q.length>1&&q.at(-1).length>2)mas(q.at(-1),id);if(q[0]==='the')mas(q.slice(1).join(' '),id)}});
+  }
+  for(const [x,id] of extra)if(id)m.set(x,id);
+}
+const show1=id=>NAME[L().k].get(id)?.[LI]??id;
+const idOf=v=>Array.isArray(v)?v[0]:v;
+
+// ---------- Estado ----------
+const DAY0=Date.UTC(2026,11,26);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
+const dayNo=()=>Math.floor((today()-DAY0)/864e5)+1;
+const dailyId=()=>ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length];
+const PRE='diezmus-'+GAME.id+':';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(PRE+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch{}}};
+
+let S=null; // {mode,id,found:[idx],wrong:[ids],lives,over,day}
+const L=()=>LISTS.find(l=>l.id===S.id);
+function newGame(mode,id){
+  if(mode==='daily'){
+    const saved=store.get('daily',null);
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;return render()}
+    S={mode,id:dailyId(),found:[],wrong:[],lives:3,over:false,day:dayNo()};
+  }else S={mode,id,found:[],wrong:[],lives:3,over:false};
+  render();
+}
+function save(){if(S.mode==='daily')store.set('daily',S);window.claude?.hot?.snapshot?.(()=>({S,view:view()}))}
+
+// ---------- Pintado ----------
+$('h1').textContent=tx(GAME.t);$('h1s').textContent=tx(GAME.sub);document.title=tx(GAME.t);
+for(const [i,k] of Object.entries({toHome:'home',tDaily:'daily',tFree:'all',tryB:'tryB',giveUp:'give',share:'share',again:'again',allH:'allH',freeP:'freeP',how:'how',foot:'foot'}))$(i).textContent=T[k];
+$('toHome').href+='#'+LG;$('guess').setAttribute('aria-label',T.ans);$('howL').innerHTML=T.howL.map(x=>`<li>${esc(x)}</li>`).join('');
+function render(){
+  const l=L(),n=l.a.length;
+  $('qTitle').textContent=(S.mode==='daily'?T.day(S.day):'')+tx(l.t);
+  $('qSub').textContent=tx(l.s);
+  $('lives').setAttribute('role','img');$('lives').setAttribute('aria-label',T.livesA+S.lives);
+  $('lives').innerHTML=`<span>${T.fails}</span>`+[0,1,2].map(i=>`<i class="ball${i>=S.lives?' lost':''}"></i>`).join('');
+  $('board').innerHTML=l.a.map(([v,d],i)=>{
+    const hit=S.found.includes(i),vis=hit||S.over,dd=String(tx(d));
+    return `<div class="row ${hit?'hit':S.over?'miss':''}${vis&&dd.length>12?' lg':''}${hit&&!S.over&&i===S.found.at(-1)?' new':''}"><b>${i+1}</b><span>${vis?esc(tx(v)):''}</span><em>${vis?esc(dd):''}</em></div>`;
+  }).join('');
+  $('guess').placeholder='pwcci'.includes(l.k)?T.ph:T.phT;
+  $('count').textContent=T.count(S.found.length,n)+(S.wrong.length?T.wrong(S.wrong.map(show1).join(', ')):'');
+  $('guess').disabled=S.over;$('f').hidden=S.over;$('giveUp').hidden=S.over;$('end').hidden=!S.over;
+  if(S.over){
+    const f=S.found.length;
+    $('endT').textContent=T.end[f===n?0:f>=n*.7?1:f>=n*.4?2:3];
+    $('endP').textContent=T.endP(f,n)+(S.mode==='daily'?T.endD:'');
+    const best=store.get('best',{});if((best[l.id]??-1)<f){best[l.id]=f;store.set('best',best)}
+  }
+  sug([]);
+}
+function msg(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
+
+// ---------- Jugar ----------
+function guess(id){
+  if(S.over)return;
+  const l=L(),name=show1(id),idx=l.a.map(([v],j)=>idOf(v)===id?j:-1).filter(j=>j>=0);
+  if(idx.length&&idx.every(j=>S.found.includes(j)))return msg(T.already(name),'bad');
+  if(S.wrong.includes(id))return msg(T.tried(name),'bad');
+  if(idx.length){S.found.push(...idx.filter(j=>!S.found.includes(j)));if(S.found.length===l.a.length)S.over=true;msg(idx.length>1?T.okM(name,idx.length,idx.map(j=>j+1).join(', ')):T.ok(name,idx[0]+1),'good')}
+  else{S.wrong.push(id);S.lives--;if(S.lives<=0)S.over=true;msg(T.no(name),'bad')}
+  $('guess').value='';save();render();if(!S.over)$('guess').focus({preventScroll:true});
+}
+let sel=-1,opts=[];
+function sug(list){opts=list;sel=-1;$('sug').innerHTML=list.map((id,i)=>`<li role="option" id="o${i}" aria-selected="false">${esc(show1(id))}</li>`).join('')}
+function mark(){[...$('sug').children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel));$('guess').setAttribute('aria-activedescendant',sel<0?'':'o'+sel)}
+const busca=q=>{
+  const m=LOOK[L().k],hits=new Map();
+  if(q.length<2)return m.has(q)?[m.get(q)]:[];
+  for(const [key,id] of m){const i=(' '+key).indexOf(' '+q);if(i>=0)hits.set(id,Math.min(hits.get(id)??9,key===q?0:i?2:1))}
+  return [...hits].sort((a,b)=>a[1]-b[1]||show1(a[0]).localeCompare(show1(b[0]),LG)).map(x=>x[0]);
+};
+$('guess').addEventListener('input',e=>sug(busca(norm(e.target.value)).slice(0,7)));
+$('guess').addEventListener('keydown',e=>{
+  if(!opts.length)return;
+  if(e.key==='ArrowDown'){sel=(sel+1)%opts.length;mark();e.preventDefault()}
+  else if(e.key==='ArrowUp'){sel=(sel-1+opts.length)%opts.length;mark();e.preventDefault()}
+  else if(e.key==='Escape')sug([]);
+});
+$('sug').addEventListener('mousedown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const li=e.target.closest('li');if(li)guess(opts[+li.id.slice(1)])});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const q=norm($('guess').value),m=LOOK[L().k];
+  if(sel>=0)return guess(opts[sel]);
+  if(!q)return;
+  if(m.has(q))return guess(m.get(q));
+  const h=busca(q);
+  if(h.length===1)return guess(h[0]);
+  msg(h.length?T.many:T.none,'bad');
+});
+$('giveUp').addEventListener('click',()=>{S.over=true;msg('');save();render()});
+$('share').addEventListener('click',async()=>{
+  const l=L(),sq=l.a.map((_,i)=>S.found.includes(i)?'🟨':'⬛').join('');
+  const t=`${tx(GAME.t)}${S.mode==='daily'?T.num+S.day:''}\n${tx(l.t)}\n${S.found.length}/${l.a.length} ${sq}\n${T.res(3-S.lives)}`;
+  try{await navigator.clipboard.writeText(t);msg(T.copied,'good')}catch{msg(T.copyF+t.replace(/\n/g,' · '),'bad')}
+});
+
+// ---------- Vistas ----------
+const view=()=>$('free').hidden?'game':'free';
+function show(v){
+  const free=v==='free';
+  $('free').hidden=!free;$('game').hidden=free;
+  $('tDaily').setAttribute('aria-pressed',!free&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',free||S?.mode==='free');
+  if(free){const best=store.get('best',{});
+    $('cards').innerHTML=GROUPS.map(([g,...t])=>`<h3 class="gt">${esc(t[LI])}</h3><div class="grid">${LISTS.filter(l=>l.g===g).map(l=>`<button class="card" type="button" data-id="${l.id}"><strong>${esc(tx(l.t))}</strong><small>${T.answers(l.a.length)}${best[l.id]!=null?T.best(best[l.id],l.a.length):''}</small></button>`).join('')}</div>`).join('');}
+}
+const play=id=>{msg('');newGame('free',id);show('game');$('guess').focus({preventScroll:true})};
+// Lista al azar sin enseñar el catálogo: la abren #...-r y, para los visitantes, «Jugar otra lista»
+const azar=()=>{const o=LISTS.filter(l=>l.id!==S?.id&&l.id!==dailyId());play(o[Math.floor(Math.random()*o.length)].id);scrollTo(0,0)};
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){play(c.dataset.id);scrollTo(0,0)}});
+$('tDaily').addEventListener('click',()=>{msg('');newGame('daily');show('game')});
+$('tFree').addEventListener('click',()=>show('free'));
+$('again').addEventListener('click',()=>isAdm()?show('free'):azar());
+
+const start=d=>{if(d?.S&&LISTS.some(l=>l.id===d.S.id)){S=d.S;render();show(d.view||'game')}else if(RND)azar();else{newGame('daily');show('game')}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script id="sonido">
+/* ---------- Efectos sonoros ---------- */
+/* Todo se genera con Web Audio, sin archivos. El contexto nace con el primer toque y se reanuda si el móvil lo para. */
+const SON=(()=>{
+  let ac=null,sal,rui,mudo=false;
+  try{mudo=localStorage.getItem('serie-mute')==='1'}catch(e){}
+  function abre(){
+    if(mudo)return;
+    if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return}
+    try{ac=new(window.AudioContext||window.webkitAudioContext)();
+      const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;sal=ac.createGain();sal.gain.value=.8;sal.connect(c).connect(ac.destination);
+      rui=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=rui.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){ac=null}}
+  for(const t of['touchend','pointerup','click','keydown'])addEventListener(t,abre,true);
+  const env=(v,t,len,att)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(sal);return g};
+  /* f: frecuencia inicial y final; v: volumen; len: duración; at: retraso */
+  function tono(f,to,v,len,at=0,type='sine'){const t=ac.currentTime+at,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len);o.connect(env(v,t,len,.004));o.start(t);o.stop(t+len+.02)}
+  function soplo(type,f,q,v,len,at=0,att=.003){const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=rui;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;s.connect(b).connect(env(v,t,len,att));s.start(t,Math.random()*.9);s.stop(t+len+.02)}
+  /* Trombón con sordina: cada nota resbala un poco hacia abajo */
+  function trombon(f,at,len){const t=ac.currentTime+at,o=ac.createOscillator(),b=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.94,t+len);b.type='lowpass';b.frequency.setValueAtTime(500,t);b.frequency.linearRampToValueAtTime(1300,t+len*.4);b.frequency.linearRampToValueAtTime(400,t+len);o.connect(b).connect(env(.3,t,len,.04));o.start(t);o.stop(t+len+.02)}
+  const ESC=[0,2,4,7,9,12,14,16,19,21,24],nota=(n,b=392)=>b*2**(ESC[Math.min(Math.max(n,0),ESC.length-1)]/12);
+  /* Aplauso: muchas palmadas cortas, cada vez más espaciadas */
+  const aplauso=(at,v=.3)=>{for(let i=0;i<46;i++){const x=Math.random()**1.4*2.2;soplo('bandpass',900+Math.random()*1300,1.2,v*(1-x/2.6)*(.5+Math.random()*.6),.045,at+x)}};
+  const FX={
+    toque(){tono(620,540,.3,.09)},
+    tecla(){tono(520,440,.38,.08);soplo('highpass',2600,.7,.14,.03)},
+    borra(){tono(420,240,.36,.12)},
+    letra(n){tono(nota(n-1),nota(n-1),.34,.16,0,'triangle')},
+    /* Acierto: sube de tono con cada uno */
+    bien(n){const f=nota(n-1);tono(f,f,.26,.16,0,'triangle');tono(f*1.5,f*1.5,.26,.32,.09,'triangle');tono(f*3,f*3,.05,.3,.09)},
+    no(){tono(230,170,.5,.18,0,'triangle')},
+    mal(){tono(233,220,.26,.16,0,'triangle');tono(165,139,.3,.34,.13,'triangle');soplo('lowpass',420,.7,.2,.12)},
+    pista(){[1047,1319,1568].forEach((f,i)=>tono(f,f,.18,.24,i*.07))},
+    /* Lo has completado: fanfarria y aplausos */
+    fin(){[523,659,784,1047].forEach((f,i)=>tono(f,f,.22,.2,i*.1,'triangle'));for(const f of[523,784,1047,1319])tono(f,f,.12,.9,.42,'triangle');aplauso(.3,.45)},
+    /* Se acabó sin completarlo: cuatro notas de trombón cuesta abajo */
+    final(){[[233,.2,.3],[220,.52,.3],[208,.84,.3],[196,1.16,.85]].forEach(([f,a,l])=>trombon(f,a,l))}
+  };
+  let hecho=false;
+  const son=(n,x)=>{hecho=true;if(mudo||!ac)return;try{FX[n](x)}catch(e){}};
+  /* Los botones que no tienen sonido propio dan un toque suave. Se mira al empezar el clic porque el juego puede repintarlos */
+  let boton=false;
+  addEventListener('click',e=>{hecho=false;boton=!!e.target.closest?.('button:not([type=submit]),a')},true);
+  addEventListener('click',()=>{if(boton&&!hecho)son('toque')});
+  const PALABRA={es:'Sonido',en:'Sound'};
+  const botones=[];
+  function rotula(){for(const b of botones){b.setAttribute('aria-label',PALABRA[document.documentElement.lang]||'Sonido');b.setAttribute('aria-pressed',!mudo);b.querySelector('.on').style.display=mudo?'none':'';b.querySelector('.off').style.display=mudo?'':'none'}}
+  function botonSonido(){const b=document.createElement('button');b.type='button';b.className='son';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display:block;width:24px;height:24px;margin:auto" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+    b.addEventListener('click',()=>{mudo=!mudo;try{localStorage.setItem('serie-mute',mudo?'1':'0')}catch(e){}abre();rotula()});botones.push(b);rotula();return b}
+  return{son,botonSonido,rotula}
+})();
+/* El juego marca cada jugada con la clase de #msg; aquí se mira qué ha cambiado en el tablero y suena lo que toca */
+{
+const $=i=>document.getElementById(i),{son,botonSonido}=SON;
+document.querySelector('header nav').append(botonSonido());
+const mira=()=>({ok:document.querySelectorAll('#board .hit').length,mal:document.querySelectorAll('#lives .lost').length,fin:!$('end').hidden});
+let a=mira();
+new MutationObserver(()=>{const b=mira(),c=$('msg').className,total=$('board').children.length;
+  if(c==='good'&&b.ok>a.ok)son(b.ok===total?'fin':'bien',Math.ceil(b.ok/total*10));
+  else if(c==='bad'&&b.mal>a.mal){son('mal');if(b.fin)son('final')}
+  else if(c==='bad')son('no');
+  a=b}).observe($('msg'),{attributes:true,attributeFilter:['class']});
+$('giveUp').addEventListener('click',()=>son('final'));
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>

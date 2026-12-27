@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" data-id="a-primera-vista">
+<head>
+<meta charset="utf-8">
+<title>A primera vista</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../fuentes/09818991.css">
+<link rel="stylesheet" href="../serie.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Un piano con una partitura en el atril y un teclado para tocar"></canvas>
+<script src="../idioma.js"></script>
+<script src="../retos.js"></script>
+<script src="../sonido.js"></script>
+<script src="../dibujo.js"></script>
+<script src="../motor.js"></script>
+<script>
+{
+/* Notas blancas contadas desde el do central (0 = do, 7 = do agudo); d: duración en corcheas. Todas son de dominio público */
+const OBRAS=[
+ {n:['el himno de la alegría, de Beethoven','the Ode to Joy, by Beethoven'],m:'2 2 3 4|4 3 2 1|0 0 1 2|2. 1/ 1-|2 2 3 4|4 3 2 1|0 0 1 2|1. 0/ 0-|1 1 2 0|1 2/ 3/ 2 0|1 2/ 3/ 2 1|0 1 4-|2 2 3 4|4 3 2 1|0 0 1 2|1. 0/ 0-'},
+ {n:['«Campanitas del lugar», tradicional','“Twinkle, Twinkle, Little Star”, traditional'],m:'0 0 4 4|5 5 4-|3 3 2 2|1 1 0-|4 4 3 3|2 2 1-|4 4 3 3|2 2 1-|0 0 4 4|5 5 4-|3 3 2 2|1 1 0-'},
+ {n:['el cancán, de Offenbach','the Can-Can, by Offenbach'],m:'0-|1/ 3/ 2/ 1/ 4 4|4/ 5/ 2/ 3/ 1 1|1/ 3/ 2/ 1/ 0/ 7/ 6/ 5/|4/ 3/ 2/ 1/ 0-|1/ 3/ 2/ 1/ 4 4|4/ 5/ 2/ 3/ 1 1|1/ 3/ 2/ 1/ 0/ 4/ 1/ 2/|0 0 0-'},
+ {n:['«Jingle Bells», de Pierpont','“Jingle Bells”, by Pierpont'],m:'2 2 2-|2 2 2-|2 4 0 1|2- 2-|3 3 3 3|3 2 2 2|2 1 1 2|1- 4-|2 2 2-|2 2 2-|2 4 0 1|2- 2-|3 3 3 3|3 2 2 2|4 4 3 1|0- 0-'},
+ {n:['«La primavera», de Vivaldi','“Spring”, by Vivaldi'],m:'0|2 2 2 1/ 0/|4- 4 4/ 3/|2 2 2 1/ 0/|4- 4 4/ 3/|2 3/ 4/ 3 2|1- 0-|2 2 2 1/ 0/|4- 4 4/ 3/|2 3/ 4/ 3 2|1- 0-'},
+ {n:['la canción de cuna de Brahms','Brahms’ Lullaby'],m:'2/ 2/|4. 2/ 2|4 2/ 4/|7 6. 5/|5 4 1/ 2/|3 1 1/ 2/|3- 1/ 3/|6/ 5/ 4 6|7- 0/ 0/|7- 5/ 3/|4- 2/ 0/|3 4 5|4- 0/ 0/|7- 5/ 3/|4- 2/ 0/|3 2 1|0-'},
+ {n:['el largo de la sinfonía del «Nuevo Mundo», de Dvořák','the Largo from the “New World” Symphony, by Dvořák'],m:'2 4/ 4-|2 1/ 0-|1 2/ 4 2/|1- 1|2 4/ 4-|2 1/ 0-|1 2/ 1 0/|0- 0|5 7/ 7-|6 4/ 5-|5 7/ 6 4/|5- 5|2 4/ 4-|2 1/ 0-|1 2/ 1 0/|0-'},
+ {n:['«When the Saints Go Marching In», tradicional','“When the Saints Go Marching In”, traditional'],m:'0 2 3|4- 4|0 2 3|4- 4|0 2 3|4 2|0 2|1- 1|2 2 1|0- 0 2|4 4 4|3- 3|2 3|4 2|0 1|0-'}];
+const DUR=60,NB=8,NOM=EN?['C','D','E','F','G','A','B','C']:['Do','Re','Mi','Fa','Sol','La','Si','Do'],MIDI=[60,62,64,65,67,69,71,72],TEC='asdfghjk';
+let L=[],i=0,n=0,err=0,quita=0,pul=Array(8).fill(0),mala=Array(8).fill(0),des=0,marcas=[],vu=0,seg=0;
+const J=Serie({
+  como:['Lee el pentagrama y toca cada nota en el teclado. Tienes un minuto; cada error quita un segundo. ¿Reconoces la melodía?','Read the staff and play each note on the keyboard. You have one minute; each mistake costs a second. Can you name the tune?'],
+  rangos:[[0,'Aporreateclas','Key basher'],[25,'Primer año de solfeo','First-year theory'],[45,'Pianista de salón','Parlour pianist'],[70,'Repertorista','Rehearsal pianist'],[95,'Concertista','Concert pianist'],[125,'Lee como respira','Reads like breathing']],msgY:.6,
+  empieza(r,demo){L=[];const c=OBRAS[J.v].m.split('|');c.forEach((b,k)=>{for(const x of b.split(' '))L.push({p:+x[0],d:{'/':1,'.':3,'-':4}[x[1]]||2});L.push({barra:1,fin:k===c.length-1})});i=n=err=quita=vu=seg=0;pul.fill(0);mala.fill(0);des=0;marcas=[];if(!demo)hud()},
+  baja(x,y){const m=med();if(y<m.ty)return;let k=clamp(Math.floor((x-m.tx)/m.tw),0,7);toca(k)},
+  tecla(t,p){if(!p)return;let k=TEC.indexOf(t);if(k<0)k='12345678'.indexOf(t);if(k>=0)toca(k)},
+  paso(dt){hud();if(DUR-J.reloj-quita<=0)J.termina(n,[],tr('Era ','It was ')+OBRAS[J.v].n[EN?1:0]+'. '+tr(pl(err,'error','errores'),pl(err,'mistake','mistakes'))+'.')},
+  pinta
+});
+const hud=()=>{J.dato(1,n,tr(n===1?'nota':'notas',n===1?'note':'notes'));J.dato(2,Math.max(0,Math.ceil(DUR-J.reloj-quita)),'s')};
+function toca(k){while(L[i].barra)i=(i+1)%L.length;pul[k]=1;const t=Son.t();if(k===L[i].p){Son.piano(MIDI[k],t,1.1,1.1);if(k%2===0)Son.piano(MIDI[k]-24,t,.35,1);L[i].ok=1;n++;seg++;des++;const m=med();J.chispas(m.px+m.pw*.32,NY(m,k),['#ffd24d','#2742c9'],5,90);i++;if(i>=L.length){i=0;vu++;L.forEach(x=>x.ok=0);des=0;J.di(tr('¡Otra vez, desde el principio!','Once more from the top!'),'#ffd24d',1.1)}while(L[i].barra){i++;if(i>=L.length){i=0;vu++;L.forEach(x=>x.ok=0);J.di(tr('¡Otra vez, desde el principio!','Once more from the top!'),'#ffd24d',1.1)}}if(seg%20===0)J.di(seg+tr(' sin fallo',' without a slip'),'#ffd24d',.8)}
+  else{mala[k]=1;err++;seg=0;quita+=1;Son.piano(MIDI[k],t,.6,.3);Son.piano(MIDI[k]+1,t,.6,.3);J.di('−1 s','#ffb3cf',.4)}}
+function med(){const b=J.B,en=J.modo==='home',w=Math.min(b.w-(en?30:0),640),th=en?b.h*.34:Math.min(b.h*.4,300),ty=en?b.y+b.h*.66:J.H-th;const ph=(ty-b.y)*(en?.93:.66),pw=Math.min(b.w-(en?70:24),ph*2.3,620);return{w,tx:(J.W-w)/2,tw:w/8,th,ty,pw,ph,px:(J.W-pw)/2,py:ty-ph-(en?b.h*.04:(ty-b.y)*.14),s:Math.min(ph*.088,24)}}
+const NY=(m,p)=>m.py+m.ph*.52+m.s*2-(p-2)*m.s/2;/* mi (2) en la línea de abajo */
+function fondo(g){const{W,H}=J,m=med(),en=J.modo==='home';g.fillStyle=degr(g,0,0,0,H,'#0f6f78','#17939a');g.fillRect(0,0,W,H);
+  g.strokeStyle='#ffffff16';g.lineWidth=3;const s=46;for(let y=0;y<m.ty;y+=s)for(let x=(y/s%2)*s/2;x<W+s;x+=s){g.beginPath();g.arc(x,y,s*.5,Math.PI*.15,Math.PI*.85);g.stroke()}
+  /* mueble del piano y atril */
+  const x0=m.tx-(en?14:0),w=m.w+(en?28:0),yb=m.py+m.ph*.6;caja(g,'#0a3f4a66',x0+8,yb+8,w,H,10);g.fillStyle=degr(g,0,yb,0,m.ty,'#a8452c','#6e2518');g.beginPath();g.roundRect(x0,yb,w,H,[16,16,0,0]);g.fill();caja(g,'#cf6a45',x0,yb,w,7,[16,16,0,0]);
+  caja(g,'#4a160f',m.px-10,m.py+m.ph-4,m.pw+20,13,6);caja(g,'#5a1d1355',m.px+7,m.py+8,m.pw,m.ph,6);caja(g,'#fffaf0',m.px,m.py,m.pw,m.ph,6);g.fillStyle='#efe3cc';g.fillRect(m.px+m.pw/2-1,m.py,2,m.ph);
+  caja(g,'#34100b',x0,m.ty-11,w,12);caja(g,'#c4233f',m.tx,m.ty-3,m.w,4);
+  /* metrónomo y flores a los lados si caben */
+  if(m.px>70&&!en){const X=m.px/2,Y=yb,q=Math.min(54,m.px*.36);for(const x of[X,J.W-X]){caja(g,'#0a3f4a66',x-q*1.2+5,Y+6,q*2.4,12,4);caja(g,'#cf6a45',x-q*1.2,Y,q*2.4,11,4)}poli(g,'#7a3320',X-q*.7,Y,X-q*.3,Y-q*2,X+q*.3,Y-q*2,X+q*.7,Y);poli(g,'#ffe6b8',X-q*.38,Y-q*.35,X-q*.18,Y-q*1.75,X+q*.18,Y-q*1.75,X+q*.38,Y-q*.35);trazo(g,'#2d1a12',3,X,Y-q*.35,X+q*.25,Y-q*1.65);circ(g,'#ffd24d',X+q*.17,Y-q*1.2,q*.1);const Z=J.W-X;caja(g,'#ffd24d',Z-q*.35,Y-q*.8,q*.7,q*.8,8);for(let i=0;i<5;i++){const a=-.8+i*.4,xx=Z+Math.sin(a)*q*1.1,yy=Y-q*.8-Math.cos(a)*q*1;trazo(g,'#0b5e4a',3,Z,Y-q*.8,xx,yy);for(let k=0;k<6;k++)circ(g,i%2?'#ff8fb8':'#fff',xx+Math.cos(k*TAU/6)*q*.15,yy+Math.sin(k*TAU/6)*q*.15,q*.12);circ(g,'#e8413c',xx,yy,q*.1)}}}
+function figura(g,x,y,s,d,c,arriba){g.save();g.translate(x,y);g.rotate(-.32);g.fillStyle=c;g.beginPath();g.ellipse(0,0,s*.66,s*.47,0,0,TAU);g.fill();if(d===4){g.fillStyle='#fffaf0';g.beginPath();g.ellipse(0,0,s*.5,s*.24,-.35,0,TAU);g.fill()}g.restore();const k=arriba?1:-1,X=x+k*s*.58;trazo(g,c,s*.13,X,y-k*s*.1,X,y-k*s*3.1);if(d===1){g.fillStyle=c;g.beginPath();g.moveTo(X,y-k*s*3.1);g.quadraticCurveTo(X+s*.2,y-k*s*2.3,X+s*.85,y-k*s*1.9);g.quadraticCurveTo(X+s*.9,y-k*s*1.4,X+s*.6,y-k*s*1.1);g.quadraticCurveTo(X+s*.7,y-k*s*1.8,X,y-k*s*2.3);g.fill()}if(d===3)circ(g,c,x+s*1.05,y-s*.2,s*.15)}
+function pinta(g){const m=med(),en=J.modo==='home';J.pon('f',fondo);des=mix(des,0,.22);for(let k=0;k<8;k++){pul[k]=Math.max(0,pul[k]-.07);mala[k]=Math.max(0,mala[k]-.05)}
+  const s=m.s,base=NY(m,2);g.save();g.beginPath();g.rect(m.px,m.py,m.pw,m.ph);g.clip();
+  g.strokeStyle='#8c84a8';g.lineWidth=1.500;g.beginPath();for(let l=0;l<5;l++){g.moveTo(m.px+10,base-l*s);g.lineTo(m.px+m.pw-10,base-l*s)}g.stroke();
+  /* clave de sol dibujada: la espiral rodea la línea del sol */
+  g.save();g.translate(m.px+s*1.9,base-s);g.scale(s/10,s/10);g.strokeStyle='#1b1646';g.lineCap='round';g.lineWidth=2.100;g.beginPath();g.moveTo(1,4.500);g.bezierCurveTo(-5,4,-4.500,-4.500,2,-5);g.bezierCurveTo(9,-5,9.500,8,1,9.500);g.bezierCurveTo(-9,10.500,-13,-1,-6,-9);g.bezierCurveTo(-1,-15,6,-19,5.500,-27);g.bezierCurveTo(5,-34,0,-34,-.8,-26);g.lineTo(4,15);g.bezierCurveTo(5,22,-3,23,-5,18.500);g.stroke();circ(g,'#1b1646',-4,17,2.300);g.restore();
+  const x0=m.px+m.pw*(.32),paso=clamp(m.pw*.115,s*1.900,60),W0=x0;caja(g,'#ffd24d77',W0-s*1.05,base-s*5.8,s*2.1,s*8.600,s*.5);
+  let c=0;const D=des*paso;for(let k=i;c<14;k++,c++){const q=L[k];if(!q)break;const x=W0+c*paso+D-(0);if(q.barra){trazo(g,'#1b1646',q.fin?4:1.500,x-paso*.0,base,x,base-4*s);continue}nota(q,x,c===0?'#2742c9':'#1b1646')}
+  c=-1;for(let k=i-1;k>=0&&c>-3;k--,c--){const q=L[k],x=W0+c*paso+D;if(x<m.px+s*4.500)break;if(q.barra){trazo(g,'#b9b2cc',1.500,x,base,x,base-4*s);continue}nota(q,x,'#b9b2cc')}g.restore();
+  function nota(q,x,col){const y=NY(m,q.p);if(q.p===0)trazo(g,col,1.800,x-s*1.05,y,x+s*1.05,y);figura(g,x,y,s,q.d,col,q.p<6)}
+  /* teclado */
+  const{tx,tw,ty,th}=m;for(let k=0;k<8;k++){const p=pul[k]*th*.022,x=tx+k*tw;caja(g,'#b9b4cf',x+1,ty,tw-2,th,[0,0,9,9]);g.fillStyle=mala[k]?tinte('#ffffff','#ff7a8a',mala[k]):pul[k]?tinte('#ffffff','#ffd24d',pul[k]):degr(g,0,ty,0,ty+th,'#e8e4f5','#ffffff');g.beginPath();g.roundRect(x+1,ty,tw-2,th-(en?9:16)+p*2,[0,0,9,9]);g.fill();if(!en){g.font='700 '+clamp(tw*.36,15,24)+'px Rubik,sans-serif';g.textAlign='center';g.fillStyle='#1b1646';g.fillText(NOM[k],x+tw/2,ty+th-34)}}
+  for(const k of[1,2,4,5,6]){const x=tx+k*tw,w=tw*.56,h=th*.56;caja(g,'#0c0a24',x-w/2,ty,w,h,[0,0,6,6]);g.fillStyle=degr(g,x-w/2,0,x+w/2,0,'#4d4878','#221e47','#14112f');g.beginPath();g.roundRect(x-w/2+2,ty,w-4,h-8,[0,0,5,5]);g.fill();caja(g,'#7a75a8',x-w/2+5,ty+h-14,w-10,3,2)}}
+J.listo();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" data-id="a-compas">
+<head>
+<meta charset="utf-8">
+<title>A compás</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../fuentes/09818991.css">
+<link rel="stylesheet" href="../serie.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Tablao flamenco con guitarrista, bailaora y un reloj de doce tiempos"></canvas>
+<script src="../idioma.js"></script>
+<script src="../retos.js"></script>
+<script src="../sonido.js"></script>
+<script src="../dibujo.js"></script>
+<script src="../motor.js"></script>
+<script>
+{
+/* q: segundos por tiempo; ini: tiempo en el que arranca el ciclo; ac: acorde (raíz y tipo) por tiempos del reloj */
+const PALOS=[{q:.46,ini:0,m:'fri',c:'#e8413c'},{q:.4,ini:0,m:'may',c:'#1f8fd4'},{q:.29,ini:0,m:'fri',c:'#ff8a1f'},{q:.42,ini:0,m:'may',c:'#23a455'},{q:.42,ini:8,m:'fri',c:'#8a3fc4'}];
+const AC=[0,3,6,8,10],VEN=.14,FRI=[[45,52,57,60,64],[43,50,55,59,62],[41,48,53,57,60],[40,47,52,56,59]],MAY=[[40,47,52,56,59],[47,54,57,63,66]];
+let P0,ev=[],t0=0,dur=1,sp=0,hechos=0,extra=0,pal=0,seg=0,mejor=0,NC=10,acento=0,ult=-1;
+const J=Serie({
+  como:['Da una palma en cada acento: 12, 3, 6, 8 y 10. Escucha la primera vuelta; después el reloj se irá apagando.','Clap on every accent: 12, 3, 6, 8 and 10. Listen to the first lap, then the clock slowly goes dark.'],
+  rangos:[[0,'Guiri con castañuelas','Tourist with castanets'],[35,'Palmas de autobús','Back-of-the-bus clapper'],[55,'Peña flamenca','Flamenco club regular'],[74,'Palmero de tablao','Tablao clapper'],[88,'Compás de cuna','Born with the beat'],[97,'Duende','Duende']],msgY:.55,
+  botones:[{t:['¡Palma!','Clap!'],main:1,k:[' ','Enter','ArrowDown','f','j'],baja(){da()}}],
+  empieza(r,demo){P0=PALOS[J.v];const q=P0.q;ev=[];sp=hechos=extra=pal=seg=mejor=0;ult=-1;NC=P0.q<.35?12:9;t0=demo?0:1.2;
+    for(let c=0;c<NC;c++)for(let i=0;i<12;i++){const p=(P0.ini+i)%12,t=t0+(c*12+i)*q,a=AC.includes(p);if(a&&c)ev.push({t,h:0});if(demo)continue;
+      const f=c/NC,calla=c===NC-1||f>.6&&c%2===0;J.suena(t,s=>{Son.tacon(s,a?(c===0?.9:.3):.22);if(a&&c===0)Son.palma(s,.7);if(calla)return;const A=P0.m==='fri'?p<3?FRI[0]:p<6?FRI[1]:p<8?FRI[2]:FRI[3]:p>=3&&p<10?MAY[1]:MAY[0];if(a)A.forEach((n,k)=>Son.cuerda(n+12,s+k*.013,.34,0,.75));else Son.cuerda(A[2+(i*2+c)%3]+12,s,.3,0,.6)});
+      if(!calla&&!a&&r()<.45){const n=(P0.m==='fri'?[64,65,67,69,68]:[64,66,68,71,69])[r()*5|0];J.suena(t+q/2,s=>Son.cuerda(n+7,s,.26,0,.7))}}
+    J.suena(t0+NC*12*q,s=>{(P0.m==='fri'?FRI[3]:MAY[0]).forEach((n,k)=>Son.cuerda(n+12,s+k*.02,.55,0,.8));Son.tacon(s,1.4)});dur=t0+NC*12*q+.9;if(!demo){J.di(tr('Escucha…','Listen…'),'#fff',1.4);hud()}},
+  baja(){da()},
+  paso(dt){pal=Math.max(0,pal-dt*4.5);acento=Math.max(0,acento-dt*3);const T=J.reloj,n=Math.floor((T-t0)/P0.q);if(n!==ult&&n>=0){ult=n;const p=(P0.ini+n)%12,c=n/12|0;if(AC.includes(p))acento=1;if(n%12===0){if(c===1)J.di(tr('¡Con palmas!','Now clap!'),'#ffd24d',1.1);if(c===Math.round(NC*.45))J.di(tr('Sin números','No numbers'),'#fff',1);if(c===Math.round(NC*.72))J.di(tr('A oscuras','Lights out'),'#ffb3cf',1)}}
+    for(const e of ev)if(!e.h&&T>e.t+VEN){e.h=-1;hechos++;seg=0;hud()}if(T>dur)J.termina(100*clamp((sp-extra*.3)/ev.length,0,1),ev.map(e=>e.h===2?2:e.h>0?1:0),tr('Mejor serie seguida: ','Longest run: ')+mejor)},
+  pinta
+});
+const hud=()=>{J.dato(1,Math.round(hechos?100*clamp((sp-extra*.3)/hechos,0,1):100)+' %');J.dato(2,seg,tr('seguidas','in a row'))};
+function da(){pal=1;Son.palma(0,1.2);const T=J.reloj;let b=null;for(const e of ev)if(!e.h&&Math.abs(e.t-T)<VEN&&(!b||Math.abs(e.t-T)<Math.abs(b.t-T)))b=e;const m=med();
+  if(b){const d=Math.abs(b.t-T);b.h=d<.065?2:1;sp+=b.h===2?1:.75;hechos++;seg++;mejor=Math.max(mejor,seg);J.chispas(J.W/2,m.my-10,['#ffd24d','#fff',P0.c],b.h===2?13:5,220);if(b.h===1)J.di(b.t>T?tr('Pronto','Early'):tr('Tarde','Late'),'#ffb3cf',.3);else if(seg%10===0)J.di(tr('¡Olé!','¡Olé!'),'#ffd24d',.8)}else if(T>t0+12*P0.q-.3){extra++;seg=0;J.di(tr('A contratiempo','Off the accent'),'#ffb3cf',.35)}hud()}
+const med=()=>{const b=J.B,en=J.modo==='home',R=Math.min(J.W*(en?.17:.25),b.h*(en?.23:.17),170);return{R,cx:en?J.W/2-Math.min(J.W*.2,b.h*.3):J.W/2,cy:b.y+(en?R*1.15:R*1.2),s:b.y+b.h*(en?.95:.79),u:Math.min(b.h*(en?.78:.345),J.W*.66,300),my:b.y+b.h*.93}};
+function fondo(g){const{W,H}=J,m=med(),c=P0.c,y=m.s-m.u*.2;g.fillStyle=degr(g,0,0,0,y,osc(c,.55),osc(c,.18));g.fillRect(0,0,W,H);
+  /* mantón colgado de lunares y farolillos */
+  const s=Math.max(30,m.u*.17);g.fillStyle='#ffffff1c';for(let j=0;j<y/s+1;j++)for(let i=0;i<W/s+1;i++){g.beginPath();g.arc(i*s+(j%2)*s/2,j*s,s*.17,0,TAU);g.fill()}
+  /* arcos encalados a los lados */
+  for(const k of[-1,1]){const x=W/2+k*Math.min(W*.4,m.u*1.25),w=m.u*.52;caja(g,'#fff1dc',x-w*.62,y-m.u*1.02,w*1.24,m.u*1.02,[w*.6,w*.6,0,0]);g.fillStyle=osc(c,.72);g.beginPath();g.moveTo(x-w*.42,y);g.lineTo(x-w*.42,y-m.u*.46);g.arc(x,y-m.u*.46,w*.42,Math.PI,0);g.lineTo(x+w*.42,y);g.fill();caja(g,'#1f8fa8',x-w*.62,y-m.u*.13,w*.2,m.u*.13);caja(g,'#1f8fa8',x+w*.42,y-m.u*.13,w*.2,m.u*.13);
+    caja(g,'#c4552a',x-w*.2,y-m.u*.16,w*.4,m.u*.16,5);for(let i=0;i<9;i++){const a=-1.3+i*.32;trazo(g,'#2fa35a',3,x,y-m.u*.16,x+Math.sin(a)*w*.32,y-m.u*.16-Math.cos(a)*m.u*.17);circ(g,i%2?'#ff5d8f':'#ff8a3d',x+Math.sin(a)*w*.33,y-m.u*.16-Math.cos(a)*m.u*.18,m.u*.026)}}
+  tarima(g,W,H,y,'#a3552e');g.strokeStyle='#2a1020';g.lineWidth=1.500;g.beginPath();const yf=J.B.y+4;g.moveTo(0,yf-20);g.quadraticCurveTo(W/2,yf+20,W,yf-20);g.stroke();for(let i=0;i<7;i++){const t=(i+.5)/7,x=W*t,yy=yf-20+80*t*(1-t)*.5;if(Math.abs(x-m.cx)<m.R*1.15)continue;circ(g,['#ffd24d','#ff8fb8','#fff'][i%3],x,yy+17,12,14);caja(g,'#2a1020',x-5,yy+2,10,4)}}
+function reloj(g,m,T,en){const n=(T-t0)/P0.q,f=en?0:n/12/NC,num=f<.45,luz=f<.72,R=m.R,pos=((P0.ini+n)%12+12)%12;circ(g,'#1a0a2055',m.cx+5,m.cy+7,R*1.13);circ(g,'#5a1f14',m.cx,m.cy,R*1.13);circ(g,'#e9b04a',m.cx,m.cy,R*1.09);circ(g,luz?'#fff4e0':'#2a1838',m.cx,m.cy,R*1.03);
+  for(let i=0;i<12;i++){const a=i*TAU/12-Math.PI/2,x=m.cx+Math.cos(a)*R*.8,y=m.cy+Math.sin(a)*R*.8,ac=AC.includes(i),ya=!en&&T>t0&&Math.floor(pos)===i,k=ya?1-(pos%1):0;if(!luz){if(ya)circ(g,'#5a3a66',x,y,R*.05);continue}
+    if(ac&&num){circ(g,P0.c,x,y,R*(.185+k*.05));g.fillStyle='#fff'}else{if(ya)circ(g,'#e9d6b8',x,y,R*.15);g.fillStyle='#8a6a5a'}if(num){g.font=(ac?'700 ':'500 ')+R*(ac?.2:.15)+'px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i||12,x,y+1);g.textBaseline='alphabetic'}else circ(g,'#b89a86',x,y,R*.035)}
+  if(luz){const a=(en||T<t0?0:pos)*TAU/12-Math.PI/2;trazo(g,'#2a1020',R*.045,m.cx-Math.cos(a)*R*.12,m.cy-Math.sin(a)*R*.12,m.cx+Math.cos(a)*R*.56,m.cy+Math.sin(a)*R*.56);circ(g,'#c4233f',m.cx,m.cy,R*.075)}else{g.font=R*.26+'px Shrikhand,serif';g.textAlign='center';g.fillStyle='#ffb3cf';g.fillText(tr('¡Compás!','¡Compás!'),m.cx,m.cy+R*.09)}}
+function manos(g,x,y,s,k){const a=.55*(1-k);for(const l of[-1,1]){g.save();g.translate(x+l*s*(.12+a*.75),y);g.rotate(l*(.3+a*.35));const p=l<0?PIEL[1]:cla(PIEL[1],.12);trazo(g,'#fff',s*.62,0,s*1.75,0,s*1.1);trazo(g,p,s*.42,0,s*1.05,0,s*.6);g.fillStyle=p;g.beginPath();g.roundRect(-s*.32,-s*.25,s*.64,s*.95,s*.26);g.fill();for(let i=0;i<4;i++)trazo(g,p,s*.15,-s*.24+i*s*.16,-s*.12,-s*.24+i*s*.16,-s*(.62+[0,.12,.1,-.06][i]));trazo(g,p,s*.16,-l*s*.22,s*.3,-l*s*.46,-s*.08);for(let i=1;i<4;i++)trazo(g,osc(p,.25),1.500,-s*.32+i*s*.16,-s*.5,-s*.32+i*s*.16,-s*.02);g.restore()}
+  if(k>.5){g.strokeStyle='#ffd24d';g.lineWidth=4;g.lineCap='round';for(let i=0;i<7;i++){const b=-Math.PI*(.15+i*.117),r=s*(1.15+(1-k)*1.2);g.beginPath();g.moveTo(x+Math.cos(b)*r,y+Math.sin(b)*r);g.lineTo(x+Math.cos(b)*r*1.22,y+Math.sin(b)*r*1.22);g.stroke()}}}
+function pinta(g){const m=med(),en=J.modo==='home',T=en?0:J.reloj,u=m.u,W=J.W,c=P0.c;J.pon('f'+J.v,fondo);haz(g,W/2,-20,0,m.s+60,.2,'#fff1c0',.3);
+  /* guitarrista sentado */
+  const gx=W/2-Math.min(W*.27,u*.72),gy=m.s-u*.03,h=u*.82,r=Math.sin(J.t*9)*.15;const cajaR=()=>{caja(g,'#5a2a14',gx-h*.16,gy-h*.36,h*.32,h*.05,3);trazo(g,'#5a2a14',h*.035,gx-h*.13,gy-h*.32,gx-h*.15,gy);trazo(g,'#5a2a14',h*.035,gx+h*.13,gy-h*.32,gx+h*.15,gy)};sombraDe(g,gx,gy,h*.28,.4);cajaR();
+  persona(g,gx,gy,h,{piel:PIEL[1],pelo:'#1c1018',top:'#fff',dib:'chaleco',dib2:c,pant:'#1c1430',zap:'#0f0a1a',manga:2,barba:1,enMano(g){g.save();g.translate(2,-7);g.rotate(-.42);for(const[a,b]of[['#8a4414',1],['#f0a848',0]]){circ(g,a,-7,b*1.500,9.500,8.500);circ(g,a,4,b*1.500,7,6.500)}circ(g,'#4a2210',-1,0,3);trazo(g,'#4a2210',2.6,6,0,33,0);caja(g,'#4a2210',32,-2.200,7,4.400,1);caja(g,'#4a2210',-11,-2.500,2,5);trazo(g,'#fff6e0',.5,-10,0,34,0);g.restore();circ(g,PIEL[1],-2+r*10,-6+r*6,3.700);circ(g,PIEL[1],26,-18,3.500)}},{bi:[.35,-.6],bd:[1.1,1.75],pi:[1.15,.05],pd:[1.15,-.1],baja:12,cab:.08+r*.3,mira:.4});
+  /* bailaora */
+  const bx=W/2+Math.min(W*.14,u*.36),k=en?1:acento,z=Math.sin(J.t*2.2),q=(ult%2?1:-1);sombraDe(g,bx,m.s,u*.27,.4);persona(g,bx,m.s,u,{piel:PIEL[3],pelo:'#1c1018',mono:1,flor:'#ffd24d',top:c,dib:'escote',manga:1,falda:c,largo:40,faldaDib:'lunares',zap:'#1c1018',tacon:1},{bi:[mix(2.0,q>0?2.75:1.35,k)+z*.1,mix(2.7,q>0?3.5:.5,k)],bd:[mix(2.0,q>0?1.35:2.75,k)-z*.1,mix(2.7,q>0?.5:3.5,k)],pi:[.12,.06],pd:[.12+k*.12,.06],inc:q*.08*k+z*.03,cab:q*.16*k,mira:q*k,vuelo:3+k*4+z*2,y:k*2});
+  reloj(g,m,T,en);if(!en)manos(g,W/2,m.my,Math.min(48,u*.2),pal)}
+J.listo();
+}
+</script>
+</body>
+</html>

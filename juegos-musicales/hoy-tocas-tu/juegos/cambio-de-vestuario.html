@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" data-id="cambio-de-vestuario">
+<head>
+<meta charset="utf-8">
+<title>Cambio de vestuario</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../fuentes/09818991.css">
+<link rel="stylesheet" href="../serie.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Camerino de teatro con un actor, un figurín y tres percheros de ropa"></canvas>
+<script src="../idioma.js"></script>
+<script src="../retos.js"></script>
+<script src="../sonido.js"></script>
+<script src="../dibujo.js"></script>
+<script src="../motor.js"></script>
+<script>
+{
+/* Cada personaje se reparte en cabeza, tronco y piernas, que se pueden mezclar */
+const P=[
+ [{gorro:['pirata','#2a2350'],parche:1,barba:1,pelo:'#3a1f16'},{top:'#e8413c',dib:'rayas',manga:2,cinto:'#6b3d22'},{pant:'#7a4a2a',corto:1,medias:'#fff',botas:1,zap:'#2d1a12'}],
+ [{gorro:['bruja','#4b2a86'],melena:1,pelo:'#39b36a'},{top:'#6d3fc0',dib:'estrella',manga:2},{falda:'#33205e',largo:36,zap:'#14141f'}],
+ [{gorro:['fedora','#8a8fa8'],bigote:1,pelo:'#1c1430'},{top:'#5a6184',dib:'pajarita',pajarita:'#c4233f',manga:2},{pant:'#474d6c',zap:'#fff'}],
+ [{gorro:['marinero','#fff'],pelo:'#d9862a'},{top:'#fff',panuelo:'#2742c9',manga:1},{pant:'#2742c9',zap:'#fff'}],
+ [{gorro:['plumas','#ff5d9e'],pelo:'#2a1430',mono:1},{top:'#ff5d9e',dib:'flecos',manga:0,guante:'#fff'},{falda:'#ff8fbd',largo:13,medias:'#ffe0ee',zap:'#ff5d9e',faldaDib:'volantes',tacon:1}],
+ [{gorro:['vaquero','#b5743a'],pelo:'#6b3d22'},{top:'#f0a63a',panuelo:'#e8413c',manga:2,cinto:'#5a3420'},{pant:'#3d6cb5',botas:1,zap:'#7a3a1c'}],
+ [{gorro:['corona','#ffd24d'],melena:1,pelo:'#c4552a'},{top:'#18937f',dib:'escote',manga:2},{falda:'#18937f',largo:38,faldaDib:'volantes',zap:'#ffd24d'}],
+ [{gorro:['gato','#ff9a3d'],bigotes:1,pelo:'#ff9a3d'},{top:'#ff9a3d',dib:'rayas',dib2:'#c9601a',manga:2,guante:'#fff'},{pant:'#ff9a3d',zap:'#fff'}],
+ [{gorro:['gorra','#0f9d8a'],pelo:'#2a1a14'},{top:'#ffe08a',dib:'peto',dib2:'#0f9d8a',manga:1},{pant:'#0f9d8a',zap:'#e8413c'}],
+ [{flor:'#e8413c',mono:1,pelo:'#1c1018'},{top:'#e8413c',dib:'lunares',manga:1},{falda:'#e8413c',largo:36,faldaDib:'lunares',zap:'#e8413c',tacon:1}]];
+const BASE={piel:PIEL[1],top:'#e9e6f5',pant:'#e9e6f5',manga:0,corto:1,zap:'#c98a5e',pelo:'#33202a'},DUR=60;
+let azar,obj,op,sel,n,quita,ap,cam,mal,fallos,tiempos,visto,celdas=[];
+const J=Serie({
+  como:['Copia el figurín: elige el tocado, la prenda y las piernas en los tres percheros. Un error quita dos segundos.','Copy the costume sketch: pick the headpiece, the top and the legs from the three rails. A mistake costs two seconds.'],
+  rangos:[[0,'Con el traje del revés','Costume inside out'],[6,'Meritorio de sastrería','Wardrobe trainee'],[10,'Ayudante de camerino','Dresser'],[15,'Jefe de vestuario','Head of wardrobe'],[20,'Manos de prestidigitador','Sleight of hand'],[26,'Más rápido que el telón','Faster than the curtain']],msgY:.3,
+  empieza(r,demo){azar=r;n=0;quita=0;cam=0;mal=null;fallos=0;tiempos=[];ap=0;nuevo();if(demo){obj=[0,0,0];sel=[0,null,0]}else{J.di(tr('¡A escena en un minuto!','On stage in one minute!'),'#ffd24d',1.2);
+      for(let i=0;i<150;i++){const b=i*.4,a=[45,45,41,43][(i>>3)%4];J.suena(.4+b,t=>{Son.bajo(a-(i%2?5:0),t,.6,.15);if(i%2)[12,15,19].forEach(d=>Son.piano(a+d+(d===15&&a!==45?1:0),t,.18,.12))})}hud()}},
+  baja(x,y){for(const c of celdas)if(x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h)return elige(c.f,c.i);const m=med();if(ap&&y<m.yg&&x<J.W/2)enciende()},
+  tecla(k,p){if(!p)return;const i='1234qwerasdf'.indexOf(k);if(i>=0)elige(i/4|0,i%4);if(k===' '&&ap)enciende()},
+  paso(dt){if(mal&&(mal.t-=dt)<=0)mal=null;if(cam){cam-=dt;if(cam<=0){cam=0;nuevo()}}visto+=dt;if(n>=5&&!ap&&!cam&&visto>Math.max(1.3,2.6-n*.07)){ap=1}hud();if(DUR-J.reloj-quita<=0)J.termina(n,tiempos.slice(0,40),fallos?tr(pl(fallos,'fallo','fallos'),pl(fallos,'mistake','mistakes')):tr('Sin un solo fallo','Not a single mistake'))},
+  pinta
+});
+const hud=()=>{J.dato(1,n,tr(n===1?'cambio':'cambios',n===1?'change':'changes'));J.dato(2,Math.max(0,Math.ceil(DUR-J.reloj-quita)),'s')};
+function enciende(){ap=0;visto=0;quita+=1;Son.clave(0,1,900)}
+function nuevo(){const a=azar()*P.length|0;obj=n<3?[a,a,a]:[0,1,2].map(()=>azar()*P.length|0);
+  op=obj.map(o=>{const s=new Set([o]);while(s.size<4)s.add(azar()*P.length|0);const l=[...s];for(let i=3;i>0;i--){const j=azar()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l});sel=[null,null,null];ap=0;visto=0;J.ini=J.reloj}
+function elige(f,i){if(cam||sel[f]!==null)return;const o=op[f][i];if(o===obj[f]){sel[f]=o;Son.aire(2400,0,.3,.09,1.2);Son.campana(72+f*4,0,.5,.2);if(sel.every(s=>s!==null)){n++;tiempos.push(J.reloj-J.ini<2.6?2:1);cam=.55;Son.bien();const m=med();J.chispas(m.ax,m.y0+m.h*.5,['#ffd24d','#ffb3cf','#fff'],20);if(n%5===0)J.di(n+tr(' cambios',' changes'),'#ffd24d',.8)}}
+  else{mal={f,i,t:.35};quita+=2;fallos++;Son.mal();J.di('−2 s','#ffb3cf',.5)}}
+const med=()=>{const b=J.B,en=J.modo==='home',w=Math.min(b.w-16,620),hg=en?0:Math.min(b.h*.52,w*.96),yg=b.y+b.h-hg,h=yg-b.y-8;return{w,x:(J.W-w)/2,yg,hg,y0:b.y+4,h,fx:J.W/2-Math.min(w*.25,h*.5),ax:J.W/2+Math.min(w*.25,h*.5)}};
+function fondo(g){const{W,H}=J,m=med();g.fillStyle='#d9486e';g.fillRect(0,0,W,H);g.fillStyle='#e35f80';const s=34;for(let x=0;x<W;x+=s*2)g.fillRect(x,0,s,H);
+  const ys=m.y0+m.h;g.fillStyle='#7a2446';g.fillRect(0,ys-m.h*.1,W,H);g.fillStyle='#94305a';g.fillRect(0,ys-m.h*.1,W,m.h*.035);
+  /* espejo con bombillas detrás del actor */
+  const w=Math.min(m.h*.74,m.w*.46),x=m.ax-w/2,y=m.y0+m.h*.02,h=m.h*.9;caja(g,'#5b153a55',x+7,y+9,w,h,18);caja(g,'#ffd9a0',x,y,w,h,18);caja(g,'#b8792f',x+w*.09,y+w*.09,w*.82,h-w*.18,9);g.fillStyle=degr(g,x,y,x+w,y+h,'#d6f1ff','#8fc3ec','#6a9ad6');g.beginPath();g.roundRect(x+w*.115,y+w*.115,w*.77,h-w*.23,7);g.fill();g.save();g.clip();poli(g,'#ffffff44',x+w*.2,y+h,x+w*.55,y,x+w*.72,y,x+w*.37,y+h);g.restore();
+  for(const[a,b]of[[0,.12],[0,.32],[0,.52],[0,.72],[0,.92],[1,.12],[1,.32],[1,.52],[1,.72],[1,.92]]){const X=x+w*(a?.955:.045),Y=y+h*b;const q=g.createRadialGradient(X,Y,0,X,Y,w*.13);q.addColorStop(0,'#fff8c8cc');q.addColorStop(1,'#fff8c800');g.fillStyle=q;g.fillRect(X-w*.14,Y-w*.14,w*.28,w*.28);circ(g,'#fffbe0',X,Y,w*.034)}}
+function pinta(g){const m=med(),en=J.modo==='home';J.pon('f',fondo);const hp=m.h*.72,yp=m.y0+m.h*.93;
+  /* figurín en su atril */
+  const w=Math.min(m.h*.68,m.w*.42),x=m.fx-w/2,y=m.y0+m.h*.02;g.save();g.translate(m.fx,y+m.h*.45);g.rotate(-.025);g.translate(-m.fx,-y-m.h*.45);trazo(g,'#5b2a18',m.h*.02,m.fx-w*.3,y+m.h*.95,m.fx,y,m.fx+w*.3,y+m.h*.95);caja(g,'#5b153a55',x+6,y+8,w,m.h*.86,6);caja(g,'#fff6e0',x,y,w,m.h*.86,6);
+  if(ap&&!en){caja(g,'#20174d',x,y,w,m.h*.86,6);g.textAlign='center';g.fillStyle='#fff';g.font='500 '+clamp(w*.1,13,18)+'px Rubik,sans-serif';g.fillText(tr('Sin luz','Lights out'),m.fx,y+m.h*.4);g.fillStyle='#ffd24d';g.fillText(tr('Toca: 1 s','Tap: 1 s'),m.fx,y+m.h*.4+24)}
+  else{circ(g,'#ffe2b0',m.fx,y+m.h*.45,w*.42,m.h*.33);persona(g,m.fx,y+m.h*.8,hp*.86,{...BASE,corto:0,...P[obj[0]][0],...P[obj[1]][1],...P[obj[2]][2]},{bi:[.5,.9],bd:[.9,2.6],pi:[.06,.02],pd:[.22,.1]})}g.restore();
+  /* actor */
+  sombraDe(g,m.ax,yp,hp*.2,.4);const k=cam?Math.sin(cam/.55*Math.PI):0,o={...BASE};if(sel[2]!==null)Object.assign(o,{corto:0},P[sel[2]][2]);if(sel[1]!==null)Object.assign(o,P[sel[1]][1]);if(sel[0]!==null)Object.assign(o,P[sel[0]][0]);persona(g,m.ax,yp-k*hp*.1,hp,o,cam?{bi:[2.3,2.7],bd:[2.3,2.7],pi:[.3,.1],pd:[.3,.1]}:{bi:[.35,.15+Math.sin(J.t*3)*.05],bd:[.35,.15],pi:[.1,.04],pd:[.1,.04],mira:-.6});
+  celdas=[];if(en)return;
+  const cw=m.w/4,ch=(m.hg-4)/3;for(let f=0;f<3;f++){const Y=m.yg+f*ch;trazo(g,'#ffd9a0',5,m.x+4,Y+5,m.x+m.w-4,Y+5);for(let i=0;i<4;i++){const X=m.x+i*cw+4,c={x:X,y:Y+9,w:cw-8,h:ch-14,f,i};celdas.push(c);const si=sel[f]===op[f][i],no=mal&&mal.f===f&&mal.i===i,dx=no?Math.sin(mal.t*70)*5:0;
+    g.save();g.translate(dx,0);trazo(g,'#ffd9a0',2.500,X+c.w/2,Y+5,X+c.w/2,Y+12);caja(g,si?'#ffd24d':no?'#ff9aa8':'#fff6e0',c.x,c.y,c.w,c.h,12);g.beginPath();g.roundRect(c.x,c.y,c.w,c.h,12);g.clip();g.globalAlpha=sel[f]!==null&&!si?.28:1;
+    const p=P[op[f][i]][f],cx=c.x+c.w/2,z=[Math.min(c.h*2.05,c.w*2.25),Math.min(c.h*2.35,c.w*2.1),Math.min(c.h*1.95,c.w*2.1)][f];
+    if(f===0)persona(g,cx,c.y+c.h*.60+z*.92,z,{...BASE,piel:'#efc9a8',top:'#e3dff0',...p});
+    if(f===1){g.beginPath();const yb=c.y+c.h*.5+z*.62;g.rect(c.x,yb-z*.815,c.w,z*.4);g.clip();persona(g,cx,yb,z,{...BASE,piel:'#fff6e000',...p,pelo:'#fff6e000'},{bi:[.55,.55],bd:[.55,.55]});caja(g,'#0000',0,0,1,1)}
+    if(f===2){const yb=c.y+c.h*.95;g.beginPath();g.rect(c.x,yb-z*.475,c.w,z*.6);g.clip();persona(g,cx,yb-z*.02,z,{...BASE,corto:0,top:'#0000',...p,manga:0,piel:p.falda||p.corto?'#efc9a8':'#0000'},{bi:[9.42,9.42],bd:[9.42,9.42],pi:[.18,.08],pd:[.18,.08]})}
+    g.restore()}}}
+J.listo();
+}
+</script>
+</body>
+</html>

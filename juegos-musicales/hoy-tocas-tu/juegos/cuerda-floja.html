@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-id="cuerda-floja">
+<head>
+<meta charset="utf-8">
+<title>Cuerda floja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../fuentes/09818991.css">
+<link rel="stylesheet" href="../serie.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Clavijero de una guitarra con sus seis clavijas y dos ondas de sonido"></canvas>
+<script src="../idioma.js"></script>
+<script src="../retos.js"></script>
+<script src="../sonido.js"></script>
+<script src="../dibujo.js"></script>
+<script src="../motor.js"></script>
+<script>
+{
+const AFI=[[40,45,50,55,59,64],[38,45,50,55,59,64],[38,43,50,55,59,62],[38,45,50,54,57,62],[38,45,50,55,57,62]],MAD=['#a8522a','#2742c9','#c4233f','#0f7f72','#6d3f9a'],TS=17;
+const NOTA=n=>tr(['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'],['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'])[n%12];
+let notas,desv,k=0,ini=0,pun=[],ult=null,prox=0,vib=0,cierra=0,fase=0,tec={},giro=[0,0,0,0,0,0],suma=0;
+const J=Serie({
+  como:['Arrastra arriba o abajo para girar la clavija hasta que tu cuerda suene igual que la nota guía: la onda rosa se queda quieta sobre la amarilla.','Drag up or down to turn the peg until your string matches the guide note: the pink wave stops still on top of the yellow one.'],
+  rangos:[[0,'Oído de corcho','Tin ear'],[35,'Guitarra de campamento','Campfire strummer'],[55,'Músico de metro','Busker'],[72,'Lutier aprendiz','Apprentice luthier'],[86,'Oído fino','Sharp ear'],[96,'Oído absoluto','Perfect pitch']],msgY:.5,
+  botones:[{t:['Volver a oírla','Hear it again'],k:[' '],baja(){toca()}},{t:['Cuerda lista','String ready'],main:1,k:['Enter'],baja(){lista()}}],
+  empieza(r,demo){notas=AFI[J.v];desv=notas.map(()=>(r()<.5?-1:1)*(55+r()*130));k=0;ini=demo?0:.6;pun=[];cierra=0;vib=demo?.6:0;prox=ini;fase=0;tec={};giro=[0,0,0,0,0,0];if(demo)desv[0]=40;else hud()},
+  baja(x,y,id){ult={x,y,id}},mueve(x,y,id){if(!ult||ult.id!==id||cierra)return;const d=(x-ult.x)-(y-ult.y);mueve(d*(Math.abs(d)>7?1:.42));ult.x=x;ult.y=y},sube(x,y,id){if(ult&&ult.id===id){ult=null;prox=Math.min(prox,J.reloj+.05)}},
+  tecla(q,p){tec[q]=p},
+  paso(dt){const v=(tec.ArrowUp||tec.ArrowRight?1:0)-(tec.ArrowDown||tec.ArrowLeft?1:0);if(v&&!cierra)mueve(v*dt*(tec.Shift?8:45));vib=Math.max(0,vib-dt*.55);fase+=desv[k]*dt*.11;
+    if(cierra){cierra-=dt;if(cierra<=0){cierra=0;k++;if(k>5){k=5;return J.termina(pun.reduce((a,b)=>a+b,0)/6,pun.map(p=>p>=90?2:p>=50?1:0),pun.map((p,i)=>NOTA(notas[i])+' '+p).join(' · '))}ini=J.reloj;prox=ini+.1;fase=0}}
+    else{if(J.reloj>=prox)toca();if(J.reloj-ini>=TS)lista()}hud()},
+  pinta
+});
+const mueve=c=>{desv[k]=clamp(desv[k]+c,-260,260);giro[k]+=c*.012};
+const hud=()=>{J.dato(1,(k+1)+'/6',tr('cuerda ','string ')+NOTA(notas[k]));J.dato(2,Math.max(0,Math.ceil(TS-(J.reloj-ini))),'s')};
+function toca(){if(cierra)return;const t=Son.t()+.02;Son.cuerda(notas[k]+12,t,.55,0,.3);Son.cuerda(notas[k]+12,t+.45,.8,desv[k],.6);vib=1;prox=J.reloj+(ult?1.1:2.1)}
+function lista(){if(cierra)return;const e=Math.abs(desv[k]),p=Math.round(clamp(100-(e-3)*2,0,100));pun.push(p);cierra=1.3;
+  J.di(p>=95?tr('¡Clavada!','Spot on!'):p>=75?tr('Casi perfecta','Nearly perfect'):p>0?(desv[k]>0?tr('Un poco alta','A little sharp'):tr('Un poco baja','A little flat')):(desv[k]>0?tr('Muy alta','Way too sharp'):tr('Muy baja','Way too flat')),p>=75?'#ffd24d':'#ffb3cf',1.2);
+  const t=Son.t()+.02;Son.cuerda(notas[k]+12,t,.6,desv[k]);for(let i=0;i<k;i++)Son.cuerda(notas[i]+12,t+.35+i*.05,.3,desv[i]);if(p>=95){Son.bien();const m=geo();J.chispas(m.cla[k][0],m.cla[k][1],['#ffd24d','#fff','#ffb3cf'],18)}}
+function geo(){const b=J.B,u=Math.min(b.w*(J.modo==='home'?.9:.82),b.h*.62,440),cx=J.W/2,y=b.y+(J.modo==='home'?b.h*.02:b.h*.05),cla=[];for(let i=0;i<6;i++){const iz=i<3,f=iz?2-i:i-3;cla.push([cx+(iz?-1:1)*u*(.33+.015*f),y+u*(.2+f*.24),iz?-1:1])}return{u,cx,y,cla}}
+const hilo=(m,i)=>{const f=i<3?2-i:i-3;return[m.cx+(i<3?-1:1)*m.u*(.165+.012*f),m.y+m.u*(.2+f*.24),m.cx+(i-2.5)*m.u*.062,m.y+m.u*.98]};
+function fondo(g){const{W,H}=J,m=geo(),c=MAD[J.v],u=m.u,y=m.y;g.fillStyle=degr(g,0,0,W,H,'#ffcf6b','#ff9f5a');g.fillRect(0,0,W,H);
+  /* cartel de rayos de fondo */
+  g.fillStyle='#ffb84a';const Y=y+u*.5;for(let i=0;i<18;i++){const a=i*TAU/18;g.beginPath();g.moveTo(m.cx,Y);g.lineTo(m.cx+Math.cos(a)*2e3,Y+Math.sin(a)*2e3);g.lineTo(m.cx+Math.cos(a+.17)*2e3,Y+Math.sin(a+.17)*2e3);g.fill()}
+  const sil=(d)=>{const q=(x,z)=>[m.cx+x*u+d,y+z*u+d];g.beginPath();g.moveTo(...q(-.14,1));g.lineTo(...q(-.15,.9));g.quadraticCurveTo(...q(-.29,.84),...q(-.255,.72));g.lineTo(...q(-.275,.12));g.quadraticCurveTo(...q(-.29,.0),...q(-.13,.05));g.quadraticCurveTo(...q(0,-.09),...q(.13,.05));g.quadraticCurveTo(...q(.29,.0),...q(.275,.12));g.lineTo(...q(.255,.72));g.quadraticCurveTo(...q(.29,.84),...q(.15,.9));g.lineTo(...q(.14,1))};
+  sil(u*.045);g.lineTo(m.cx+u*.19,H);g.lineTo(m.cx-u*.095,H);g.fillStyle='#b5561f66';g.fill();
+  g.fillStyle=degr(g,m.cx-u*.2,0,m.cx+u*.2,0,'#6b3a20','#4a2415','#2d140c');g.fillRect(m.cx-u*.175,y+u*.97,u*.35,H);for(let i=0;i<9;i++){caja(g,'#dfe3f2',m.cx-u*.175,y+u*(1.13+i*.17),u*.35,u*.014);if(i===2||i===4)circ(g,'#fff4d8',m.cx,y+u*(1.22+i*.17),u*.025)}
+  sil(0);g.closePath();g.fillStyle=degr(g,m.cx-u*.3,y,m.cx+u*.3,y+u,cla(c,.28),c,osc(c,.45));g.fill();g.save();g.clip();g.strokeStyle='#00000018';g.lineWidth=u*.008;for(let i=0;i<16;i++){g.beginPath();g.moveTo(m.cx-u*.3+i*u*.04,y-u*.1);g.bezierCurveTo(m.cx-u*.27+i*u*.04,y+u*.3,m.cx-u*.33+i*u*.04,y+u*.6,m.cx-u*.29+i*u*.04,y+u*1.1);g.stroke()}g.fillStyle='#ffffff26';g.beginPath();g.moveTo(m.cx-u*.3,y);g.lineTo(m.cx-u*.2,y-u*.05);g.lineTo(m.cx-u*.235,y+u);g.lineTo(m.cx-u*.32,y+u);g.fill();g.restore();
+  g.strokeStyle='#ffe9b0';g.lineWidth=u*.009;sil(0);g.stroke();caja(g,'#fff6e2',m.cx-u*.18,y+u*.955,u*.36,u*.035,3);caja(g,'#cbb890',m.cx-u*.18,y+u*.98,u*.36,u*.011,2);
+  g.font=u*.085+'px Shrikhand,serif';g.textAlign='center';g.fillStyle='#ffe9b0';g.fillText('Sol·12',m.cx,y+u*.1)}
+function pinta(g){const m=geo(),u=m.u,en=J.modo==='home';J.pon('f'+J.v,fondo);
+  for(let i=0;i<6;i++){const[x,y,s]=m.cla[i],act=i===k&&!en,h=hilo(m,i);
+    /* clavija: eje, palomilla y poste */
+    caja(g,'#c3c9dd',Math.min(x-s*u*.09,x),y-u*.014,u*.09,u*.028);const an=Math.cos(giro[i]*6),al=u*(.035+.045*Math.abs(an));
+    circ(g,'#5b2a1255',x+s*u*.045+u*.02,y+u*.025,u*.052,al);g.fillStyle=degr(g,x,y-al,x,y+al,act?'#fff6d0':'#ffffff',act?'#ffd24d':'#dfe3f2',act?'#c98f12':'#8d95b5');g.beginPath();g.ellipse(x+s*u*.045,y,u*.052,al,0,0,TAU);g.fill();
+    circ(g,'#8d95b5',h[0],h[1]+2,u*.034);circ(g,'#eef1fb',h[0],h[1],u*.03);circ(g,'#6b7396',h[0],h[1],u*.012);
+    const a=(act||en&&i===0)?vib*u*.018:i<k&&cierra?u*.006:0,gr=u*(.0125-.0014*i);g.strokeStyle='#2d140c55';g.lineWidth=gr;g.beginPath();g.moveTo(h[0]+3,h[1]+4);g.lineTo(h[2]+3,h[3]+2);g.stroke();
+    g.strokeStyle=act?'#fffbe0':i<3?'#e2b866':'#f0f2fa';g.lineWidth=gr;g.beginPath();g.moveTo(h[0],h[1]);const mx=(h[0]+h[2])/2+Math.sin(J.t*70)*a*2,my=(h[1]+h[3])/2;g.quadraticCurveTo(mx,my,h[2],h[3]);g.lineTo(m.cx+(i-2.5)*u*.055,J.H);g.stroke();
+    if(!en){const n=pun[i];const X=x+s*u*.165;g.font='700 '+u*.06+'px Rubik,sans-serif';g.textAlign='center';g.fillStyle='#4a1c10';g.fillText(NOTA(notas[i]),X,y+u*(n==null?.025:-.01));if(n!=null){g.font='500 '+Math.max(13,u*.045)+'px Rubik,sans-serif';g.fillText(n,X,y+u*.06)}}}
+  /* las dos ondas */
+  const H=Math.min(J.B.h*.25,150),y=en?J.B.y+J.B.h-H*.62:J.B.y+J.B.h-H-10,w=Math.min(J.W-24,520),x=(J.W-w)/2;if(en&&J.B.h<250)return;const hh=en?H*.6:H;
+  caja(g,'#101a4d',x,y,w,hh,18);g.save();g.beginPath();g.roundRect(x,y,w,hh,18);g.clip();g.strokeStyle='#2b3890';g.lineWidth=1;g.beginPath();for(let i=1;i<10;i++){g.moveTo(x+w*i/10,y);g.lineTo(x+w*i/10,y+hh)}g.moveTo(x,y+hh/2);g.lineTo(x+w,y+hh/2);g.stroke();
+  const A=hh*.36*(.35+.65*(en?.8:vib)),kf=TAU*4,D=desv[k];for(const[c,f,p,l]of[['#ffd24d',1,0,7],['#ff8fb8',1+D*.0011,fase,3.5]]){g.strokeStyle=c;g.lineWidth=l;g.lineJoin='round';g.beginPath();for(let i=0;i<=120;i++){const q=i/120,v=Math.sin((q-.5)*kf*f+p+(en?J.t*(p?1:.0):0));g.lineTo(x+q*w,y+hh/2-v*A)}g.stroke()}g.restore();
+  if(!en&&J.reloj<7){g.font='500 15px Rubik,sans-serif';g.textAlign='left';g.fillStyle='#ffd24d';g.fillText(tr('Nota guía','Guide note'),x+14,y+20);g.textAlign='right';g.fillStyle='#ff8fb8';g.fillText(tr('Tu cuerda','Your string'),x+w-14,y+20)}}
+J.listo();
+}
+</script>
+</body>
+</html>

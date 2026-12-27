@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-id="muro-de-sonido">
+<head>
+<meta charset="utf-8">
+<title>Muro de sonido</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../fuentes/09818991.css">
+<link rel="stylesheet" href="../serie.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Torre de altavoces en un festival con una grúa que balancea otra caja"></canvas>
+<script src="../idioma.js"></script>
+<script src="../retos.js"></script>
+<script src="../sonido.js"></script>
+<script src="../dibujo.js"></script>
+<script src="../motor.js"></script>
+<script>
+{
+let torre,caja0,cam,vid,per,seg,mec,nubes,azar,cae,mejorP,marcas;
+const J=Serie({
+  como:['Toca para soltar cada altavoz justo encima del anterior. Si cae más de medio fuera, se pierde. Tienes tres fallos.','Tap to drop each speaker right on top of the last. If more than half hangs off, you lose it. You have three misses.'],
+  rangos:[[0,'Radio de cocina','Kitchen radio'],[6,'Equipo de verbena','Village fair rig'],[12,'Gira por salas','Club tour'],[20,'Escenario grande','Main stage'],[30,'Muro de sonido','Wall of sound'],[45,'Se oye desde la luna','Loud on the moon']],msgY:.2,
+  empieza(r,demo){azar=r;torre=[{x:0,t:0,g:0}];cam=0;vid=3;per=0;seg=0;mec=0;cae=[];mejorP=0;marcas=[];nueva();if(demo){torre=[{x:0,t:0},{x:.05,t:2},{x:-.04,t:1},{x:.02,t:3}];cam=J.modo==='home'?0:0}else{J.di(tr('¡A montar!','Load in!'),'#fff',1);hud()}},
+  baja(){suelta()},tecla(k,p){if(p&&(k===' '||k==='Enter'||k==='ArrowDown'))suelta()},
+  paso(dt){const n=torre.length;cam=mix(cam,Math.max(0,n-3),1-Math.exp(-dt*5));mec=mix(mec,0,dt*.12);
+    if(caja0.v==null){caja0.f+=dt*caja0.w;caja0.x=Math.sin(caja0.f)*caja0.a}
+    else{caja0.v+=dt*26;caja0.y-=caja0.v*dt;if(caja0.y<=n){caja0.y=n;posa()}}
+    for(const c of cae){c.v+=dt*24;c.y-=c.v*dt;c.x+=c.vx*dt;c.r+=c.vr*dt}cae=cae.filter(c=>c.y>cam-9);
+    if(vid<=0&&!cae.length)J.termina(torre.length-1,marcas.slice(0,60),tr('Mejor racha de clavados: ','Best run of perfect drops: ')+mejorP)},
+  pinta
+});
+const hud=()=>{J.dato(1,torre.length-1,tr(torre.length===2?'altavoz':'altavoces',torre.length===2?'speaker':'speakers'));J.dato(2,vid,tr(vid===1?'vida':'vidas',vid===1?'life':'lives'))};
+function nueva(){const n=torre.length,q=azar();caja0={f:azar()<.5?-1.57:1.57,w:Math.min(6.5,1.55+n*.058)*(.88+q*.3),a:1.05+Math.min(.35,n*.012),x:0,t:azar()*4|0,y:n+2.5,v:null}}
+const vaiven=i=>Math.sin(J.reloj*1.5)*mec*Math.pow(i/Math.max(4,torre.length),1.5)*Math.min(1,torre.length/8);
+function suelta(){if(vid<=0||caja0.v!=null)return;caja0.v=1;Son.aire(700,0,.2,.12,1)}
+function posa(){const n=torre.length,u=torre[n-1],d=caja0.x-(u.x+vaiven(n-1)),t=Son.t();
+  if(Math.abs(d)<.5){const cl=Math.abs(d)<.06;torre.push({x:u.x+(cl?0:d),t:caja0.t,g:1});mec=clamp(mec+(cl?-.05:Math.abs(d)*.3),0,.5);per=cl?per+1:0;mejorP=Math.max(mejorP,per);marcas.push(cl?2:1);
+    const m=med();Son.bombo(t,1.2);const E=[0,3,5,7,10,12,15,17],b=40+E[(n-1)%8];Son.cuerda(b+12,t+.02,.7);if(cl){Son.cuerda(b+19,t+.03,.6);Son.cuerda(b+24,t+.04,.5);J.di(per>1?tr('¡Clavado! ×','Perfect! ×')+per:tr('¡Clavado!','Perfect!'),'#ffd24d',.7);J.chispas(m.cx+torre[n].x*m.a,m.y-(n-cam)*m.h,['#ffd24d','#fff','#ffb3cf'],14)}hud();nueva()}
+  else{vid--;per=0;marcas.push(0);const s=Math.sign(d);cae.push({x:caja0.x,y:n,v:Math.abs(d)<1?-3:4,vx:s*(Math.abs(d)<1?1.8:.4),r:0,vr:s*(Math.abs(d)<1?3.500:.6),t:caja0.t});if(Math.abs(d)<1)Son.tom(t,1,120);Son.mal();J.di(vid?tr('¡Cuidado abajo!','Heads up below!'):tr('Se acabó','That’s it'),'#ffb3cf',1);hud();if(vid)nueva();else caja0.v=0,caja0.y=1e3}}
+const med=()=>{const b=J.B,en=J.modo==='home',a=Math.min(b.w*.34,b.h*(en?.34:.235),210);return{a,h:a*.72,cx:J.W/2,y:b.y+b.h*(en?.93:.86)}};
+/* Altavoces: cuatro muebles distintos */
+const TELA=[['#262b4d','#ffd24d'],['#7a2f1c','#ffe0b0'],['#0f6f70','#ff8fb8'],['#3b2a6e','#6fe0ff']];
+function bafle(g,x,y,a,h,t,k=0){const[c,d]=TELA[t],w=a*.98;g.save();g.translate(x,y);caja(g,osc(c,.5),-w/2+a*.05,-h+3,w,h-3,a*.05);caja(g,c,-w/2,-h+1,w*.96,h-3,a*.05);caja(g,cla(c,.2),-w/2,-h+1,w*.96,a*.035,a*.02);
+  const cono=(X,Y,r)=>{circ(g,osc(c,.65),X,Y,r*1.08);g.fillStyle=degr(g,X-r,Y-r,X+r,Y+r,'#5a6080','#20233f');g.beginPath();g.arc(X,Y,r*.96,0,TAU);g.fill();g.strokeStyle=d;g.lineWidth=r*.09;g.beginPath();g.arc(X,Y,r*.98,0,TAU);g.stroke();circ(g,'#14162e',X,Y,r*(.62+k*.06));circ(g,d,X,Y,r*(.3+k*.08));circ(g,'#ffffff77',X-r*.1,Y-r*.1,r*.09)};
+  if(t===0){cono(-w*.24,-h*.47,h*.32);cono(w*.22,-h*.47,h*.32)}
+  if(t===1){caja(g,'#e8c99a',-w*.44,-h*.86,w*.84,h*.56,5);g.save();g.beginPath();g.roundRect(-w*.44,-h*.86,w*.84,h*.56,5);g.clip();g.strokeStyle='#b98d55';g.lineWidth=1.500;g.beginPath();for(let i=-6;i<20;i++){g.moveTo(-w*.5+i*a*.06,-h);g.lineTo(-w*.5+i*a*.06+h,0);g.moveTo(-w*.5+i*a*.06+h*.3,-h);g.lineTo(-w*.5+i*a*.06-h*.7,0)}g.stroke();g.restore();for(let i=0;i<6;i++){circ(g,'#1c1430',-w*.36+i*w*.11,-h*.15,a*.032);trazo(g,d,1.500,-w*.36+i*w*.11,-h*.15,-w*.36+i*w*.11+2,-h*.15-a*.022)}circ(g,'#ff4a4a',w*.36,-h*.15,a*.022)}
+  if(t===2){cono(-w*.02,-h*.4,h*.35);for(const X of[-.36,.32])for(const Y of[.74,.24])cono(w*X,-h*Y,h*.13)}
+  if(t===3){for(let i=0;i<2;i++)for(let j=0;j<4;j++)cono(-w*.36+j*w*.225,-h*(.7-i*.43),h*.17)}
+  for(const X of[-1,1])for(const Y of[.95,.1])caja(g,'#aab2d4',X*w*.455-(X>0?w*.04:0)-a*.03,-h*Y,a*.06,a*.045,2);g.restore()}
+const CIELO=['#ffb36b','#ff7f73','#b04a9c','#5236a8','#241a72','#100c46'];
+function pinta(g){const{W,H}=J,m=med(),en=J.modo==='home';const alt=cam*m.h,k=clamp(cam/26,0,1)*4;const i=Math.min(3,k|0),f=k-i;g.fillStyle=degr(g,0,0,0,H,tinte(CIELO[i+2],CIELO[Math.min(5,i+3)],f),tinte(CIELO[i+1],CIELO[i+2],f),tinte(CIELO[i],CIELO[i+1],f));g.fillRect(0,0,W,H);
+  const r=azarDe(9),pa=clamp((cam-7)/9,0,1);if(pa>0){g.globalAlpha=pa;for(let j=0;j<60;j++)circ(g,'#fff',r()*W,((r()*H*1.4+alt*.05)%(H*1.2))-20,.7+r()*1.5);g.globalAlpha=1}
+  circ(g,'#fff0c4',W*.8,H*.52-alt*.0+Math.min(H,alt*.09)-H*.28*pa,Math.min(W,H)*.09);
+  for(let j=0;j<7;j++){const y=((j*H*.31+alt*.35)%(H*2.1))-H*.35-(alt<H?H*.1:0),x=W*((j*.37)%1)+Math.sin(J.t*.1+j)*14,s=m.a*(.3+.12*(j%3));if(y>H*.5&&alt<H*.7)continue;g.globalAlpha=.34;for(const[a,b,c]of[[-1,0,.6],[0,-.25,.8],[1,0,.62],[.4,.1,.7]])circ(g,'#fff',x+a*s,y+b*s,s*c,s*c*.62);g.globalAlpha=1}
+  /* campo del festival */
+  const y0=m.y+alt;if(y0-m.a*2<H){g.fillStyle='#8a3f86';g.beginPath();g.moveTo(0,y0-m.a*.5);g.quadraticCurveTo(W*.25,y0-m.a*1.1,W*.52,y0-m.a*.45);g.quadraticCurveTo(W*.8,y0-m.a*.95,W,y0-m.a*.5);g.lineTo(W,H+9);g.lineTo(0,H+9);g.fill();
+    for(let j=0;j<7;j++){const x=W*(j+.4)/7,c=['#ffd24d','#ff8fb8','#6fe0ff'][j%3],s=m.a*.2;poli(g,c,x,y0-m.a*.42-s*(1.2+j%2*.4),x-s,y0-m.a*.3,x+s,y0-m.a*.3);poli(g,osc(c,.3),x,y0-m.a*.42-s*(1.2+j%2*.4),x+s*.3,y0-m.a*.3,x+s,y0-m.a*.3)}
+    g.fillStyle=degr(g,0,y0-m.a*.3,0,y0+m.a,'#3f9a63','#1d5a4c');g.fillRect(0,y0-m.a*.3,W,H);g.fillStyle='#5a3420';g.fillRect(m.cx-m.a*1.25,y0,m.a*2.5,m.a*.14);g.fillStyle='#2d1a3a';g.fillRect(m.cx-m.a*1.15,y0+m.a*.14,m.a*2.3,m.a);publico(g,W,y0+m.a*.3,Math.max(22,m.a*.24),['#2a1a52','#1d1140','#120a30'],4,J.t,en?.3:J.di&&per>0?.8:.25,6)}
+  const px=j=>m.cx+(torre[j].x+vaiven(j))*m.a;for(let j=Math.max(0,(cam|0)-3);j<torre.length;j++){const q=torre[j];if(q.g)q.g=Math.max(0,q.g-.06);bafle(g,px(j),m.y-(j-cam)*m.h,m.a,m.h,q.t,Math.max(q.g||0,en?Math.abs(Math.sin(J.t*4)):0))}
+  for(const c of cae){g.save();g.translate(m.cx+c.x*m.a,m.y-(c.y-cam)*m.h-m.h/2);g.rotate(c.r);bafle(g,0,m.h/2,m.a,m.h,c.t);g.restore()}
+  /* grúa */
+  const cy=en?J.B.y+m.h*1.02:J.B.y+m.h*1.55,cx=en?m.cx+Math.sin(J.t*1.2)*m.a*.9:m.cx+caja0.x*m.a;if(caja0.y<900||en){const y=caja0.v==null||en?cy:m.y-(caja0.y-cam)*m.h;if(caja0.v==null||en){const ty=cy-m.h;trazo(g,'#1c1440',3,m.cx+(cx-m.cx)*.3,-10,cx,ty-m.a*.2);trazo(g,'#1c1440',2.500,cx-m.a*.4,ty,cx,ty-m.a*.2,cx+m.a*.4,ty);circ(g,'#ffd24d',cx,ty-m.a*.2,m.a*.06)}
+    if(caja0.v!=null&&!en){const y1=cy;caja0.py=caja0.py||(cam+(m.y-y1)/m.h);}bafle(g,cx,y,m.a,m.h,caja0.t)}
+  if(!en&&caja0.v==null)caja0.y=cam+(m.y-cy)/m.h}
+J.listo();
+}
+</script>
+</body>
+</html>

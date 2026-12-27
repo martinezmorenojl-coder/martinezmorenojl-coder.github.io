@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html data-diario lang="es">
+<head>
+<meta charset="utf-8">
+<title>Top diez: España</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fuentes/f3f67c1a.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b56b3,#062a57);--deep:light-dark(#08407f,#031a38);--slot:light-dark(#052856,#020f22);--gold:#f6c544;--ink:#f2f7ff;--muted:light-dark(#d3e3ff,#a4bbdd);--bad:#ffb0a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--deep);border-bottom:6px solid var(--gold)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+h1{font:400 clamp(34px,6vw,48px)/1.05 var(--f);margin:0;letter-spacing:.5px;color:var(--gold)}
+h1 small{display:block;font:600 14px/1.3 var(--f);color:var(--muted);letter-spacing:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:700}
+nav button[aria-pressed=true],.btn.main{background:var(--gold);color:#052856}
+main{padding-block:20px 48px}
+.q{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.q h2{font:400 clamp(26px,4.6vw,38px)/1.08 var(--f);margin:0;letter-spacing:.3px}
+.q p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.lives{display:flex;gap:6px;align-items:center;font-weight:700}
+.ball{width:26px;height:26px}
+.ball.lost{opacity:.22}
+.board{display:grid;gap:6px;padding:12px;background:var(--deep);border-radius:14px;box-shadow:inset 0 0 0 2px #0004}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:46px;padding:0 14px 0 0;background:var(--slot);border-radius:8px;overflow:hidden}
+.row b{align-self:stretch;display:grid;place-items:center;background:#0005;color:var(--gold);font:400 24px var(--f)}
+.row span{font-weight:700;font-size:17px}
+.row em{font-style:normal;color:var(--muted);font-size:14px;text-align:end}
+.row.hit{background:var(--gold);color:#052856}.row.new{animation:pop .35s}
+.row.hit b{background:#052856;color:var(--gold)}
+.row.hit em{color:#08407f}
+.row.miss span{color:var(--muted);font-weight:600}
+@keyframes pop{from{transform:scale(.96)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.row.new{animation:none}}
+form{position:relative;display:flex;gap:8px;margin:16px 0 6px}
+input{flex:1;font:16px var(--f);min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--gold);background:var(--slot);color:var(--ink)}
+input::placeholder{color:var(--muted)}
+#sug{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#f2f7ff;color:#031a38;border-radius:10px;box-shadow:0 8px 24px #0006;z-index:5}
+#sug:empty{display:none}
+#sug li{padding:10px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+#sug li[aria-selected=true],#sug li:hover{background:var(--gold)}
+#msg{min-height:26px;font-weight:600;margin:0 0 10px}
+#msg.bad{color:var(--bad)}#msg.good{color:var(--gold)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.end{margin-top:16px;padding:18px;border-radius:14px;background:var(--gold);color:#052856}
+.end h3{font:400 30px/1.1 var(--f);margin:0 0 6px}
+.end p{margin:0 0 12px}
+.end .btn{border-color:#052856;color:#052856}
+.end .btn.main{background:#052856;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{text-align:start;padding:16px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.card strong{font:400 21px/1.15 var(--f);letter-spacing:.3px}
+.card small{color:var(--muted);font-size:14px}
+.card:hover{background:var(--slot)}
+.gt{font:400 24px/1.1 var(--f);letter-spacing:.3px;margin:28px 0 10px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);color:#052856}
+.how{margin-top:28px;color:var(--muted);font-size:15px}
+.how h3{color:var(--ink);font-size:17px;margin:0 0 4px}
+.how ol{margin:0;padding-inline-start:20px}
+footer{font-size:13px;color:var(--muted);padding:0 0 28px}
+[hidden]{display:none!important}
+
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#27113f;--deep:#43245f;--slot:#43245f;--gold:#ffd84d;--ink:#fff6ea;--muted:#d9c6ec;--bad:#ff9db3;--dark:#27113f;--f:Rubik,Commissioner,system-ui,sans-serif}
+body{position:relative;font-family:var(--f)}
+.wrap{max-width:820px}
+#toHome{display:inline-flex!important;align-items:center;min-height:48px;background:none!important;color:var(--ink)!important;font:600 15px/1 var(--f)!important;padding:0 16px!important}
+header{background:none;border:0;box-shadow:none}
+.top{padding:0 16px 14px}
+h1{color:var(--ink);font:900 26px/1.1 var(--f);letter-spacing:-.02em}
+h1 small{font:500 14px/1.3 var(--f)}
+nav{gap:8px}
+nav button,.btn{border:0;border-radius:24px;min-height:46px;padding:0 20px;background:var(--deep);color:var(--ink)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.btn.main{background:var(--gold);color:var(--dark)}
+main{padding-block:0 48px}
+.q{position:relative;overflow:hidden;background:var(--gold);color:var(--dark);border-radius:28px;padding:20px 22px;margin-bottom:12px}
+.q>div{position:relative;z-index:1}
+.q>div:first-child{flex:1 1 100%}
+.q h2,.end h3{font:900 clamp(25px,4.6vw,38px)/1.06 var(--f);letter-spacing:-.03em;text-wrap:balance}
+.q p{color:var(--dark);margin-top:8px;max-width:62ch}
+#game .q{padding-bottom:18px}
+#game .q::after{content:"";position:absolute;right:6px;bottom:-34px;width:112px;height:112px;transform:rotate(-10deg);background:var(--disco) center/contain no-repeat}
+#game .q p{padding-right:0}
+.lives{min-height:36px;padding-right:120px}
+.ball{width:18px;height:25px;border-radius:4px;background:var(--dark)}
+.ball>*{display:none}
+.ball.lost{opacity:1;background:#ff5d84;box-shadow:inset 0 0 0 2px var(--dark)}
+.board{padding:0;background:none;box-shadow:none;border-radius:0}
+.row{grid-template-columns:46px minmax(0,1fr) auto;border-radius:23px;padding-right:18px}
+.row b{background:none;color:#cdb4e6;font:900 20px var(--f)}
+.row.hit{background:var(--ink);color:var(--dark)}
+.row.hit b{background:none;color:var(--dark)}
+.row.hit em{color:var(--dark);font-weight:600}
+.row.miss{background:#ff6f91;color:var(--dark)}
+.row.miss b,.row.miss span,.row.miss em{color:var(--dark)}
+#game{display:flex;flex-direction:column}
+#game>.q,#game>.board{order:0}
+#msg{order:1;position:sticky;bottom:78px;z-index:4;min-height:0;margin:10px 0 0;padding:10px 18px;border-radius:22px;background:#5a3580;color:var(--ink)}
+#msg:empty{visibility:hidden;padding:0;margin:0}
+#msg.good{background:var(--ink);color:var(--dark)}
+#msg.bad{background:#ff6f91;color:var(--dark)}
+#f{order:2;position:sticky;bottom:0;z-index:5;margin:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+#game>.bar{order:3;margin-top:8px}#game>.end{order:4}
+input{min-height:54px;border:0;border-radius:27px;padding:0 20px;background:var(--ink);color:var(--dark);font-family:var(--f)}
+input::placeholder{color:#6f5a86}
+#f .btn{min-height:54px;border-radius:27px}
+#sug{top:auto;bottom:calc(100% - 4px);padding:6px;background:var(--ink);color:var(--dark);border-radius:22px;box-shadow:0 8px 28px #0009}
+#sug li{padding:11px 14px;border-radius:16px}
+#count{color:var(--muted);font-size:15px;flex:1 1 180px}
+.end{border-radius:28px;padding:22px;color:var(--dark)}
+.end .btn{background:#0000;box-shadow:inset 0 0 0 2px var(--dark);color:var(--dark)}
+.end .btn.main{background:var(--dark);color:var(--ink)}
+.gt{color:var(--ink);font:900 24px/1.1 var(--f);letter-spacing:-.02em}
+.card{border-radius:24px;padding:18px}
+.card strong{font:700 18px/1.2 var(--f);letter-spacing:-.01em}
+.card:hover{background:#5a3580}
+.chip{border:0;min-height:44px;background:var(--deep);padding:0 16px}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--dark)}
+@media(max-width:560px){
+h1{position:absolute;right:16px;top:0;min-height:48px;max-width:calc(100% - 196px);display:flex;align-items:center;font-size:17px;line-height:1.05;text-align:end;text-wrap:balance}
+h1 small{display:none}
+nav{width:100%}nav button{flex:1 1 auto;padding:0 12px}
+.row{min-height:42px}.board{gap:5px}
+.q p{font-size:14px;line-height:1.4}
+}
+nav .son{flex:none!important;width:52px;padding:0!important}
+
+#game .q::after{bottom:-30px}
+#toHome{text-decoration:none}
+html:not(.adm) #tFree{display:none}
+@media(max-width:560px){
+.row.lg{grid-template-columns:46px minmax(0,1fr);padding-block:7px;row-gap:0}
+.row.lg b{grid-row:1/3}.row.lg span{line-height:1.25}.row.lg em{grid-column:2;text-align:start;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+:root{--disco:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22%23c60b1e%22/%3E%3Cpath%20d%3D%22M60%2060%2024%2014A58%2058%200%200%201%2060%202ZM60%2060%2096%20106A58%2058%200%200%201%2060%20118Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.16%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20opacity%3D%22.3%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2251%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2245%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2239%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2231%22%20fill%3D%22%23ffc400%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2271%22%20text-anchor%3D%22middle%22%20font-family%3D%22Rubik%2CArial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2232%22%20fill%3D%22%238f0b1c%22%3E10%3C/text%3E%3C/svg%3E")}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#27113f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Musicales">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="icon" href="../icono-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>html{background:#27113f}a,button{-webkit-touch-callout:none}a,button,h1,h2,h3{-webkit-user-select:none;user-select:none}</style>
+</head>
+<body>
+<a id="toHome" href="../top-diez/index.html">← Todos los juegos</a>
+<header><div class="wrap top">
+  <h1><span id="h1"></span><small id="h1s"></small></h1>
+  <nav>
+    <button id="tDaily" type="button" aria-pressed="true"></button>
+    <button id="tFree" type="button" aria-pressed="false"></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="game">
+    <div class="q">
+      <div><h2 id="qTitle"></h2><p id="qSub"></p></div>
+      <div class="lives" id="lives"></div>
+    </div>
+    <div class="board" id="board"></div>
+    <form id="f" autocomplete="off">
+      <input id="guess" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-autocomplete="list" aria-controls="sug">
+      <button class="btn main" type="submit" id="tryB"></button>
+      <ul id="sug" role="listbox"></ul>
+    </form>
+    <p id="msg" aria-live="polite"></p>
+    <div class="bar">
+      <span id="count"></span>
+      <button class="btn" id="giveUp" type="button"></button>
+    </div>
+    <div class="end" id="end" hidden>
+      <h3 id="endT"></h3>
+      <p id="endP"></p>
+      <div class="bar" style="justify-content:flex-start">
+        <button class="btn main" id="share" type="button"></button>
+        <button class="btn" id="again" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" hidden>
+    <div class="q"><div><h2 id="allH"></h2><p id="freeP"></p></div></div>
+    <div id="cards"></div>
+  </section>
+
+  <div class="how">
+    <h3 id="how"></h3>
+    <ol id="howL"></ol>
+  </div>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+// ---------- Datos ----------
+// LISTS: id, g grupo, k tipo de respuesta, t título, s subtítulo, a respuestas [nombre, dato]. Los textos van en [es, en] cuando cambian de un idioma a otro.
+const GAME={"id":"esp","t":["Top diez: España","Top Ten: Spain"],"sub":["Adivina la lista completa de la música española","Guess the whole list of Spanish music"]};
+const GROUPS=[["rec","Ventas y premios","Sales and awards"],["ot","Operación Triunfo","Operación Triunfo"],["dis","Discografías","Discographies"],["can","Canción a canción","Song by song"]];
+const LISTS=[
+{"id":"ventas","g":"rec","k":"d","t":["Los discos más vendidos en España","Best-selling albums in Spain"],"s":["Copias vendidas en el país desde los años 80, de artistas españoles y extranjeros. Hay empate en el último puesto.","Copies sold in Spain since the 1980s, by Spanish and foreign artists. Last place is tied."],"a":[["Más",["2,2 millones · Alejandro Sanz","2.2 million · Alejandro Sanz"]],["El alma al aire",["1,3 M · Alejandro Sanz","1.3 M · Alejandro Sanz"]],["Corazón latino",["1,3 M · David Bisbal","1.3 M · David Bisbal"]],["Laura Pausini",["1,3 M · Laura Pausini","1.3 M · Laura Pausini"]],["Carreras Domingo Pavarotti in Concert",["1,2 M · Los Tres Tenores","1.2 M · The Three Tenors"]],["Operación Triunfo: El álbum",["1,2 M · Operación Triunfo","1.2 M · Operación Triunfo"]],["Descanso dominical",["1,2 M · Mecano","1.2 M · Mecano"]],["El viaje de Copperpot",["1,2 M · La Oreja de Van Gogh","1.2 M · La Oreja de Van Gogh"]],["Raíces",["1,1 M · Julio Iglesias","1.1 M · Julio Iglesias"]],["Lunas rotas",["1,1 M · Rosana","1.1 M · Rosana"]],["Estopa",["1,1 M · Estopa","1.1 M · Estopa"]]]},
+{"id":"goya-cancion","g":"rec","k":"s","t":["Goya a la mejor canción, de 2016 a 2025","Goya Award for Best Original Song, 2016 to 2025"],"s":["Año de la película.","Year of the film."],"a":[["Ai, ai, ai","2016 · Cerca de tu casa"],["La llamada","2017 · La llamada"],["Este es el momento","2018 · Campeones"],["Intemperie","2019 · Intemperie"],["Que no, que no","2020 · La boda de Rosa"],["Te espera el mar","2021 · Mediterráneo"],["Sintiéndolo mucho","2022 · Sintiéndolo mucho"],["Yo solo quiero amor","2023 · Te estoy amando locamente"],["Los almendros","2024 · La guitarra flamenca de Yerai Cortés"],["Flores para Antonio","2025 · Flores para Antonio"]]},
+{"id":"goya-musica","g":"rec","k":"f","t":["Goya a la mejor música original, de 2016 a 2025","Goya Award for Best Original Score, 2016 to 2025"],"s":["Películas premiadas por su banda sonora, con el año de cada una.","Films honoured for their score, with the year of each."],"a":[[["Un monstruo viene a verme","A Monster Calls"],"2016"],["Handia","2017"],[["El reino","The Realm"],"2018"],[["Dolor y gloria","Pain and Glory"],"2019"],["Akelarre","2020"],[["El buen patrón","The Good Boss"],"2021"],[["As bestas","The Beasts"],"2022"],[["La sociedad de la nieve","Society of the Snow"],"2023"],[["La habitación de al lado","The Room Next Door"],"2024"],["Sirat","2025"]]},
+{"id":"goya-musica-06","g":"rec","k":"f","t":["Goya a la mejor música original, de 2006 a 2015","Goya Award for Best Original Score, 2006 to 2015"],"s":["Películas premiadas por su banda sonora, con el año de cada una.","Films honoured for their score, with the year of each."],"a":[["Volver","2006"],[["Las 13 rosas","13 Roses"],"2007"],[["Los crímenes de Oxford","The Oxford Murders"],"2008"],[["Los abrazos rotos","Broken Embraces"],"2009"],[["También la lluvia","Even the Rain"],"2010"],[["La piel que habito","The Skin I Live In"],"2011"],["Blancanieves","2012"],[["Vivir es fácil con los ojos cerrados","Living Is Easy with Eyes Closed"],"2013"],[["La isla mínima","Marshland"],"2014"],[["Nadie quiere la noche","Endless Night"],"2015"]]},
+{"id":"ot-ganadores","g":"ot","k":"p","t":["Operación Triunfo: todos los ganadores","Operación Triunfo: every winner"],"s":["De la edición de 2001 a la de 2025, en orden cronológico.","From the 2001 series to 2025, in chronological order."],"a":[["Rosa López","2001"],["Ainhoa Cantalapiedra","2002"],["Vicente Seguí","2003"],["Sergio Rivero","2005"],["Lorena Gómez","2006"],["Virginia Maestro","2008"],["Mario Álvarez","2009"],["Nahuel Sachak","2011"],["Amaia Romero","2017"],["Famous Oberogo","2018"],["Nia Correia","2020"],["Naiara Moreno","2023"],["Cristina Lora","2025"]]},
+{"id":"ot-segundos","g":"ot","k":"p","t":["Operación Triunfo: quién quedó en segundo lugar","Operación Triunfo: every runner-up"],"s":["De la edición de 2001 a la de 2025, en orden cronológico.","From the 2001 series to 2025, in chronological order."],"a":[["David Bisbal","2001"],["Manuel Carrasco","2002"],["Ramón del Castillo","2003"],["Soraya Arnelas","2005"],["Daniel Zueras","2006"],["Pablo López","2008"],["Brenda Mau","2009"],["Álex Forriols","2011"],["Aitana Ocaña","2017"],["Alba Reche","2018"],["Flavio Fernández","2020"],["Paul Thin","2023"],["Olivia Bay","2025"]]},
+{"id":"ot-1","g":"ot","k":"p","t":["Operación Triunfo 1: los dieciséis concursantes","Operación Triunfo 1: the sixteen contestants"],"s":["La primera edición, de 2001 a 2002, por orden de clasificación.","The first series, 2001 to 2002, in finishing order."],"a":[["Rosa López",["Ganadora","Winner"]],["David Bisbal","2"],["David Bustamante","3"],["Chenoa","4"],["Manu Tenorio","5"],["Verónica Romero","6"],["Nuria Fergó","7"],["Gisela","8"],["Naím Thomas","9"],["Àlex Casademunt","10"],["Alejandro Parreño","11"],["Juan Camus","12"],["Natalia","13"],["Javián","14"],["Mireia","15"],["Geno","16"]]},
+{"id":"ot-2017","g":"ot","k":"p","t":["Finalistas de Operación Triunfo 2017 y 2018","Operación Triunfo 2017 and 2018 finalists"],"s":["Los seis primeros de cada edición, con su puesto.","The top six of each series, with their placing."],"a":[["Amaia Romero","2017 · 1"],["Aitana Ocaña","2017 · 2"],["Miriam Rodríguez","2017 · 3"],["Alfred García","2017 · 4"],["Ana Guerra","2017 · 5"],["Agoney Hernández","2017 · 6"],["Famous Oberogo","2018 · 1"],["Alba Reche","2018 · 2"],["Natalia Lacunza","2018 · 3"],["Sabela Ramil","2018 · 4"],["Julia Medina","2018 · 5"],["Miki Núñez","2018 · 6"]]},
+{"id":"d-sanz","g":"dis","k":"d","t":["Alejandro Sanz: sus discos de estudio, de 1991 a 2021","Alejandro Sanz: studio albums, 1991 to 2021"],"s":["Año de publicación.","Year of release."],"a":[["Viviendo deprisa","1991"],["Si tú me miras","1993"],["3","1995"],["Más","1997"],["El alma al aire","2000"],["No es lo mismo","2003"],["El tren de los momentos","2006"],["Paraíso Express","2009"],["La música no se toca","2012"],["Sirope","2015"],["#ElDisco","2019"],["Sanz","2021"]]},
+{"id":"d-lovg","g":"dis","k":"d","t":["La Oreja de Van Gogh: sus discos de estudio","La Oreja de Van Gogh: studio albums"],"s":["Año de publicación, hasta 2020.","Year of release, up to 2020."],"a":[["Dile al sol","1998"],["El viaje de Copperpot","2000"],["Lo que te conté mientras te hacías la dormida","2003"],["Guapa","2006"],["A las cinco en el Astoria","2008"],["Nuestra casa a la izquierda del tiempo","2009"],["Cometas por el cielo","2011"],["El planeta imaginario","2016"],["Un susurro en la tormenta","2020"]]},
+{"id":"d-sabina","g":"dis","k":"d","t":["Joaquín Sabina: sus discos de estudio, de 1978 a 1999","Joaquín Sabina: studio albums, 1978 to 1999"],"s":["Año de publicación. Incluye el que grabó con Fito Páez.","Year of release. Includes the one recorded with Fito Páez."],"a":[["Inventario","1978"],["Malas compañías","1980"],["Ruleta rusa","1984"],["Juez y parte","1985"],["Hotel, dulce hotel","1987"],["El hombre del traje gris","1988"],["Mentiras piadosas","1990"],["Física y química","1992"],["Esta boca es mía","1994"],["Yo, mi, me, contigo","1996"],["Enemigos íntimos","1998"],["19 días y 500 noches","1999"]]},
+{"id":"d-estopa","g":"dis","k":"d","t":["Estopa: todos sus discos de estudio","Estopa: every studio album"],"s":["Año de publicación, hasta 2024.","Year of release, up to 2024."],"a":[["Estopa","1999"],["Destrangis","2001"],["¿La calle es tuya?","2004"],["Voces de ultrarumba","2005"],["Allenrok","2008"],["X Anniversarivm","2009"],["Estopa 2.0","2011"],["Esto es Estopa","2014"],["Rumba a lo desconocido","2015"],["Fuego","2019"],["Estopía","2024"]]},
+{"id":"d-amaral","g":"dis","k":"d","t":["Amaral: todos sus discos de estudio","Amaral: every studio album"],"s":["Año de publicación, hasta 2025.","Year of release, up to 2025."],"a":[["Amaral","1998"],["Una pequeña parte del mundo","2000"],["Estrella de mar","2002"],["Pájaros en la cabeza","2005"],["Gato negro Dragón rojo","2008"],["Hacia lo salvaje","2011"],["Nocturnal","2015"],["Salto al color","2019"],["Dolce Vita","2025"]]},
+{"id":"d-extremoduro","g":"dis","k":"d","t":["Extremoduro: todos sus discos de estudio","Extremoduro: every studio album"],"s":["Año de publicación, sin directos ni recopilatorios.","Year of release, live albums and compilations excluded."],"a":[["Rock transgresivo","1989"],["Somos unos animales","1991"],["Deltoya","1992"],["¿Dónde están mis amigos?","1993"],["Pedrá","1995"],["Agila","1996"],["Canciones prohibidas","1998"],["Yo, minoría absoluta","2002"],["La ley innata","2008"],["Material defectuoso","2011"],["Para todos los públicos","2013"]]},
+{"id":"d-fito","g":"dis","k":"d","t":["Fito & Fitipaldis: todos sus discos de estudio","Fito & Fitipaldis: every studio album"],"s":["Año de publicación, hasta 2025.","Year of release, up to 2025."],"a":[["A puerta cerrada","1998"],["Los sueños locos","2001"],["Lo más lejos a tu lado","2003"],["Por la boca vive el pez","2006"],["Antes de que cuente diez","2009"],["Huyendo conmigo de mí","2014"],["Cada vez cadáver","2021"],["El monte de los aullidos","2025"]]},
+{"id":"d-hombresg","g":"dis","k":"d","t":["Hombres G: sus discos hasta 2011","Hombres G: albums up to 2011"],"s":["Año de publicación.","Year of release."],"a":[["Hombres G","1985"],["La cagaste... Burt Lancaster","1986"],["Estamos locos... ¿o qué?","1987"],["Agitar antes de usar","1988"],["Voy a pasármelo bien","1989"],["Esta es tu vida","1990"],["Historia del bikini","1992"],["Peligrosamente juntos","2002"],["Todo esto es muy extraño","2005"],["10","2007"],["Desayuno continental","2010"],["En la playa","2011"]]},
+{"id":"d-bose","g":"dis","k":"d","t":["Miguel Bosé: sus discos de estudio, de 1984 a 2007","Miguel Bosé: studio albums, 1984 to 2007"],"s":["Año de publicación.","Year of release."],"a":[["Bandido","1984"],["Salamandra","1986"],["XXX","1987"],["Los chicos no lloran","1990"],["Bajo el signo de Caín","1993"],["Laberinto","1995"],["11 maneras de ponerse un sombrero","1998"],["Sereno","2002"],["Por vos muero","2004"],["Velvetina","2005"],["Papito","2007"]]},
+{"id":"d-enrique","g":"dis","k":"d","t":["Enrique Iglesias: todos sus discos de estudio","Enrique Iglesias: every studio album"],"s":["Año de publicación.","Year of release."],"a":[["Enrique Iglesias","1995"],["Vivir","1997"],["Cosas del amor","1998"],["Enrique","1999"],["Escape","2001"],["Quizás","2002"],["7","2003"],["Insomniac","2007"],["Euphoria","2010"],["Sex and Love","2014"],["Final (Vol. 1)","2021"],["Final (Vol. 2)","2024"]]},
+{"id":"d-alboran","g":"dis","k":"d","t":["Pablo Alborán: todos sus discos de estudio","Pablo Alborán: every studio album"],"s":["Año de publicación, hasta 2025.","Year of release, up to 2025."],"a":[["Pablo Alborán","2011"],["Tanto","2012"],["Terral","2014"],["Prometo","2017"],["Vértigo","2020"],["La cuarta hoja","2022"],["KM0","2025"]]},
+{"id":"t-vetusta","g":"can","k":"s","t":["Vetusta Morla: las canciones de «Un día en el mundo»","Vetusta Morla: the songs on “Un día en el mundo”"],"s":["Su primer disco, de 2008, en orden.","Their 2008 debut album, in order."],"a":[["Autocrítica","1"],["Sálvese quien pueda","2"],["Un día en el mundo","3"],["Copenhague","4"],["Valiente","5"],["La marea","6"],["Pequeño desastre animal","7"],["La cuadratura del círculo","8"],["Año nuevo","9"],["Rey Sol","10"],["Saharabbey Road","11"],["Al respirar","12"],["Un plan mejor","13"]]},
+{"id":"t-mapas","g":"can","k":"s","t":["Vetusta Morla: las canciones de «Mapas»","Vetusta Morla: the songs on “Mapas”"],"s":["Su segundo disco, de 2011, en orden.","Their second album, from 2011, in order."],"a":[["Los días raros","1"],["Lo que te hace grande","2"],["En el río","3"],["Baldosas amarillas","4"],["Boca en la tierra","5"],["El hombre del saco","6"],["Maldita dulzura","7"],["Cenas ajenas","8"],["Mapas","9"],["Canción de vuelta","10"],["Escudo humano","11"],["Mi suerte","12"]]},
+{"id":"t-deriva","g":"can","k":"s","t":["Vetusta Morla: las canciones de «La deriva»","Vetusta Morla: the songs on “La deriva”"],"s":["Su tercer disco, de 2014, en orden.","Their third album, from 2014, in order."],"a":[["La deriva","1"],["Golpe maestro","2"],["La mosca en tu pared","3"],["Fuego","4"],["Fiesta mayor","5"],["¡Alto!","6"],["La grieta","7"],["Pirómanos","8"],["Las salas de espera","9"],["Cuarteles de invierno","10"],["Tour de Francia","11"],["Una sonata fantasma","12"]]}
+];
+const DECOY={"p":["Beth","Hugo Salazar","Joan Tena","Miguel Nández","Miguel Cadenas","Davinia Cuevas","Edurne","Idaira","Leo Segarra","Saray Ramírez","José Galisteo","Chipper Cooke","Manu Castellano","Mimi Segura","Jon Allende","Ángel Capel","Sylvia Parejo","Mario Jefferson","Alexandra Masangkay","Roi Méndez","Cepeda","Raoul Vázquez","Nerea Rodríguez","Mireya Bravo","Marina Rodríguez","Lola Índigo","Marilia Monzón","Carlos Right","Noelia Franco","María Villar","Joan Garrido","Alba Farelo","Anaju Calavia","Hugo Cobo","Eva Barreiro","Maialen Gurbindo","Samantha Gilabert","Anne Lukin","Ruslana Panchyshyna","Juanjo Bona","Lucas Curotto","Martin Urrutia","Chiara Oliver","Violeta Hódar","Álvaro Mayo","Bea Fernández","Tinho Vaamonde","Guille Toledano","Claudia Arenas","Guillo Rist","Álex Ubago","Melendi","Pastora Soler","Malú","Vanesa Martín","Antonio Orozco","Pablo Alborán","Rosalía","Alejandro Sanz"],"s":["Eungenio Salvador Dalí","Nochentera","Me llaman calle","Palmeras en la nieve","Niño sin miedo","Que el soneto nos tome por sorpresa","Fado da saudade","Tu bosque animado","Yo, también","No te puedo encontrar","Nana de la hierbabuena","Te lo digo a ti","Consejo de sabios","23 de junio","Finisterre","Corazón partío","Hijo de la Luna","Cruz de navajas","Mediterráneo","Entre dos tierras","Maldito duende","Bulería","Ave María","Sin miedo a nada","Marta, Sebas, Guille y los demás","Rosas","La playa","Puedes contar conmigo","Salir corriendo","Contigo","Princesa","Y nos dieron las diez","Soldadito marinero","Malamente","Tú, tú, tú, tú","Zapatillas","Escuela de calor","Chica de ayer","Devuélveme a mi chica","Venezia","Marta tiene un marcapasos","Lo saben mis zapatos","Princesas","Tu calorro","La raja de tu falda","So payaso","Standby","Club de fans de John Boy","Allí donde solíamos gritar","Copacabana","La vieja escuela","Puñales","Deséame suerte","Mis zapatos rotos"],"d":["Mecano","¿Dónde está el país de las hadas?","Ya viene el sol","Entre el cielo y el suelo","Aidalai","El mar no cesa","Senderos de traición","El espíritu del vino","Avalancha","El mal querer","Los ángeles","Motomami","Lux","Bulería","Premonición","Sin mirar atrás","Hijos del mar","Un día en el mundo","Mapas","La deriva","Mismo sitio, distinto lugar","Cable a tierra","Figurantes","Mediterráneo","Vagabundear","En tránsito","Cada loco con su tema","Utopía","Palabra de mujer","Minage","Tarántula","El Madrileño","Ídolo","Alivio de luto","Vinagre y rosas","Lo niego todo","Dímelo en la calle","Los chulos son pa' cuidarlos","Grandes éxitos y fracasos","Iros todos a tomar por culo","Vivo... para contarlo","Dos son multitud","Gato negro","En directo","30 años y un día","Resurrección","La esquina de Rowland","Linda","Más allá","Made in Spain","Cardio","Papitwo","Amo","Bosé","¿Qué pides tú?","Astronomía razonable","Nuevo pequeño catálogo de seres y estares","Hey","De niña a mujer","Ella baila sola","Bustamante","Atrapados en azul","Llegando a la meta","La flaca","Depende","De vuelta y vuelta","1999","La noche eterna. Los días no vividos","El poeta Halley","Cuentos chinos para niños del Japón","Malas costumbres","Desobediencia","A contracorriente","Bailar el viento","Tráiler","11 razones","Alpha","4","Cuarto azul","Chenoa","Rosa","Un gramo de locura","Quiéreme","Lágrimas negras","La leyenda del tiempo","Omega","Calle 54"],"f":[["Mar adentro","The Sea Inside"],["Hable con ella","Talk to Her"],["Todo sobre mi madre","All About My Mother"],["La mala educación","Bad Education"],["Los otros","The Others"],"Tesis",["Abre los ojos","Open Your Eyes"],"Buried",["El orfanato","The Orphanage"],["El laberinto del fauno","Pan's Labyrinth"],["Lo imposible","The Impossible"],["Celda 211","Cell 211"],["Relatos salvajes","Wild Tales"],"Truman",["Tarde para la ira","The Fury of a Patient Man"],["La librería","The Bookshop"],"Campeones",["Mientras dure la guerra","While at War"],"Las niñas",["Madres paralelas","Parallel Mothers"],"Maixabel","Alcarràs","Cinco lobitos","20.000 especies de abejas","Cerrar los ojos","El 47","La infiltrada","Segundo premio","Los domingos","Belle Époque","Carmina o revienta","Pa negre","Balada triste de trompeta","El niño","Grupo 7","No habrá paz para los malvados","Eva","Ágora","Las brujas de Zugarramurdi","El Bola","Solas","Salomé","Carmen","Lucía y el sexo","Sé quién eres","Al sur de Granada","Habana Blues",["Palmeras en la nieve","Palm Trees in the Snow"],"Ma ma","Julieta","1898. Los últimos de Filipinas",["La trinchera infinita","The Endless Trench"],["La boda de Rosa","Rosa's Wedding"],"Mediterráneo","Modelo 77","Los pequeños amores","Saben aquell","Marco","Sorda","Los Tortuga","Maspalomas","Ciudad sin sueño"]};
+const ALIAS={"Rosa López":["rosa de espana","rosa"],"Aitana Ocaña":["aitana"],"Amaia Romero":["amaia"],"Famous Oberogo":["famous"],"Ana Guerra":["ana war"],"Alfred García":["alfred"],"Naím Thomas":["naim"],"Àlex Casademunt":["casademunt"],"Nahuel Sachak":["nahuel"],"Naiara Moreno":["naiara"],"Nia Correia":["nia"],"Cristina Lora":["cristina"],"Cepeda":["luis cepeda"],"Soraya Arnelas":["soraya"],"Ramón del Castillo":["ramon"],"#ElDisco":["el disco"]};
+const ORDER=["ventas","d-sanz","ot-ganadores","d-lovg","d-sabina","goya-cancion","t-vetusta","d-estopa","ot-segundos","d-amaral","d-extremoduro","goya-musica","ot-1","d-fito","t-mapas","d-hombresg","goya-musica-06","d-bose","ot-2017","d-enrique","t-deriva","d-alboran"];
+
+// ---------- Idioma y textos ----------
+const UI={
+es:{home:'← Todos los juegos',daily:'Reto del día',all:'Todas las listas',fails:'Fallos',livesA:'Fallos restantes: ',ph:'Escribe un nombre…',phT:'Escribe un título…',ans:'Tu respuesta',tryB:'Probar',give:'Me rindo',share:'Copiar resultado',again:'Jugar otra lista',
+ allH:'Todas las listas',freeP:'Elige una y juega cuantas veces quieras. Tu mejor marca queda guardada en este dispositivo.',how:'Cómo se juega',
+ howL:['Cada día hay una lista nueva con datos reales.','Escribe una respuesta y elige una de las sugeridas. Cada acierto se coloca en su puesto.','Tienes 3 fallos. Si escribes algo que no está en nuestra base, no cuenta como fallo.','Encuentra todas las respuestas para hacer pleno.'],
+ foot:'Datos revisados en diciembre de 2026 en la Wikipedia en inglés. Las cifras y los premios más recientes pueden cambiar.',
+ day:n=>`Reto nº ${n}: `,count:(f,t)=>`${f} de ${t} encontradas`,wrong:w=>` · Fallos: ${w}`,end:['¡Pleno!','Casi redondo','Suena bien','Hoy tocaba desafinar'],endP:(f,t)=>`Has encontrado ${f} de ${t}.`,endD:' Mañana a las 00:00 llega una lista nueva.',
+ none:'No encuentro esa respuesta. Elige una de las sugerencias.',many:'Hay varias parecidas. Elige una de la lista.',already:n=>`${n} ya está en el marcador.`,tried:n=>`Ya probaste con ${n}.`,ok:(n,i)=>`¡Sí! ${n} es el nº ${i}.`,okM:(n,k,i)=>`¡Sí! ${n} aparece ${k} veces: nº ${i}.`,no:n=>`${n} no está en la lista.`,
+ answers:n=>`${n} respuestas`,best:(b,n)=>` · Tu mejor marca: ${b}/${n}`,copied:'Resultado copiado.',copyF:'No se pudo copiar. Selecciona el texto: ',res:(f)=>`Fallos: ${f}/3`,num:' nº '},
+en:{home:'← All games',daily:'Daily list',all:'All lists',fails:'Misses',livesA:'Misses left: ',ph:'Type a name…',phT:'Type a title…',ans:'Your answer',tryB:'Guess',give:'Give up',share:'Copy result',again:'Play another list',
+ allH:'All lists',freeP:'Pick one and play as often as you like. Your best score is saved in this device.',how:'How to play',
+ howL:['There is a new list every day, built on real facts.','Type an answer and pick one of the suggestions. Each correct one goes to its place.','You have 3 misses. Typing something we do not have on file does not count as a miss.','Find every answer for full marks.'],
+ foot:'Facts checked in December 2026 against English Wikipedia. The most recent figures and awards may change.',
+ day:n=>`List no. ${n}: `,count:(f,t)=>`${f} of ${t} found`,wrong:w=>` · Misses: ${w}`,end:['Full marks!','So close','Sounding good','A bit off-key today'],endP:(f,t)=>`You found ${f} of ${t}.`,endD:' A new list arrives at midnight.',
+ none:'I can’t find that answer. Pick one of the suggestions.',many:'There are several like that. Pick one from the list.',already:n=>`${n} is already on the board.`,tried:n=>`You already tried ${n}.`,ok:(n,i)=>`Yes! ${n} is no. ${i}.`,okM:(n,k,i)=>`Yes! ${n} appears ${k} times: nos. ${i}.`,no:n=>`${n} is not on the list.`,
+ answers:n=>`${n} answers`,best:(b,n)=>` · Your best: ${b}/${n}`,copied:'Result copied.',copyF:'Could not copy. Select the text: ',res:(f)=>`Misses: ${f}/3`,num:' no. '}};
+const RAIZ=document.documentElement,H=location.hash.slice(1).split('-');
+let LG=H[0];const RND=H.includes('r');
+try{if(UI[LG])localStorage.setItem('ui:lang',LG);else LG=localStorage.getItem('ui:lang')}catch{}
+if(!UI[LG])LG=(navigator.language||'es').startsWith('es')?'es':UI[(navigator.language||'').slice(0,2)]?'en':'es';
+RAIZ.lang=LG;
+const LI=LG==='en'?1:0,T=UI[LG],tx=v=>Array.isArray(v)?v[LI]:v;
+
+// Acceso de administrador: solo con él se ve el catálogo completo de listas
+const ADM='3244b9e9f48bdda6b0292b5e689f041e2ad87c17749ce81cfbd7932f0da6c8db',KEY=H.find(x=>/^k[a-z0-9]{11}$/.test(x)),isAdm=()=>RAIZ.classList.contains('adm');
+try{if(localStorage.getItem('admin')===ADM)RAIZ.classList.add('adm')}catch{}
+if(KEY){
+  try{history.replaceState(null,'','#'+H.filter(x=>x!==KEY).join('-'))}catch{}
+  crypto.subtle?.digest('SHA-256',new TextEncoder().encode(KEY)).then(b=>{
+    if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==ADM)return;
+    RAIZ.classList.add('adm');try{localStorage.setItem('admin',ADM)}catch{}
+  });
+}
+
+// ---------- Utilidades ----------
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/æ/g,'ae').replace(/ß/g,'ss').replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Nombres por tipo. Cada uno se identifica por su forma española y se busca por cualquiera de sus dos títulos o por un alias.
+const NAME={},LOOK={};
+for(const k of new Set(LISTS.map(l=>l.k))){
+  const N=NAME[k]=new Map(),m=LOOK[k]=new Map(),add=(x,id)=>{x=norm(x);if(x&&!m.has(x))m.set(x,id)};
+  const put=v=>{const [a,b]=Array.isArray(v)?v:[v,v];if(!N.has(a))N.set(a,[a,b])};
+  LISTS.filter(l=>l.k===k).forEach(l=>l.a.forEach(([n])=>put(n)));(DECOY[k]||[]).forEach(put);
+  for(const [id,v] of N)v.forEach(x=>{add(x,id);if(x.includes('&'))add(x.replace(/&/g,' y '),id)});
+  // Alias, título sin artículo ni paréntesis y apellido suelto: valen solo si no señalan a dos respuestas a la vez
+  const extra=new Map(),mas=(x,id)=>{x=norm(x);if(x&&!m.has(x))extra.set(x,extra.has(x)&&extra.get(x)!==id?null:id)};
+  for(const [id,v] of N){
+    (ALIAS[id]||[]).forEach(x=>add(x,id));
+    v.forEach(x=>{const w=x.replace(/\s*\([^)]*\)\s*/g,' ').trim();if(w!==x)mas(w,id);if(k!=='p')mas(norm(w).replace(/^(the|a|an|el|la|los|las|un|una|il|le|les|der|die|das) /,''),id);
+      if(k==='p'||k==='w'){const q=norm(x).split(' ');if(q.length>1&&q.at(-1).length>2)mas(q.at(-1),id);if(q[0]==='the')mas(q.slice(1).join(' '),id)}});
+  }
+  for(const [x,id] of extra)if(id)m.set(x,id);
+}
+const show1=id=>NAME[L().k].get(id)?.[LI]??id;
+const idOf=v=>Array.isArray(v)?v[0]:v;
+
+// ---------- Estado ----------
+const DAY0=Date.UTC(2026,11,26);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
+const dayNo=()=>Math.floor((today()-DAY0)/864e5)+1;
+const dailyId=()=>ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length];
+const PRE='diezmus-'+GAME.id+':';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(PRE+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch{}}};
+
+let S=null; // {mode,id,found:[idx],wrong:[ids],lives,over,day}
+const L=()=>LISTS.find(l=>l.id===S.id);
+function newGame(mode,id){
+  if(mode==='daily'){
+    const saved=store.get('daily',null);
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;return render()}
+    S={mode,id:dailyId(),found:[],wrong:[],lives:3,over:false,day:dayNo()};
+  }else S={mode,id,found:[],wrong:[],lives:3,over:false};
+  render();
+}
+function save(){if(S.mode==='daily')store.set('daily',S);window.claude?.hot?.snapshot?.(()=>({S,view:view()}))}
+
+// ---------- Pintado ----------
+$('h1').textContent=tx(GAME.t);$('h1s').textContent=tx(GAME.sub);document.title=tx(GAME.t);
+for(const [i,k] of Object.entries({toHome:'home',tDaily:'daily',tFree:'all',tryB:'tryB',giveUp:'give',share:'share',again:'again',allH:'allH',freeP:'freeP',how:'how',foot:'foot'}))$(i).textContent=T[k];
+$('toHome').href+='#'+LG;$('guess').setAttribute('aria-label',T.ans);$('howL').innerHTML=T.howL.map(x=>`<li>${esc(x)}</li>`).join('');
+function render(){
+  const l=L(),n=l.a.length;
+  $('qTitle').textContent=(S.mode==='daily'?T.day(S.day):'')+tx(l.t);
+  $('qSub').textContent=tx(l.s);
+  $('lives').setAttribute('role','img');$('lives').setAttribute('aria-label',T.livesA+S.lives);
+  $('lives').innerHTML=`<span>${T.fails}</span>`+[0,1,2].map(i=>`<i class="ball${i>=S.lives?' lost':''}"></i>`).join('');
+  $('board').innerHTML=l.a.map(([v,d],i)=>{
+    const hit=S.found.includes(i),vis=hit||S.over,dd=String(tx(d));
+    return `<div class="row ${hit?'hit':S.over?'miss':''}${vis&&dd.length>12?' lg':''}${hit&&!S.over&&i===S.found.at(-1)?' new':''}"><b>${i+1}</b><span>${vis?esc(tx(v)):''}</span><em>${vis?esc(dd):''}</em></div>`;
+  }).join('');
+  $('guess').placeholder='pwcci'.includes(l.k)?T.ph:T.phT;
+  $('count').textContent=T.count(S.found.length,n)+(S.wrong.length?T.wrong(S.wrong.map(show1).join(', ')):'');
+  $('guess').disabled=S.over;$('f').hidden=S.over;$('giveUp').hidden=S.over;$('end').hidden=!S.over;
+  if(S.over){
+    const f=S.found.length;
+    $('endT').textContent=T.end[f===n?0:f>=n*.7?1:f>=n*.4?2:3];
+    $('endP').textContent=T.endP(f,n)+(S.mode==='daily'?T.endD:'');
+    const best=store.get('best',{});if((best[l.id]??-1)<f){best[l.id]=f;store.set('best',best)}
+  }
+  sug([]);
+}
+function msg(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
+
+// ---------- Jugar ----------
+function guess(id){
+  if(S.over)return;
+  const l=L(),name=show1(id),idx=l.a.map(([v],j)=>idOf(v)===id?j:-1).filter(j=>j>=0);
+  if(idx.length&&idx.every(j=>S.found.includes(j)))return msg(T.already(name),'bad');
+  if(S.wrong.includes(id))return msg(T.tried(name),'bad');
+  if(idx.length){S.found.push(...idx.filter(j=>!S.found.includes(j)));if(S.found.length===l.a.length)S.over=true;msg(idx.length>1?T.okM(name,idx.length,idx.map(j=>j+1).join(', ')):T.ok(name,idx[0]+1),'good')}
+  else{S.wrong.push(id);S.lives--;if(S.lives<=0)S.over=true;msg(T.no(name),'bad')}
+  $('guess').value='';save();render();if(!S.over)$('guess').focus({preventScroll:true});
+}
+let sel=-1,opts=[];
+function sug(list){opts=list;sel=-1;$('sug').innerHTML=list.map((id,i)=>`<li role="option" id="o${i}" aria-selected="false">${esc(show1(id))}</li>`).join('')}
+function mark(){[...$('sug').children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel));$('guess').setAttribute('aria-activedescendant',sel<0?'':'o'+sel)}
+const busca=q=>{
+  const m=LOOK[L().k],hits=new Map();
+  if(q.length<2)return m.has(q)?[m.get(q)]:[];
+  for(const [key,id] of m){const i=(' '+key).indexOf(' '+q);if(i>=0)hits.set(id,Math.min(hits.get(id)??9,key===q?0:i?2:1))}
+  return [...hits].sort((a,b)=>a[1]-b[1]||show1(a[0]).localeCompare(show1(b[0]),LG)).map(x=>x[0]);
+};
+$('guess').addEventListener('input',e=>sug(busca(norm(e.target.value)).slice(0,7)));
+$('guess').addEventListener('keydown',e=>{
+  if(!opts.length)return;
+  if(e.key==='ArrowDown'){sel=(sel+1)%opts.length;mark();e.preventDefault()}
+  else if(e.key==='ArrowUp'){sel=(sel-1+opts.length)%opts.length;mark();e.preventDefault()}
+  else if(e.key==='Escape')sug([]);
+});
+$('sug').addEventListener('mousedown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const li=e.target.closest('li');if(li)guess(opts[+li.id.slice(1)])});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const q=norm($('guess').value),m=LOOK[L().k];
+  if(sel>=0)return guess(opts[sel]);
+  if(!q)return;
+  if(m.has(q))return guess(m.get(q));
+  const h=busca(q);
+  if(h.length===1)return guess(h[0]);
+  msg(h.length?T.many:T.none,'bad');
+});
+$('giveUp').addEventListener('click',()=>{S.over=true;msg('');save();render()});
+$('share').addEventListener('click',async()=>{
+  const l=L(),sq=l.a.map((_,i)=>S.found.includes(i)?'🟨':'⬛').join('');
+  const t=`${tx(GAME.t)}${S.mode==='daily'?T.num+S.day:''}\n${tx(l.t)}\n${S.found.length}/${l.a.length} ${sq}\n${T.res(3-S.lives)}`;
+  try{await navigator.clipboard.writeText(t);msg(T.copied,'good')}catch{msg(T.copyF+t.replace(/\n/g,' · '),'bad')}
+});
+
+// ---------- Vistas ----------
+const view=()=>$('free').hidden?'game':'free';
+function show(v){
+  const free=v==='free';
+  $('free').hidden=!free;$('game').hidden=free;
+  $('tDaily').setAttribute('aria-pressed',!free&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',free||S?.mode==='free');
+  if(free){const best=store.get('best',{});
+    $('cards').innerHTML=GROUPS.map(([g,...t])=>`<h3 class="gt">${esc(t[LI])}</h3><div class="grid">${LISTS.filter(l=>l.g===g).map(l=>`<button class="card" type="button" data-id="${l.id}"><strong>${esc(tx(l.t))}</strong><small>${T.answers(l.a.length)}${best[l.id]!=null?T.best(best[l.id],l.a.length):''}</small></button>`).join('')}</div>`).join('');}
+}
+const play=id=>{msg('');newGame('free',id);show('game');$('guess').focus({preventScroll:true})};
+// Lista al azar sin enseñar el catálogo: la abren #...-r y, para los visitantes, «Jugar otra lista»
+const azar=()=>{const o=LISTS.filter(l=>l.id!==S?.id&&l.id!==dailyId());play(o[Math.floor(Math.random()*o.length)].id);scrollTo(0,0)};
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){play(c.dataset.id);scrollTo(0,0)}});
+$('tDaily').addEventListener('click',()=>{msg('');newGame('daily');show('game')});
+$('tFree').addEventListener('click',()=>show('free'));
+$('again').addEventListener('click',()=>isAdm()?show('free'):azar());
+
+const start=d=>{if(d?.S&&LISTS.some(l=>l.id===d.S.id)){S=d.S;render();show(d.view||'game')}else if(RND)azar();else{newGame('daily');show('game')}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script id="sonido">
+/* ---------- Efectos sonoros ---------- */
+/* Todo se genera con Web Audio, sin archivos. El contexto nace con el primer toque y se reanuda si el móvil lo para. */
+const SON=(()=>{
+  let ac=null,sal,rui,mudo=false;
+  try{mudo=localStorage.getItem('serie-mute')==='1'}catch(e){}
+  function abre(){
+    if(mudo)return;
+    if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return}
+    try{ac=new(window.AudioContext||window.webkitAudioContext)();
+      const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;sal=ac.createGain();sal.gain.value=.8;sal.connect(c).connect(ac.destination);
+      rui=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=rui.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){ac=null}}
+  for(const t of['touchend','pointerup','click','keydown'])addEventListener(t,abre,true);
+  const env=(v,t,len,att)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(sal);return g};
+  /* f: frecuencia inicial y final; v: volumen; len: duración; at: retraso */
+  function tono(f,to,v,len,at=0,type='sine'){const t=ac.currentTime+at,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len);o.connect(env(v,t,len,.004));o.start(t);o.stop(t+len+.02)}
+  function soplo(type,f,q,v,len,at=0,att=.003){const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=rui;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;s.connect(b).connect(env(v,t,len,att));s.start(t,Math.random()*.9);s.stop(t+len+.02)}
+  /* Trombón con sordina: cada nota resbala un poco hacia abajo */
+  function trombon(f,at,len){const t=ac.currentTime+at,o=ac.createOscillator(),b=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.94,t+len);b.type='lowpass';b.frequency.setValueAtTime(500,t);b.frequency.linearRampToValueAtTime(1300,t+len*.4);b.frequency.linearRampToValueAtTime(400,t+len);o.connect(b).connect(env(.3,t,len,.04));o.start(t);o.stop(t+len+.02)}
+  const ESC=[0,2,4,7,9,12,14,16,19,21,24],nota=(n,b=392)=>b*2**(ESC[Math.min(Math.max(n,0),ESC.length-1)]/12);
+  /* Aplauso: muchas palmadas cortas, cada vez más espaciadas */
+  const aplauso=(at,v=.3)=>{for(let i=0;i<46;i++){const x=Math.random()**1.4*2.2;soplo('bandpass',900+Math.random()*1300,1.2,v*(1-x/2.6)*(.5+Math.random()*.6),.045,at+x)}};
+  const FX={
+    toque(){tono(620,540,.3,.09)},
+    tecla(){tono(520,440,.38,.08);soplo('highpass',2600,.7,.14,.03)},
+    borra(){tono(420,240,.36,.12)},
+    letra(n){tono(nota(n-1),nota(n-1),.34,.16,0,'triangle')},
+    /* Acierto: sube de tono con cada uno */
+    bien(n){const f=nota(n-1);tono(f,f,.26,.16,0,'triangle');tono(f*1.5,f*1.5,.26,.32,.09,'triangle');tono(f*3,f*3,.05,.3,.09)},
+    no(){tono(230,170,.5,.18,0,'triangle')},
+    mal(){tono(233,220,.26,.16,0,'triangle');tono(165,139,.3,.34,.13,'triangle');soplo('lowpass',420,.7,.2,.12)},
+    pista(){[1047,1319,1568].forEach((f,i)=>tono(f,f,.18,.24,i*.07))},
+    /* Lo has completado: fanfarria y aplausos */
+    fin(){[523,659,784,1047].forEach((f,i)=>tono(f,f,.22,.2,i*.1,'triangle'));for(const f of[523,784,1047,1319])tono(f,f,.12,.9,.42,'triangle');aplauso(.3,.45)},
+    /* Se acabó sin completarlo: cuatro notas de trombón cuesta abajo */
+    final(){[[233,.2,.3],[220,.52,.3],[208,.84,.3],[196,1.16,.85]].forEach(([f,a,l])=>trombon(f,a,l))}
+  };
+  let hecho=false;
+  const son=(n,x)=>{hecho=true;if(mudo||!ac)return;try{FX[n](x)}catch(e){}};
+  /* Los botones que no tienen sonido propio dan un toque suave. Se mira al empezar el clic porque el juego puede repintarlos */
+  let boton=false;
+  addEventListener('click',e=>{hecho=false;boton=!!e.target.closest?.('button:not([type=submit]),a')},true);
+  addEventListener('click',()=>{if(boton&&!hecho)son('toque')});
+  const PALABRA={es:'Sonido',en:'Sound'};
+  const botones=[];
+  function rotula(){for(const b of botones){b.setAttribute('aria-label',PALABRA[document.documentElement.lang]||'Sonido');b.setAttribute('aria-pressed',!mudo);b.querySelector('.on').style.display=mudo?'none':'';b.querySelector('.off').style.display=mudo?'':'none'}}
+  function botonSonido(){const b=document.createElement('button');b.type='button';b.className='son';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display:block;width:24px;height:24px;margin:auto" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+    b.addEventListener('click',()=>{mudo=!mudo;try{localStorage.setItem('serie-mute',mudo?'1':'0')}catch(e){}abre();rotula()});botones.push(b);rotula();return b}
+  return{son,botonSonido,rotula}
+})();
+/* El juego marca cada jugada con la clase de #msg; aquí se mira qué ha cambiado en el tablero y suena lo que toca */
+{
+const $=i=>document.getElementById(i),{son,botonSonido}=SON;
+document.querySelector('header nav').append(botonSonido());
+const mira=()=>({ok:document.querySelectorAll('#board .hit').length,mal:document.querySelectorAll('#lives .lost').length,fin:!$('end').hidden});
+let a=mira();
+new MutationObserver(()=>{const b=mira(),c=$('msg').className,total=$('board').children.length;
+  if(c==='good'&&b.ok>a.ok)son(b.ok===total?'fin':'bien',Math.ceil(b.ok/total*10));
+  else if(c==='bad'&&b.mal>a.mal){son('mal');if(b.fin)son('final')}
+  else if(c==='bad')son('no');
+  a=b}).observe($('msg'),{attributes:true,attributeFilter:['class']});
+$('giveUp').addEventListener('click',()=>son('final'));
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>

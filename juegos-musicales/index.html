@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juegos musicales</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fuentes/c5e4ffe3.css">
+<style>
+:root{color-scheme:light;--ink:#1b1630}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.4 Rubik,system-ui,sans-serif}
+h1,h2,p{margin:0}
+.w{min-height:100%;max-width:1120px;margin:auto;padding:20px 16px 24px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+#idioma{display:flex;flex:none;border-radius:24px;background:#f0eff3;padding:3px}
+#idioma button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:var(--ink);font:500 15px Rubik,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#idioma [aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{flex:1;display:grid;grid-template-rows:repeat(4,minmax(160px,1fr));max-height:1000px;gap:12px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:14px;padding:22px;border-radius:24px;color:inherit;text-decoration:none}
+.g h2{text-wrap:balance;font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:8px}
+.g p{line-height:1.35}
+.g span{display:inline-block;margin-top:10px;padding:3px 11px;border:1.5px solid;border-radius:20px;font-weight:500;font-size:14px}
+.g svg{display:block;width:100%}
+#diez{background:#5a0f2e;color:#fff}#doce{background:#2742c9;color:#fff}#tiempo{background:#ffb3cf}#retro{background:#0b5e5a;color:#fff}
+@media(max-width:374px){.g{grid-template-columns:minmax(0,1fr) 84px;padding:18px}.g h2{font-size:26px}h1{font-size:20px}#idioma button{padding:0 10px}}
+@media(min-width:700px){.w{padding:36px 28px;gap:36px;justify-content:center}
+main{flex:none;grid-template:minmax(400px,auto)/repeat(2,minmax(0,1fr));gap:16px}
+.g{grid-template:minmax(0,1fr) auto/minmax(0,1fr);padding:26px;gap:24px}.g svg{order:-1;width:62%;max-width:190px;margin:auto}.g div{min-height:116px}
+.g[href]:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
+@media(min-width:1000px){main{grid-template:minmax(400px,auto)/repeat(4,minmax(0,1fr))}}
+#instala{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:24px;background:#f0eff3}#instala[hidden]{display:none}#instala img{border-radius:14px;display:block}#instala h2{font-size:19px;line-height:1.2;margin-bottom:4px}
+#instalar{display:none;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:#fff;font:500 16px Rubik,system-ui,sans-serif}.boton #pasos{display:none}.boton #instalar{display:block;margin-top:8px}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Musicales">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>html{background:#ffffff}a,button{-webkit-touch-callout:none}a,button,h1,h2,h3{-webkit-user-select:none;user-select:none}</style>
+</head>
+<body>
+<div class="w">
+<header><h1 data-en="Music games">Juegos musicales</h1><div id="idioma" role="group" aria-label="Idioma / Language"><button id="es" lang="es" aria-pressed="true">Español</button><button id="en" lang="en" aria-pressed="false">English</button></div></header>
+<section id="instala" hidden><img src="icono-180.png" alt="" width="60" height="60"><div><h2 data-en="Put it on your phone">Ponla en tu móvil</h2><p id="pasos" data-en="In Safari, tap <b>Share</b> (it may be behind the menu button), then <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> on and tap <b>Add</b>.">En Safari, toca <b>Compartir</b> (puede estar dentro del botón del menú) y después <b>Añadir a pantalla de inicio</b>. Deja activado <b>Abrir como app web</b> y toca <b>Añadir</b>.</p><button id="instalar" data-en="Install">Instalar</button></div></section>
+<main>
+<a class="g" id="diez" href="top-diez/index.html#idioma-es"><div><h2 data-en="Top Ten">Top diez</h2><p data-en="Guess the ten names on each music list.">Adivina los diez nombres de cada lista musical.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#ffd24d"/><circle cx="60" cy="60" r="50" fill="none" stroke="#c8901a" stroke-width="1.6"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c8901a" stroke-width="1.6"/><circle cx="60" cy="60" r="38" fill="none" stroke="#c8901a" stroke-width="1.6"/><path d="M60 60 24 17A56 56 0 0 1 46 6ZM60 60 96 103A56 56 0 0 1 74 114Z" fill="#fff" opacity=".45"/><circle cx="60" cy="60" r="31" fill="#5a0f2e"/><text x="60" y="74" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="40" fill="#fff">10</text></svg></a>
+<a class="g" id="doce" href="hoy-tocas-tu/index.html#idioma-es"><div><h2 data-en="You’re On Today">Hoy tocas tú</h2><p data-en="Twelve new music challenges every day.">Doce retos musicales nuevos cada día.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4.0" y="18" width="14.8" height="84" rx="4" fill="#fff"/><rect x="20.2" y="18" width="14.8" height="84" rx="4" fill="#fff"/><rect x="36.4" y="18" width="14.8" height="84" rx="4" fill="#fff"/><rect x="52.6" y="18" width="14.8" height="84" rx="4" fill="#fff"/><rect x="68.8" y="18" width="14.8" height="84" rx="4" fill="#ffd24d"/><rect x="85.0" y="18" width="14.8" height="84" rx="4" fill="#fff"/><rect x="101.2" y="18" width="14.8" height="84" rx="4" fill="#fff"/><rect x="14.0" y="18" width="11" height="50" rx="3" fill="#101a4d"/><rect x="30.2" y="18" width="11" height="50" rx="3" fill="#101a4d"/><rect x="62.6" y="18" width="11" height="50" rx="3" fill="#101a4d"/><rect x="78.8" y="18" width="11" height="50" rx="3" fill="#101a4d"/><rect x="95.0" y="18" width="11" height="50" rx="3" fill="#101a4d"/></svg></a>
+<a class="g" id="tiempo" href="compas-de-espera/index.html#idioma-es"><div><h2 data-en="Bars of Rest">Compás de espera</h2><p data-en="Crossword, sudoku and other puzzles.">Crucigrama, sudoku y otros pasatiempos.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="9" y="9" width="32" height="32" rx="5" fill="#1b1630"/><rect x="44" y="9" width="32" height="32" rx="5" fill="#fff"/><rect x="79" y="9" width="32" height="32" rx="5" fill="#1b1630"/><rect x="9" y="44" width="32" height="32" rx="5" fill="#fff"/><rect x="44" y="44" width="32" height="32" rx="5" fill="#fff"/><rect x="79" y="44" width="32" height="32" rx="5" fill="#fff"/><rect x="9" y="79" width="32" height="32" rx="5" fill="#fff"/><rect x="44" y="79" width="32" height="32" rx="5" fill="#1b1630"/><rect x="79" y="79" width="32" height="32" rx="5" fill="#fff"/><g fill="#1b1630"><ellipse cx="56" cy="69" rx="6" ry="4.6" transform="rotate(-18 56 69)"/><path d="M59.2 49h2.6c1 6 8 7 6 16-1-5-4-6-6-6.500V69h-2.600Z"/><path d="M14 63h22v2.500H14ZM18.500 56h13v7h-13Z"/></g><path d="M91.500 50v21M98.500 49v21M87 57.500l16-3M87 66l16-3" stroke="#1b1630" stroke-width="2.800" fill="none"/></svg></a>
+<a class="g" id="retro" href="recreativos/index.html#idioma-es"><div><h2 data-en="Arcade in C Major">Recreativos en do mayor</h2><p data-en="Five retro music games.">Cinco juegos retro de música.</p></div><svg viewBox="-2 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h6v1h-6z" fill="#ffd24d"/><path d="M2 1h2v1h-2z" fill="#ffd24d"/><path d="M4 1h4v1h-4z" fill="#ff6b57"/><path d="M8 1h2v1h-2z" fill="#ffd24d"/><path d="M1 2h2v1h-2z" fill="#ffd24d"/><path d="M3 2h1v1h-1z" fill="#ff6b57"/><path d="M4 2h4v1h-4z" fill="#fff"/><path d="M8 2h1v1h-1z" fill="#ff6b57"/><path d="M9 2h2v1h-2z" fill="#ffd24d"/><path d="M1 3h1v1h-1z" fill="#ffd24d"/><path d="M2 3h1v1h-1z" fill="#ff6b57"/><path d="M3 3h2v1h-2z" fill="#fff"/><path d="M5 3h2v1h-2z" fill="#062f2d"/><path d="M7 3h2v1h-2z" fill="#fff"/><path d="M9 3h1v1h-1z" fill="#ff6b57"/><path d="M10 3h1v1h-1z" fill="#ffd24d"/><path d="M1 4h1v1h-1z" fill="#ffd24d"/><path d="M2 4h1v1h-1z" fill="#ff6b57"/><path d="M3 4h1v1h-1z" fill="#fff"/><path d="M4 4h4v1h-4z" fill="#062f2d"/><path d="M8 4h1v1h-1z" fill="#fff"/><path d="M9 4h1v1h-1z" fill="#ff6b57"/><path d="M10 4h1v1h-1z" fill="#ffd24d"/><path d="M1 5h1v1h-1z" fill="#ffd24d"/><path d="M2 5h1v1h-1z" fill="#ff6b57"/><path d="M3 5h1v1h-1z" fill="#fff"/><path d="M4 5h1v1h-1z" fill="#062f2d"/><path d="M5 5h2v1h-2z" fill="#ffb3cf"/><path d="M7 5h1v1h-1z" fill="#062f2d"/><path d="M8 5h1v1h-1z" fill="#fff"/><path d="M9 5h1v1h-1z" fill="#ff6b57"/><path d="M10 5h1v1h-1z" fill="#ffd24d"/><path d="M1 6h1v1h-1z" fill="#ffd24d"/><path d="M2 6h1v1h-1z" fill="#ff6b57"/><path d="M3 6h1v1h-1z" fill="#fff"/><path d="M4 6h4v1h-4z" fill="#062f2d"/><path d="M8 6h1v1h-1z" fill="#fff"/><path d="M9 6h1v1h-1z" fill="#ff6b57"/><path d="M10 6h1v1h-1z" fill="#ffd24d"/><path d="M1 7h1v1h-1z" fill="#ffd24d"/><path d="M2 7h1v1h-1z" fill="#ff6b57"/><path d="M3 7h2v1h-2z" fill="#fff"/><path d="M5 7h2v1h-2z" fill="#062f2d"/><path d="M7 7h2v1h-2z" fill="#fff"/><path d="M9 7h1v1h-1z" fill="#ff6b57"/><path d="M10 7h1v1h-1z" fill="#ffd24d"/><path d="M1 8h10v1h-10z" fill="#ffd24d"/><path d="M1 9h1v1h-1z" fill="#ffd24d"/><path d="M2 9h1v1h-1z" fill="#fff"/><path d="M3 9h1v1h-1z" fill="#ffb3cf"/><path d="M4 9h1v1h-1z" fill="#fff"/><path d="M5 9h2v1h-2z" fill="#ffb3cf"/><path d="M7 9h1v1h-1z" fill="#fff"/><path d="M8 9h1v1h-1z" fill="#ffb3cf"/><path d="M9 9h1v1h-1z" fill="#fff"/><path d="M10 9h1v1h-1z" fill="#ffd24d"/><path d="M1 10h10v1h-10z" fill="#ffd24d"/><path d="M1 11h1v1h-1z" fill="#ffd24d"/><path d="M2 11h2v1h-2z" fill="#ff6b57"/><path d="M4 11h1v1h-1z" fill="#062f2d"/><path d="M5 11h2v1h-2z" fill="#ff6b57"/><path d="M7 11h1v1h-1z" fill="#062f2d"/><path d="M8 11h2v1h-2z" fill="#ff6b57"/><path d="M10 11h1v1h-1z" fill="#ffd24d"/><path d="M1 12h1v1h-1z" fill="#ffd24d"/><path d="M2 12h2v1h-2z" fill="#ff6b57"/><path d="M4 12h1v1h-1z" fill="#062f2d"/><path d="M5 12h2v1h-2z" fill="#ff6b57"/><path d="M7 12h1v1h-1z" fill="#062f2d"/><path d="M8 12h2v1h-2z" fill="#ff6b57"/><path d="M10 12h1v1h-1z" fill="#ffd24d"/><path d="M1 13h1v1h-1z" fill="#ffd24d"/><path d="M2 13h2v1h-2z" fill="#ff6b57"/><path d="M4 13h1v1h-1z" fill="#062f2d"/><path d="M5 13h2v1h-2z" fill="#ff6b57"/><path d="M7 13h1v1h-1z" fill="#062f2d"/><path d="M8 13h2v1h-2z" fill="#ff6b57"/><path d="M10 13h1v1h-1z" fill="#ffd24d"/><path d="M1 14h10v1h-10z" fill="#ffd24d"/><path d="M1 15h2v1h-2z" fill="#062f2d"/><path d="M9 15h2v1h-2z" fill="#062f2d"/></svg></a>
+</main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),LS='juegos-musica-idioma';
+const pon=l=>{const en=l==='en';document.documentElement.lang=l;document.title=en?'Music games':'Juegos musicales';
+  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=en?e.dataset.en:e.dataset.es});
+  /* Cada juego lee el idioma al abrirse: #idioma-es o #idioma-en. Sin href, el juego aún no está publicado. */
+  document.querySelectorAll('.g[href]').forEach(a=>a.href=a.href.replace(/#.*/,'#idioma-'+l));
+  for(const i of['es','en'])$(i).setAttribute('aria-pressed',i===l)};
+let l=/^en/i.test(navigator.language||'')?'en':'es';try{const g=localStorage.getItem(LS);if(g==='es'||g==='en')l=g}catch(e){}
+/* Al volver de un juego, su enlace trae el idioma: #idioma-es o #idioma-en */
+{const h=/^#idioma-(es|en)$/.exec(location.hash);if(h){l=h[1];try{localStorage.setItem(LS,l)}catch(e){}}}
+for(const i of['es','en'])$(i).onclick=()=>{try{localStorage.setItem(LS,i)}catch(e){}if(location.hash)location.hash='idioma-'+i;pon(i)};
+pon(l);
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hoy tocas tú</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fuentes/09818991.css">
+<style>
+:root{color-scheme:dark;--azul:#2742c9;--hondo:#1b2f9e;--ink:#101a4d;--ama:#ffd24d;--rosa:#ffb3cf;--tit:Shrikhand,"Cooper Black",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--azul);color:#fff;font:400 16px/1.42 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.juego{overflow:hidden}
+[hidden]{display:none!important}
+.w{max-width:1120px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1}
+button{font:500 17px/1.15 Rubik,system-ui,sans-serif;min-height:48px;padding:10px 18px;border:0;border-radius:14px;cursor:pointer;touch-action:manipulation;color:#fff;background:var(--ink)}
+button.main{background:var(--ama);color:var(--ink);font-size:20px;font-weight:700;min-height:58px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ini{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:#fff;font-weight:500;text-underline-offset:4px}.ini::before{content:"";width:9px;height:9px;margin-left:3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:4px 16px}
+h1{font-size:clamp(38px,13vw,84px);line-height:.88}
+#lado p{white-space:nowrap}
+#lado{flex:none;display:grid;justify-items:end;gap:8px;text-align:right;line-height:1.25}
+#lang{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;padding:0 10px;border:0;border-radius:14px;background:var(--ink);color:#fff;cursor:pointer}
+#lang option{color:var(--ink);background:#fff}
+#hoy{background:var(--ink)}
+#hoy img{display:block;width:100%;height:clamp(240px,74vw,460px);object-fit:cover;object-position:50% 38%}
+#hoy .in{display:grid;gap:16px;padding-block:18px 24px}
+#hoy h2{font-size:clamp(36px,10.500vw,62px);margin-bottom:10px;text-wrap:balance}
+#hinfo b,.d b{color:var(--rosa);font-weight:500}
+#dia{padding-block:22px 24px}
+#cuenta{font:400 27px/1.1 var(--tit)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#copiar{flex:none}
+#teclas{position:relative;display:flex;height:clamp(130px,36vw,190px);background:var(--ink);border-radius:16px;padding:10px 6px 8px}
+#teclas button{position:relative;min-height:0;padding:0 0 9px;display:flex;align-items:flex-end;justify-content:center;font-size:14px;font-weight:700;line-height:1;transition:transform .08s}
+#teclas button:active{transform:translateY(3px)}
+#teclas .b{flex:1;margin:0 1.500px;border-radius:0 0 10px 10px;background:linear-gradient(#e2e0f2,#fff 30%);color:#4a4f80;box-shadow:inset 0 -6px 0 #c5c2de}
+#teclas .n{position:absolute;z-index:1;top:10px;width:9%;height:58%;border-radius:0 0 7px 7px;background:linear-gradient(90deg,#4b4690,#221d58 30%,#17123f);box-shadow:0 3px 0 #0a0730;font-size:0;transform:translateX(-50%)}
+#teclas .si.b{background:linear-gradient(#ffbf2e,var(--ama) 30%);color:var(--ink);box-shadow:inset 0 -6px 0 #d99a1c}
+#teclas .si.n{background:linear-gradient(90deg,#ffe08a,#ffc22e 40%,#e09c14);box-shadow:0 3px 0 #8a5a08}
+#teclas .va.b{background:linear-gradient(#ff9cc0,var(--rosa) 30%);color:var(--ink);box-shadow:inset 0 -6px 0 #e07fa5}
+#teclas .va.n{background:linear-gradient(90deg,#ffd3e3,#ff9cc0 40%,#e07fa5)}
+#ley{margin-top:10px;font-size:15px}
+#lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding-block:26px 36px}
+#z{background:var(--hondo)}
+.j{display:block;align-self:start;padding:0;background:none;color:#fff;text-align:left;border-radius:18px;font-weight:400;line-height:1.35}
+.j span{display:block}
+.j .f{position:relative;border-radius:18px;overflow:hidden;background:var(--ink);aspect-ratio:1}
+.j img{width:100%;height:100%;object-fit:cover;display:block}
+.j .m{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);border-radius:10px;padding:6px 10px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;line-height:1.15}
+.j .m.si{background:var(--ama);color:var(--ink);font-weight:700}
+.j .t{font:400 23px/1.05 var(--tit);margin:11px 0 5px;text-wrap:balance}
+.j .d{font-size:15px;color:#e3e7ff}
+footer{background:var(--ink);padding-block:22px 30px;font-size:15px}
+footer p{max-width:62ch}footer p+p{margin-top:8px}
+#txt{display:block;width:100%;height:150px;margin-top:12px;font:16px/1.4 Rubik,sans-serif;border:0;border-radius:10px;padding:10px;color:var(--ink);background:#fff}
+#marco{position:fixed;inset:0;z-index:5;background:var(--azul)}
+#marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#carga{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;padding:20px;text-align:center}
+#carga h2{font-size:clamp(40px,12vw,68px);text-wrap:balance}
+@media(min-width:680px){#lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}#hoy{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}#hoy img{height:430px}#hoy .w{margin:0;padding-inline:32px;max-width:520px}.j .t{font-size:26px}#teclas button{font-size:16px}}
+@media(min-width:980px){#lista{grid-template-columns:repeat(4,minmax(0,1fr))}#hoy{grid-template-columns:1.15fr 1fr}#hoy img{height:520px}}
+@media(prefers-reduced-motion:reduce){#teclas button{transition:none}}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2742c9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Musicales">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="icon" href="../icono-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>html{background:#2742c9}a,button{-webkit-touch-callout:none}a,button,h1,h2,h3{-webkit-user-select:none;user-select:none}</style>
+</head>
+<body>
+<div id="portada">
+  <div class="w"><a class="ini" href="../index.html" data-t="ini"></a></div>
+  <header class="w"><h1 id="tit">Hoy<br>tocas tú</h1><div id="lado"><select id="lang" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option></select><p id="fecha"></p></div></header>
+  <section id="hoy" data-l="sig"><img id="himg" alt=""><div class="w"><div class="in"><div><h2 id="hname"></h2><p id="hinfo"></p></div><button class="main" id="jugar"></button></div></div></section>
+  <section id="dia" data-l="dia"><div class="w"><div class="fila"><div><p id="cuenta"></p><p id="racha"></p></div><button id="copiar"></button></div><div id="teclas" role="group" data-l="teclas"></div><p id="ley" data-t="ley"></p><textarea id="txt" readonly hidden data-l="txt"></textarea></div></section>
+  <div id="z"><main class="w" id="lista"></main></div>
+  <footer><div class="w"><p data-t="pie1"></p><p data-t="pie2"></p></div></footer>
+</div>
+<div id="marco" hidden><div id="carga"><h2></h2><button id="salir" data-t="todos"></button></div></div>
+<script src="idioma.js"></script>
+<script src="retos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* Textos de la portada en los dos idiomas; T es el que está en uso */
+const TX={
+es:{titulo:'Hoy tocas tú',cab:'Hoy<br>tocas tú',idioma:'Idioma',sig:'Siguiente reto',dia:'Tu día',teclas:'Un teclado con una tecla por reto',txt:'Texto para compartir',copiar:'Copiar mi día',copiado:'Copiado',todos:'Todos los retos',
+ ini:'Juegos musicales',ley:'Doce retos, doce notas. Cada reto que haces enciende su tecla; completa la octava.',pie1:'Cada día, doce retos nuevos, iguales para todos. Juegos gratuitos, sin premios.',pie2:'La música se genera en la página: temas originales y melodías de dominio público. Los resultados se guardan solo en este dispositivo.',
+ doce:'¡Octava completa!',manana:t=>'Mañana hay doce retos nuevos. Faltan '+t+'.',otro:'Tocar el siguiente reto',primero:'Tocar el primer reto',libre:'Seguir ensayando',
+ hechos:n=>n+' de 12 retos hechos',racha:n=>'Racha: '+pl(n,'día','días'),sinracha:'Con un reto al día empieza tu racha',jugar:'Por tocar',total:n=>n+' de 12',reto:'¿Me superas?',notas:['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si']},
+en:{titulo:'You’re On Today',cab:'You’re<br>On Today',idioma:'Language',sig:'Next challenge',dia:'Your day',teclas:'A keyboard with one key per challenge',txt:'Text to share',copiar:'Copy my day',copiado:'Copied',todos:'All challenges',
+ ini:'Music games',ley:'Twelve challenges, twelve notes. Each one you finish lights up its key; complete the octave.',pie1:'Twelve new challenges every day, the same for everyone. Free games, no prizes.',pie2:'All music is generated on the page: original pieces and public domain tunes. Results are saved only in this device.',
+ doce:'Full octave!',manana:t=>'Twelve new challenges tomorrow, in '+t+'.',otro:'Play the next challenge',primero:'Play the first challenge',libre:'Keep rehearsing',
+ hechos:n=>n+' of 12 challenges done',racha:n=>'Streak: '+pl(n,'day','days'),sinracha:'One challenge a day starts your streak',jugar:'To play',total:n=>n+' of 12',reto:'Can you beat me?',notas:['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B']}};
+let T=TX.es,E,abierto=null;
+function estado(){const hoy=iso(ago(0)),dias=new Set();
+  const js=RETOS.map(r=>{const d=leer(r.id).days;for(const k in d)dias.add(k);return{r,hecho:hoy in d?r.fin(Number(d[hoy])||0):''}});
+  let i=dias.has(hoy)?0:1,k=0;while(dias.has(iso(ago(i)))){k++;i++}
+  return{js,racha:k,hechos:js.filter(j=>j.hecho).length}}
+/* El primero cambia cada día; después, el siguiente sin hacer */
+const orden=(js,desde)=>{for(let i=0;i<12;i++){const j=js[(desde+i)%12];if(!j.hecho)return j}return null};
+const primero=()=>numDia(ago(0))*5%12;
+const rotulo=(el,r,h)=>{const b=document.createElement('b');b.textContent=genero(r);el.replaceChildren(b,'. '+reto(r,h))};
+const NEG=[1,3,6,8,10],TRAS={1:1,3:2,6:4,8:5,10:6};
+function pinta(){
+  T=TX[EN?'en':'es'];document.documentElement.lang=$('lang').value=EN?'en':'es';document.title=T.titulo;$('tit').innerHTML=T.cab;$('lang').setAttribute('aria-label',T.idioma);
+  document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',T[e.dataset.l]));document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+  document.querySelectorAll('.ini').forEach(a=>a.href=a.href.replace(/#.*|$/,'#idioma-'+(EN?'en':'es')));
+  E=estado();const loc=EN?'en-GB':'es-ES',h=ago(0),sig=orden(E.js,primero()),x=(sig||E.js[primero()]).r;
+  $('fecha').replaceChildren(h.toLocaleDateString(loc,{weekday:'long'}).replace(/^./,c=>c.toUpperCase()),document.createElement('br'),h.toLocaleDateString(loc,{day:'numeric',month:'long'}));
+  const s='img/'+x.id+'.webp';if(!$('himg').src.endsWith(s))$('himg').src=s;$('hname').textContent=sig?nombre(x):T.doce;
+  const f=new Date();f.setHours(24,0,0,0);const m=Math.ceil((f-Date.now())/6e4);
+  if(sig)rotulo($('hinfo'),x,h);else $('hinfo').textContent=T.manana(m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min');
+  $('jugar').textContent=sig?(E.hechos?T.otro:T.primero):T.libre;$('jugar').onclick=()=>ir(x.id);
+  $('cuenta').textContent=T.hechos(E.hechos);$('racha').textContent=E.racha?T.racha(E.racha):T.sinracha;
+  $('copiar').textContent=T.copiar;$('copiar').hidden=!E.hechos;
+  E.js.forEach((j,i)=>{const k=$('tecla-'+j.r.id);k.className=(NEG.includes(i)?'n':'b')+(j.hecho?' si':j===sig?' va':'');k.textContent=T.notas[i];k.setAttribute('aria-label',nombre(j.r)+': '+(j.hecho||T.jugar));k.title=nombre(j.r);
+    const b=$('lista').children[i],q=b.querySelector('.m');b.querySelector('.t').textContent=nombre(j.r);q.textContent=j.hecho||T.jugar;q.className='m'+(j.hecho?' si':'');rotulo(b.querySelector('.d'),j.r,h)});
+}
+$('teclas').innerHTML=RETOS.map((r,i)=>'<button id="tecla-'+r.id+'"'+(NEG.includes(i)?' style="left:calc(6px + (100% - 12px)*'+(TRAS[i]/7).toFixed(4)+')"':'')+'></button>').join('');
+$('lista').innerHTML=RETOS.map(r=>'<button class="j" id="j-'+r.id+'"><span class="f"><img src="img/'+r.id+'.webp" alt="" loading="lazy" width="720" height="720"><span class="m"></span></span><span class="t"></span><span class="d"></span></button>').join('');
+RETOS.forEach(r=>{for(const p of['tecla-','j-'])$(p+r.id).onclick=()=>ir(r.id)});
+/* Cada juego se abre a pantalla completa dentro de esta página; el enlace termina en #nombre-del-juego */
+const ir=id=>{if(location.hash.slice(1)===id)ruta();else location.hash=id};
+let vuelta=0;
+function ruta(){
+  const i=/^#idioma-(es|en)$/.exec(location.hash);if(i)idioma(i[1]==='en');
+  const r=RETOS.find(x=>x.id===location.hash.slice(1));if(r&&abierto===r.id)return;
+  const viejo=$('marco').querySelector('iframe');if(viejo)viejo.remove();
+  if(!abierto&&r)vuelta=scrollY;
+  const venia=!!abierto;abierto=r?r.id:null;$('marco').hidden=!r;$('portada').hidden=!!r;document.body.classList.toggle('juego',!!r);
+  if(!r){pinta();if(venia)scrollTo(0,vuelta);return}
+  $('carga').firstElementChild.textContent=nombre(r);$('salir').textContent=T.todos;
+  const f=document.createElement('iframe');f.title=nombre(r);f.allow='clipboard-write; fullscreen; autoplay';f.style.opacity=0;
+  f.onload=()=>{f.style.opacity=1;f.focus()};f.src='juegos/'+r.id+'.html#idioma-'+(EN?'en':'es');$('marco').append(f);
+}
+const portada=()=>{location.hash='portada'};
+$('salir').onclick=portada;
+addEventListener('hashchange',ruta);
+addEventListener('message',e=>{const f=$('marco').querySelector('iframe');if(!f||e.source!==f.contentWindow||!e.data)return;const m=e.data.serie;
+  if(m!=='portada'&&m!=='siguiente'&&m!=='fin')return;
+  if(m==='portada')return portada();
+  const s=estado(),i=RETOS.findIndex(r=>r.id===abierto),n=s.js[i].hecho?orden(s.js,(i+1)%12):null;
+  if(m==='siguiente')n?ir(n.r.id):portada();else f.contentWindow.postMessage({siguiente:n?nombre(n.r):''},'*')});
+$('copiar').onclick=async()=>{const h=ago(0),t=T.titulo+' · '+h.getDate()+'/'+(h.getMonth()+1)+' · '+T.total(E.hechos)+'\n'+E.js.filter(j=>j.hecho).map(j=>j.r.e+' '+nombre(j.r)+': '+j.hecho).join('\n')+(E.racha>1?'\n'+T.racha(E.racha):'')+'\n'+T.reto;
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent=T.copiado;setTimeout(()=>$('copiar').textContent=T.copiar,2500)}catch(e){$('txt').hidden=false;$('txt').value=t;$('txt').focus();$('txt').select()}};
+function idioma(en){EN=en;try{localStorage.setItem('tocas-idioma',EN?'en':'es')}catch(x){}$('txt').hidden=true}
+$('lang').onchange=e=>{idioma(e.target.value==='en');pinta()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!abierto)pinta()});
+setInterval(()=>{if(!abierto&&!document.hidden)pinta()},6e4);
+pinta();ruta();
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>
