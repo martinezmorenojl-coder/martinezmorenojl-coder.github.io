@@ -36,10 +36,20 @@ def pagina(s, portada):
     return s
 
 
+def cuenta(portada, nuevas):
+    """El número de cada tarjeta, sin las listas que el juego oculta por no estar contrastadas."""
+    def cambia(m):
+        x = re.search(r'/\*OCULTAS\*/.*?new Set\("([^"]*)"', nuevas[pathlib.Path(m[2]) / 'index.html'], re.S)
+        return f",c:{int(m[1]) - len(set(x[1].split())) if x else m[1]},u:'./{m[2]}/'"
+    return re.sub(r",c:(\d+),u:'\./([^/']+)/'", cambia, portada)
+
+
 def main():
     docs, dest = pathlib.Path(sys.argv[1]) / 'docs', AQUI / 'pleno-al-diez'
     paginas = [docs / 'index.html', *sorted(docs.glob('*/index.html'))]
     nuevas = {p.relative_to(docs): pagina(p.read_bytes().decode(), p.parent == docs) for p in paginas}
+    inicio = pathlib.Path('index.html')
+    nuevas[inicio] = cuenta(nuevas[inicio], nuevas)
     nuevas[pathlib.Path('sonido.js')] = aparte((docs / 'sonido.js').read_bytes().decode())
     for ruta, s in nuevas.items():
         if 'diez-de-diez' in s or 'inicio' in s and ruta.name == 'index.html' and len(ruta.parts) == 1:
