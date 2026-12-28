@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bola extra: pinball de deporte gratis</title>
+<meta name="description" content="Cuatro mesas de pinball en 3D para el móvil y el ordenador: fútbol, baloncesto, boxeo y motor. Bola de acero, rampas, multibola y récords. Gratis, en español e inglés.">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juegos del día">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Bola extra: pinball de deporte gratis">
+<meta property="og:description" content="Cuatro mesas de pinball en 3D para el móvil y el ordenador: fútbol, baloncesto, boxeo y motor. Bola de acero, rampas, multibola y récords. Gratis, en español e inglés.">
+<link rel="canonical" href="https://martinezmorenojl-coder.github.io/bola-extra/">
+<meta property="og:url" content="https://martinezmorenojl-coder.github.io/bola-extra/">
+<meta property="og:image" content="https://martinezmorenojl-coder.github.io/compartir/bola-extra.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bola extra: cuatro mesas de pinball de deporte">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bowlby+One&family=Bungee&family=Racing+Sans+One&family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--at:env(safe-area-inset-top,0px);--ab:env(safe-area-inset-bottom,0px);--c:#0f6b34;--w:#f6f3ec}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#141318;color:var(--w);font:400 16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+#menu{min-height:100%;max-width:1240px;margin:auto;padding:max(18px,var(--at)) max(16px,env(safe-area-inset-right,0px)) max(24px,var(--ab)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 16px}
+#volver{flex-basis:100%;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-underline-offset:4px}#volver::before{content:"";border:6px solid transparent;border-right-color:currentColor;border-left:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+#ops{display:flex;gap:6px}#ops button,.bar button{min-width:48px;height:46px;padding:0 13px;border-radius:12px;background:#2a2830;font-weight:500;display:grid;place-items:center}#ops [aria-pressed=true]:not(.son){background:var(--w);color:#141318}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.son .off,.son.no .on{display:none}.son.no .off{display:block}
+#mesas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mesa{position:relative;padding:0;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--c),#000 18%);text-align:left;display:flex;flex-direction:column}
+.mesa img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.mesa span{padding:13px 14px 15px;display:grid;gap:2px;flex:1;align-content:start}.mesa b{font-size:clamp(18px,2.2vw,24px);line-height:1.1;font-weight:700}.mesa i,.mesa em{font-style:normal;font-size:15px}.mesa em{font-variant-numeric:tabular-nums}
+@media(hover:hover){.mesa:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+@media(min-width:820px){#menu{justify-content:center;gap:28px}#mesas{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+/* Partida */
+#juego{position:fixed;inset:0;background:#08080b;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.bar{position:absolute;top:calc(var(--at) + 4px);right:max(8px,env(safe-area-inset-right,0px));display:flex;gap:6px}.bar button{height:44px;background:rgba(20,19,24,.72)}
+#b-lanza,#b-empuja{position:absolute;bottom:calc(var(--ab) + 14px);border-radius:16px;touch-action:none;font-weight:700}
+#b-lanza{--f:0;right:max(12px,env(safe-area-inset-right,0px));width:128px;height:60px;background:#ffd21f;color:#17120a;font-size:18px;overflow:hidden}#b-lanza::before{content:"";position:absolute;inset:0;background:#ff6a3c;transform:scaleX(var(--f));transform-origin:0 50%}#b-lanza:not(.on)::before{display:none}#b-lanza span{position:relative}
+#b-empuja{left:50%;transform:translateX(-50%);height:48px;padding:0 16px;background:rgba(42,40,48,.85);font-weight:500}
+@media(max-width:379px){#b-empuja{left:12px;transform:none}}
+@media(pointer:fine) and (min-width:700px){#b-lanza,#b-empuja{display:none}}
+#lado{position:absolute;left:0;top:0;bottom:0;width:330px;padding:28px 22px 24px 28px;display:flex;flex-direction:column;gap:18px;justify-content:center;pointer-events:none}
+#lado h2{font-size:30px;line-height:1.05;font-weight:900}#p-o{display:grid;gap:14px}#p-o li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}#p-o b{font-variant-numeric:tabular-nums}#p-o i{grid-column:span 2;height:7px;border-radius:4px;background:#35333c;overflow:hidden}#p-o u{display:block;height:100%;width:0;background:#ffd21f;border-radius:4px}#p-o .ya u{background:#4be08a}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;font-size:15px}dt{justify-self:start;padding:3px 9px;border-radius:7px;background:#35333c;font-weight:700}
+#capa{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(6,6,9,.5);overflow:auto}
+#carta{width:100%;max-width:410px;padding:24px;border-radius:22px;background:#201e26;display:grid;gap:16px}#carta h2{font-size:32px;line-height:1.05;font-weight:900;text-wrap:balance}
+#carta .obj{display:grid;gap:9px}#carta .obj li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}#carta .obj b{display:grid;place-items:center;height:32px;border-radius:9px;background:var(--c);font-variant-numeric:tabular-nums}
+.tac{display:grid;gap:7px;font-size:15px}#carta div{display:grid;gap:8px}.go,.se{min-height:54px;border-radius:15px;font-size:18px;font-weight:700}.go{background:#ffd21f;color:#17120a}.se{min-height:48px;background:#35333c;font-weight:500;font-size:16px}
+.pts{font-size:46px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.carga{text-align:center;font-size:18px}
+@media(max-height:560px){#carta{padding:16px;gap:10px}}
+#vivo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div id="menu">
+<header><a id="volver" href="../">Juegos del día</a>
+<div><h1 id="titulo">Bola extra</h1><p id="sub">Cuatro mesas de pinball de deporte</p></div>
+<div id="ops"><button id="es" lang="es" aria-pressed="true">Español</button><button id="en" lang="en" aria-pressed="false">English</button><button class="son" id="son1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></header>
+<main id="mesas"></main>
+</div>
+<div id="juego" hidden>
+<canvas id="cv"></canvas>
+<aside id="lado"><h2 id="p-t"></h2><ul id="p-o"></ul><p id="p-x"></p><dl id="p-k"></dl></aside>
+<div id="botones" hidden>
+<div class="bar"><button class="son" id="son2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="b-pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></div>
+<button id="b-empuja">Empujar</button><button id="b-lanza" hidden><span>Lanzar</span></button>
+</div>
+<div id="capa" hidden><div id="carta"></div></div>
+<div id="vivo" aria-live="polite"></div>
+</div>
+<script src="three.min.js"></script>
+<script src="fisica.js"></script><script src="mesas.js"></script><script src="piezas.js"></script><script src="juego.js"></script>
+<script src="arte.js"></script><script src="escena.js"></script><script src="puntos.js"></script><script src="sonido.js"></script><script src="app.js"></script>
+</body>
+</html>
