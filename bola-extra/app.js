@@ -2,14 +2,14 @@
 {
 const $=i=>document.getElementById(i),lee=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const TX={
-es:{titulo:'Bola extra',sub:'Cuatro mesas de pinball de deporte',volver:'Juegos del día',record:'Récord',sin:'Sin récord todavía',jugar:'Jugar',cargando:'Encendiendo la máquina…',obj:'Objetivos',objx:'Completa los cuatro y salen tres bolas a la vez.',pausa:'Pausa',seguir:'Seguir',otra:'Otra partida',salir:'Elegir mesa',fin:'Fin de la partida',nuevo:'¡Récord nuevo!',lanza:'Lanzar',empuja:'Empujar',
+es:{titulo:'Bola extra',sub:'Ocho mesas de pinball de deporte',volver:'Juegos del día',record:'Récord',sin:'Sin récord todavía',jugar:'Jugar',cargando:'Encendiendo la máquina…',obj:'Objetivos',objx:'Completa los cuatro y salen tres bolas a la vez.',pausa:'Pausa',seguir:'Seguir',otra:'Otra partida',salir:'Elegir mesa',fin:'Fin de la partida',nuevo:'¡Récord nuevo!',lanza:'Lanzar',empuja:'Empujar',
   tac:[['Toca a la izquierda o a la derecha','para mover cada pala.'],['Mantén «Lanzar» y suelta','para sacar la bola con más o menos fuerza.'],['«Empujar» mueve la máquina.','Si abusas, es falta.']],
   tec:[['← →','Palas (también Z y M)'],['Espacio','Mantén y suelta para sacar'],['↑','Empujar la máquina'],['P','Pausa']],d:{lanza:'LANZA',bola:'BOLA',fin:'FIN',prima:'PRIMA'},sonido:'Sonido',idioma:'Idioma',error:'Este navegador no puede mostrar gráficos en 3D. Prueba con otro o actualízalo.'},
-en:{titulo:'Extra Ball',sub:'Four sports pinball tables',volver:'Games of the day',record:'Best',sin:'No best score yet',jugar:'Play',cargando:'Powering up the machine…',obj:'Objectives',objx:'Complete all four to get three balls at once.',pausa:'Paused',seguir:'Resume',otra:'Play again',salir:'Choose a table',fin:'Game over',nuevo:'New best score!',lanza:'Launch',empuja:'Nudge',
+en:{titulo:'Extra Ball',sub:'Eight sports pinball tables',volver:'Games of the day',record:'Best',sin:'No best score yet',jugar:'Play',cargando:'Powering up the machine…',obj:'Objectives',objx:'Complete all four to get three balls at once.',pausa:'Paused',seguir:'Resume',otra:'Play again',salir:'Choose a table',fin:'Game over',nuevo:'New best score!',lanza:'Launch',empuja:'Nudge',
   tac:[['Tap left or right','to move each flipper.'],['Hold “Launch” and let go','to shoot the ball harder or softer.'],['“Nudge” shoves the machine.','Overdo it and it tilts.']],
   tec:[['← →','Flippers (Z and M too)'],['Space','Hold and release to launch'],['↑','Nudge the machine'],['P','Pause']],d:{lanza:'LAUNCH',bola:'BALL',fin:'GAME OVER',prima:'BONUS'},sonido:'Sound',idioma:'Language',error:'This browser can’t show 3D graphics. Try another one or update it.'}};
 const IDS=Object.keys(MESAS);
-const h=/^#(idioma|futbol|baloncesto|boxeo|motor)-(en|es)$/.exec(location.hash);
+const h=/^#(idioma|futbol|baloncesto|boxeo|motor|tenis|ciclismo|golf|americano)-(en|es)$/.exec(location.hash);
 let l=h?.[2]||lee('serie-idioma','');if(l!=='en'&&l!=='es')l=/^en/i.test(navigator.language||'')?'en':'es';
 let esc=null,J=null,id=null,pausa=true,pant=null,ant=0,carga=0,cargando=false,lentos=0,cuadros=0,vista='menu';
 const tactil=matchMedia('(pointer:coarse)').matches;

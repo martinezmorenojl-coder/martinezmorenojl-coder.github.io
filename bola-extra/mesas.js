@@ -1,4 +1,4 @@
-/* ---------- Las cuatro mesas ----------
+/* ---------- Las ocho mesas ----------
    Cada mesa pone sus piezas con el constructor K; la física y el dibujo salen de la misma lista. */
 const mx=x=>20.55-x;
 
@@ -124,5 +124,99 @@ motor:{
     return{hoyo(b){J.logro('boxes');J.luego(1,()=>K.sube(v));J.expulsa(b,1.6,6,-30)},
       toca(o){if(o.id==='valla'){J.punto(3000);if(v.every(s=>!s.on))J.lema('BOXES ABIERTOS','PIT LANE OPEN')}else if(o.id==='curva')J.punto(1500)},
       rampa(){J.logro('vuelta')},bumper(){J.logro('goma',1)},gira(p,vel){J.punto(400);if(vel>18&&M.t>ult+2){ult=M.t;J.logro('rebufo')}}}}
+},
+tenis:{
+  color:'#14509c',acento:'#d3ea2f',luz:'#f0f7ff',sala:['#14509c','#1f7a4d'],
+  tx:{es:{n:'Bola de partido',d:'Tenis',meta:'Tie-break',jug:'¡Ace!'},en:{n:'Match Point',d:'Tennis',meta:'Tie-break',jug:'Ace!'}},
+  metas:[
+    {id:'ace',n:6,p:25000,es:'Puntos directos al fondo',en:'Aces past the rival',s:['ACE','ACE'],luz:[10.275,24.2]},
+    {id:'globo',n:3,p:45000,es:'Globo por encima de la red',en:'Lob over the net',s:['GLOBO','LOB'],luz:[5.6,18.9]},
+    {id:'ojo',n:2,p:35000,es:'Pide el ojo de halcón',en:'Challenge the call',s:['REVISIÓN','REVIEW'],luz:[15.9,20.4]},
+    {id:'saque',n:50,p:1200,es:'Giros del molinete de saque',en:'Serve spins',s:['SAQUE','SERVE'],luz:[19.3,23]}],
+  crea(M,K,J){
+    orbita(K,[[2.05,22.2],[2.05,31],[3.1,34.4],[5.4,36.8],[7.2,36.8]],[[18.5,24.4],[18.5,31],[17.4,34.4],[15.2,36.8],[13.35,36.8]]);
+    K.metal([[7.2,36.8],[10.275,37.7],[13.35,36.8]],1);
+    K.red(3.4,26.7,7.4,25.5);K.red(17.1,26.7,13.1,25.5);
+    const riv=M.seg(9.6,31,10.95,31,{r:.35,e:.6,kick:36,min:4,id:'resto',vmin:1,movil:true,mat:'nada'});K.tenista(riv);
+    M.alPaso=()=>{const v=1.25,x=10.275+Math.sin(M.t*v)*2.1;riv.vx=Math.cos(M.t*v)*2.1*v;riv.ax=x-.6;riv.bx=x+.6};
+    const f=[8.2,10.275,12.35].map((x,i)=>K.abate(x,35.4,0,-1,1.6,'ace',i));
+    K.rampa({id:'globo',p:[[5.6,20.2,0],[5.6,22.4,.7],[5.6,24.3,1.9],[5.65,25.6,3],[5.9,27.2,4],[6.3,28.9,4.1],[6.7,30.3,2.8],[6.95,31.2,.6]],hilo:99,aire:6.2,meta:8.5,fin:9});
+    K.bumper(15.1,31.3,0);K.bumper(16.8,28.6,1);K.bumper(4.3,31.4,2);
+    K.hoyo('ojo',15.9,23.2);K.metal([[14.8,24.5],[15.9,24.85],[17,24.5]],.8);
+    K.molinete(18.6,27.4,20.45,27.4,'saque');K.carril(1.05,25.5,'izq',0);
+    [22.9,24.4].forEach(y=>K.diana(2.2,y,1,0,1.1,'linea'));
+    return{hoyo(b){J.logro('ojo');J.lema(...J.azar([['BOLA DENTRO','BALL IN','+20.000'],['LÍNEA','ON THE LINE','+20.000']]));J.punto(20000);J.expulsa(b,1.4,-12,-30)},
+      toca(o){if(o.id==='ace'){J.logro('ace');if(f.every(s=>!s.on))J.luego(1.2,()=>K.sube(f))}else if(o.id==='resto'){J.punto(3000);J.lema('RESTO','RETURN')}else if(o.id==='linea')J.punto(1500)},
+      rampa(){J.logro('globo')},gira(){J.logro('saque',1)}}}
+},
+ciclismo:{
+  color:'#a81c63',acento:'#ffd21f',luz:'#fff3dc',sala:['#a81c63','#2467a8'],
+  tx:{es:{n:'Etapa reina',d:'Ciclismo',meta:'Último kilómetro',jug:'¡Cima!'},en:{n:'Queen Stage',d:'Cycling',meta:'Final kilometre',jug:'Summit!'}},
+  metas:[
+    {id:'puerto',n:4,p:45000,es:'Sube el puerto por la rampa',en:'Climb the pass up the ramp',s:['PUERTO','CLIMB'],luz:[14.4,20.2]},
+    {id:'sprint',n:2,p:35000,es:'Gana el sprint: tumba las tres',en:'Win the sprint: drop all three',s:['SPRINT','SPRINT'],luz:[4.7,24]},
+    {id:'avit',n:2,p:35000,es:'Para en el avituallamiento',en:'Stop at the feed zone',s:['BIDÓN','BOTTLE'],luz:[17.3,24.4]},
+    {id:'peloton',n:20,p:1500,es:'Rueda con el pelotón',en:'Ride with the bunch',s:['PELOTÓN','BUNCH'],luz:[10.8,25.6]}],
+  crea(M,K,J){
+    orbita(K,[[2.05,20.9],[2.05,31],[2.7,33.6]],[[18.5,25.6],[18.5,31],[17.85,33.6]]);
+    K.puerta(3.1,38.3,5.2,36.1,[.72,.7]);
+    const mo=M.poste(7,31.4,2.45,{id:'monte',e:.4,mat:'nada'});K.monte(7,31.4,()=>J.hechas.has('puerto')?4:J.m.puerto);
+    K.rampa({id:'puerto',p:[[14.4,21.8,0],[14.9,25.2,1.1],[15.3,29,2.6],[15,33.4,3.5],[12,37.2,4],[7.5,38,4.1],[3.5,35.4,4],[2.7,30.8,3.85],[4.6,27,3.65],[9.3,25.3,3.4],[14,24.3,3.1],[17.6,22,2.6],[18.5,18.8,2],[mx(2.58),15.2,1.2]],hilo:12});
+    K.bumper(12,29.6,0);K.bumper(12.9,33.7,1);K.bumper(9.7,36,2);
+    const f=[21.9,23.6,25.3].map((y,i)=>K.abate(2.35,y,1,0,1.5,'sprint',i));
+    K.hoyo('avit',17.4,28);K.metal([[16.6,29.5],[17.4,29.8],[18.4,29.5]],.8);
+    K.molinete(.12,27.4,1.95,27.4,'rueda');K.carril(19.5,27.5,'der',0);
+    return{hoyo(b){J.logro('avit');J.expulsa(b,1.4,-3,-32)},
+      toca(o){if(o.id==='sprint'){J.punto(4000);if(f.every(s=>!s.on)){J.logro('sprint');J.luego(1.2,()=>K.sube(f))}}else if(o.id==='monte')J.punto(1000)},
+      rampa(){J.logro('puerto')},bumper(){J.logro('peloton',1)},gira(){J.punto(600)}}}
+},
+golf:{
+  color:'#0b6e78',acento:'#ffe14a',luz:'#fffbe6',sala:['#0b6e78','#4c8f2a'],
+  tx:{es:{n:'Hoyo en uno',d:'Golf',meta:'Hoyo dieciocho',jug:'¡Dentro!'},en:{n:'Hole in One',d:'Golf',meta:'Eighteenth hole',jug:'It’s in!'}},
+  metas:[
+    {id:'hoyo',n:3,p:75000,es:'Pasa el molino y emboca',en:'Beat the windmill and hole out',s:['HOYO','HOLED'],luz:[10.275,24.3]},
+    {id:'drive',n:3,p:40000,es:'Golpe largo por la rampa',en:'Long drive up the ramp',s:['DRIVE','DRIVE'],luz:[5.6,19.9]},
+    {id:'birdie',n:2,p:35000,es:'Tumba las tres del birdie',en:'Drop all three for birdie',s:['BIRDIE','BIRDIE'],luz:[15.8,24.6]},
+    {id:'arena',n:20,p:1500,es:'Sal del búnker',en:'Blast out of the bunker',s:['BÚNKER','BUNKER'],luz:[14.6,20.4]}],
+  crea(M,K,J){
+    orbita(K,[[2.05,20.9],[2.05,31],[2.7,33.6]],[[18.5,23.6],[18.5,31],[17.85,33.6]]);
+    K.puerta(16.9,38.6,14.8,36.2,[.72,-.7]);
+    /* Molino: el aspa de abajo cierra el paso a ratos */
+    M.linea([[8.75,26.9],[8.75,28.9]],{r:.22,mat:'nada'});M.linea([[11.8,26.9],[11.8,28.9]],{r:.22,mat:'nada'});
+    const aspa=M.seg(9.1,26.6,11.45,26.6,{r:.12,e:.5,id:'aspa',movil:true,mat:'nada'}),mol={a:0};K.molino(10.275,27.9,mol);
+    M.alPaso=dt=>{mol.a+=dt*1.15;const d=Math.cos(mol.a*4)>.45;if(d!==aspa.on&&(!d||!M.bolas.some(b=>Math.abs(b.y-26.6)<1.1&&b.x>8&&b.x<12.6)))aspa.on=d};
+    K.hoyo('hoyo',10.275,32.4);K.bandera(10.275,32.4);K.metal([[8.6,33.4],[9.3,34],[10.275,34.25],[11.25,34],[11.95,33.4]],.8);
+    K.rampa({id:'drive',p:[[5.6,21.6,0],[5.4,25.2,1.1],[5.3,29.2,2.5],[5,33,3.4],[4,35.3,3.6],[2.5,35.2,3.6],[1.5,32.6,3.3],[1.1,28,2.8],[1.3,21,2],[2.58,15.2,1.2]],hilo:11});
+    K.bumper(14.4,32.6,0);K.bumper(16.8,30.9,1);K.bumper(14.3,28.7,2);
+    const f=[24.6,26.3,28].map((y,i)=>K.abate(18.22,y,-1,0,1.5,'birdie',i));
+    K.molinete(18.6,29.6,20.45,29.6,'viento');K.carril(1.05,24.5,'izq',0);K.diana(8.75,26.35,0,-1,.9,'torre');K.diana(11.8,26.35,0,-1,.9,'torre');
+    return{hoyo(b){J.logro('hoyo');J.expulsa(b,1.5,J.azar([-20,20]),-20)},
+      toca(o){if(o.id==='birdie'){J.punto(4000);if(f.every(s=>!s.on)){J.logro('birdie');J.luego(1.2,()=>K.sube(f))}}else if(o.id==='aspa'){J.punto(1000);J.lema('EL MOLINO','WINDMILL')}else if(o.id==='torre')J.punto(1500)},
+      rampa(){J.logro('drive')},bumper(){J.logro('arena',1)},gira(){J.punto(600)}}}
+},
+americano:{
+  color:'#1c2a5c',acento:'#ff8a1f',luz:'#e8f1ff',sala:['#1c2a5c','#ff8a1f'],
+  tx:{es:{n:'Cuarta y gol',d:'Fútbol americano',meta:'Dos minutos',jug:'¡Touchdown!'},en:{n:'Fourth and Goal',d:'American football',meta:'Two-minute drill',jug:'Touchdown!'}},
+  metas:[
+    {id:'td',n:3,p:75000,es:'Llega a la zona de anotación',en:'Reach the end zone',s:['TOUCHDOWN','TOUCHDOWN'],luz:[10.275,24.4]},
+    {id:'patada',n:3,p:40000,es:'Patada entre los palos',en:'Kick it through the posts',s:['PATADA','FIELD GOAL'],luz:[15.2,19.9]},
+    {id:'bloqueo',n:2,p:30000,es:'Derriba a los dos defensas',en:'Flatten both defenders',s:['BLOQUEO','BLOCK'],luz:[7.1,22.6]},
+    {id:'yardas',n:50,p:1200,es:'Avanza yardas en el molinete',en:'Gain yards on the spinner',s:['YARDAS','YARDS'],luz:[1.05,23.4]}],
+  crea(M,K,J){
+    orbita(K,[[2.05,22.2],[2.05,31],[3.1,34.4],[5.4,36.8],[6.6,36.8]],[[18.5,24.4],[18.5,31],[17.4,34.4],[15.2,36.8],[13.95,36.8]]);
+    M.linea([[6.6,33.6],[6.6,36.8],[10.275,37.8],[13.95,36.8],[13.95,33.6]],{mat:'nada'});K.goma(6.6,33.4,.22);K.goma(13.95,33.4,.22);K.fondo(6.6,13.95,33.6,36.8);
+    M.hoyo({id:'td',zona:[6.8,13.75,34.6,36.7]});K.palos(10.275,37.1);
+    const D=[-1,1].map(s=>{const g=M.seg(9.675+s*2.05,29.4,10.875+s*2.05,29.4,{r:.35,e:.55,id:'defensa',movil:true,mat:'nada',lado:s});const d={s:g,meta:0};K.defensa(d);return d});
+    M.alPaso=()=>{const v=.9,o=Math.sin(M.t*v)*1.7;for(const{s}of D){const x=10.275+s.lado*2.05+o;s.vx=Math.cos(M.t*v)*1.7*v;s.ax=x-.6;s.bx=x+.6}};
+    K.rampa({id:'patada',p:[[15.2,21.4,0],[15,24,.9],[14.4,26.4,2.2],[13.6,28.6,3.7],[12.6,31.2,5.6],[11.4,34.2,6.6],[10.4,37.1,6],[9.8,38.9,3.4],[9.6,39.5,.7]],hilo:99,aire:8,meta:14,fin:12});
+    K.bumper(6.3,30.3,0);K.bumper(4.05,27.5,1);K.bumper(4.1,32,2);
+    [25.8,27.3,28.8].forEach(y=>K.diana(18.32,y,-1,0,1.1,'primero'));
+    K.molinete(.12,27.4,1.95,27.4,'yardas');K.carril(19.5,26.5,'der',0);
+    return{hoyo(b){J.logro('td');J.saque(b,1.5)},
+      toca(o){if(o.id==='defensa'){const d=D.find(d=>d.s===o);J.punto(4000);o.on=false;d.meta=1;J.son('punetazo');
+          if(D.every(d=>!d.s.on))J.logro('bloqueo');else J.lema('PLACAJE','TACKLE');
+          const sube=()=>M.bolas.some(b=>Math.abs(b.y-29.4)<1.6&&Math.abs(b.x-(o.ax+o.bx)/2)<2)?J.luego(.3,sube):(o.on=true,d.meta=0);J.luego(7,sube)}
+        else if(o.id==='primero')J.punto(1800)},
+      rampa(){J.logro('patada')},gira(){J.logro('yardas',1)}}}
 }};
 if(typeof module!=='undefined')module.exports={MESAS,base,mx};

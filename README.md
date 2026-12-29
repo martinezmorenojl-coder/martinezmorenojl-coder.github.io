@@ -6,7 +6,7 @@ La web de https://martinezmorenojl-coder.github.io/: juegos de deporte en españ
 - `hoy-juegas-tu/`: Hoy juegas tú, doce retos diarios.
 - `tiempo-muerto/`: Tiempo muerto, nueve pasatiempos diarios.
 - `recreativos/`: Los recreativos, cinco juegos retro con su portada.
-- `bola-extra/`: Bola extra, cuatro mesas de pinball en 3D (fútbol, baloncesto, boxeo y motor).
+- `bola-extra/`: Bola extra, ocho mesas de pinball en 3D (fútbol, baloncesto, boxeo, motor, tenis, ciclismo, golf y fútbol americano).
 - `compartir/`: la imagen que sale al compartir cada enlace.
 
 Pleno al diez vive en su propio repositorio, [diez-de-diez](https://github.com/martinezmorenojl-coder/diez-de-diez), y se ve en https://martinezmorenojl-coder.github.io/diez-de-diez/.

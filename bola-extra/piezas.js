@@ -30,6 +30,14 @@ function creaPiezas(M){
   K.canasta=(x,y,z)=>pon('canasta',{x,y,z});
   K.ring=(x0,x1,y0,y1)=>pon('ring',{x0,x1,y0,y1});
   K.coche=(x,y)=>pon('coche',{x,y});
+  K.red=(ax,ay,bx,by)=>{M.seg(ax,ay,bx,by,{r:.1,e:.3,mat:'goma'});M.poste(ax,ay,.2);M.poste(bx,by,.2);pon('red',{ax,ay,bx,by})};
+  K.tenista=s=>pon('tenista',{s});
+  K.monte=(x,y,n)=>pon('monte',{x,y,n});
+  K.molino=(x,y,m)=>pon('molino',{x,y,m});
+  K.bandera=(x,y)=>pon('bandera',{x,y});
+  K.palos=(x,y)=>pon('palos',{x,y});
+  K.fondo=(x0,x1,y0,y1)=>pon('fondo',{x0,x1,y0,y1});
+  K.defensa=d=>pon('defensa',{d});
   K.rival=c=>{const e={c,inc:0,vi:0,caida:0,meta:0,golpe(v){e.vi+=2+Math.min(v,80)*.06},cae(){e.meta=1},levanta(){e.meta=0}};K.figura=e;pon('rival',{e});return e};
   return K}
 if(typeof module!=='undefined')module.exports={creaPiezas};
